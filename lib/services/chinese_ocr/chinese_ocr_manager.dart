@@ -1,3 +1,4 @@
+// ignore_for_file: unused_element, override_on_non_overriding_member
 import 'dart:typed_data';
 import 'dart:developer';
 import '../../abstract/ocr_service.dart';

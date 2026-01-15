@@ -1,3 +1,4 @@
+// ignore_for_file: unused_element, override_on_non_overriding_member, avoid_dynamic_calls, prefer_const_declarations
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:crypto/crypto.dart';

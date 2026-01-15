@@ -4,27 +4,27 @@ import '../models/ai_provider_model.dart';
 abstract class AIService {
   /// 服务商配置
   AIProviderModel get provider;
-  
+
   /// 检查服务可用性
   Future<bool> checkAvailability();
-  
+
   /// 发送聊天请求
   Future<AIResponse> chat({
     required String prompt,
     String? modelId,
     Map<String, dynamic>? parameters,
   });
-  
+
   /// 流式聊天请求
   Stream<String> chatStream({
     required String prompt,
     String? modelId,
     Map<String, dynamic>? parameters,
   });
-  
+
   /// 获取模型列表
   Future<List<ModelConfig>> getAvailableModels();
-  
+
   /// 验证API配置
   Future<bool> validateConfiguration();
 }
@@ -58,7 +58,7 @@ class AIResponse {
       errorMessage: errorMessage,
     );
   }
-  
+
   Map<String, dynamic> toJson() {
     return {
       'content': content,

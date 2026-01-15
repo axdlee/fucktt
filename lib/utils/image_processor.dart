@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:typed_data';
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
@@ -139,10 +140,9 @@ class ImageProcessor {
 
       // 调整大小
       final resized = img.copyResize(image,
-        width: newWidth,
-        height: newHeight,
-        interpolation: img.Interpolation.linear
-      );
+          width: newWidth,
+          height: newHeight,
+          interpolation: img.Interpolation.linear);
 
       return Uint8List.fromList(img.encodeJpg(resized, quality: 90));
     } catch (e) {

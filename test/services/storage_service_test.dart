@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:value_filter/services/storage_service.dart';
@@ -73,33 +74,37 @@ void main() {
       final valueBox = StorageService.valueTemplateBox;
 
       // 存储多个AI提供商
-      final providers = List.generate(5, (index) => AIProviderModel(
-        id: 'provider_$index',
-        name: 'Provider $index',
-        displayName: 'Provider $index',
-        baseUrl: 'https://api$index.test.com',
-        apiKey: 'key_$index',
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      ));
+      final providers = List.generate(
+          5,
+          (index) => AIProviderModel(
+                id: 'provider_$index',
+                name: 'Provider $index',
+                displayName: 'Provider $index',
+                baseUrl: 'https://api$index.test.com',
+                apiKey: 'key_$index',
+                createdAt: DateTime.now(),
+                updatedAt: DateTime.now(),
+              ));
 
       for (final provider in providers) {
         await aiBox.put(provider.id, provider);
       }
 
       // 存储多个价值观模板
-      final templates = List.generate(3, (index) => ValueTemplateModel(
-        id: 'template_$index',
-        name: '模板 $index',
-        description: '测试模板 $index',
-        category: '测试',
-        keywords: ['关键词$index'],
-        negativeKeywords: [],
-        enabled: true,
-        weight: 0.5 + (index * 0.1),
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      ));
+      final templates = List.generate(
+          3,
+          (index) => ValueTemplateModel(
+                id: 'template_$index',
+                name: '模板 $index',
+                description: '测试模板 $index',
+                category: '测试',
+                keywords: ['关键词$index'],
+                negativeKeywords: [],
+                enabled: true,
+                weight: 0.5 + (index * 0.1),
+                createdAt: DateTime.now(),
+                updatedAt: DateTime.now(),
+              ));
 
       for (final template in templates) {
         await valueBox.put(template.id, template);
@@ -121,7 +126,7 @@ void main() {
 
     test('should handle data deletion', () async {
       final aiBox = StorageService.aiProviderBox;
-      
+
       final testProvider = AIProviderModel(
         id: 'delete_test_provider',
         name: 'DeleteTest',
@@ -160,7 +165,7 @@ void main() {
 
     test('should handle data update operations', () async {
       final valueBox = StorageService.valueTemplateBox;
-      
+
       final originalTemplate = ValueTemplateModel(
         id: 'update_test_template',
         name: '原始模板',
@@ -199,21 +204,21 @@ void main() {
 
     test('should handle large data sets efficiently', () async {
       final settingsBox = StorageService.settingsBox;
-      
+
       // 存储大量设置数据
       final startTime = DateTime.now();
-      
+
       for (int i = 0; i < 1000; i++) {
         await settingsBox.put('setting_$i', 'value_$i');
       }
-      
+
       final endTime = DateTime.now();
       final duration = endTime.difference(startTime);
-      
+
       // 验证性能（应该在合理时间内完成）
       expect(duration.inSeconds, lessThan(10));
       expect(settingsBox.length, equals(1000));
-      
+
       // 验证数据完整性
       expect(settingsBox.get('setting_0'), equals('value_0'));
       expect(settingsBox.get('setting_500'), equals('value_500'));
@@ -222,7 +227,7 @@ void main() {
 
     test('should handle box queries and filters', () async {
       final aiBox = StorageService.aiProviderBox;
-      
+
       // 创建测试数据
       final providers = [
         AIProviderModel(

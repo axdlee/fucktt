@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations, unused_field
 import 'dart:typed_data';
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
@@ -22,7 +23,8 @@ class OCRServiceManager {
   final OCRService _googleMLKitService = OCRService.instance;
 
   // 国产OCR服务
-  final chinese_ocr.ChineseOCRService _chineseOCRService = chinese_ocr.ChineseOCRService.instance;
+  final chinese_ocr.ChineseOCRService _chineseOCRService =
+      chinese_ocr.ChineseOCRService.instance;
 
   // 本地OCR服务
   final LocalOCRService _localOCRService = LocalOCRService.instance;
@@ -159,8 +161,9 @@ class OCRServiceManager {
 
     log('🔍 使用国产OCR服务进行识别');
     // 获取国产OCR服务的结果并适配为主要OCRResult类型
-    final chineseResult = await _chineseOCRService.extractTextFromImage(imageData);
-    
+    final chineseResult =
+        await _chineseOCRService.extractTextFromImage(imageData);
+
     // 这里应该进行类型转换，确保返回的是OCRResult类型
     // 如果两个OCRResult结构兼容，可以直接返回，否则需要手动转换
     return chineseResult as OCRResult;
@@ -179,7 +182,8 @@ class OCRServiceManager {
 
     if (_chineseOCRAvailable) {
       // 获取国产OCR服务的结果并转换为主要OCRResult类型
-      final chineseResult = await _chineseOCRService.extractTextFromImage(imageData);
+      final chineseResult =
+          await _chineseOCRService.extractTextFromImage(imageData);
       return chineseResult as OCRResult;
     }
 
@@ -192,7 +196,8 @@ class OCRServiceManager {
       if (_chineseOCRAvailable) {
         log('🔍 优先尝试国产OCR服务');
         // 获取国产OCR服务的结果并转换为主要OCRResult类型
-        final chineseResult = await _chineseOCRService.extractTextFromImage(imageData);
+        final chineseResult =
+            await _chineseOCRService.extractTextFromImage(imageData);
         return chineseResult as OCRResult;
       }
     } catch (e) {

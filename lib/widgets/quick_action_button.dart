@@ -52,7 +52,9 @@ class QuickActionButton extends StatelessWidget {
                 width: 48.w,
                 height: 48.w,
                 decoration: BoxDecoration(
-                  color: enabled ? color.withValues(alpha: 0.1) : AppConstants.textTertiaryColor.withValues(alpha: 0.1),
+                  color: enabled
+                      ? color.withValues(alpha: 0.1)
+                      : AppConstants.textTertiaryColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
@@ -61,25 +63,26 @@ class QuickActionButton extends StatelessWidget {
                   size: 24.sp,
                 ),
               ),
-              
               SizedBox(height: 12.h),
-              
               Text(
                 title,
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
-                  color: enabled ? AppConstants.textPrimaryColor : AppConstants.textTertiaryColor,
+                  color: enabled
+                      ? AppConstants.textPrimaryColor
+                      : AppConstants.textTertiaryColor,
                 ),
               ),
-              
               if (subtitle != null) ...[
                 SizedBox(height: 4.h),
                 Text(
                   subtitle!,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: enabled ? AppConstants.textSecondaryColor : AppConstants.textTertiaryColor,
+                    color: enabled
+                        ? AppConstants.textSecondaryColor
+                        : AppConstants.textTertiaryColor,
                   ),
                 ),
               ],
@@ -136,7 +139,10 @@ class GridQuickActionButton extends StatelessWidget {
                     width: 40.w,
                     height: 40.w,
                     decoration: BoxDecoration(
-                      color: enabled ? color.withValues(alpha: 0.1) : AppConstants.textTertiaryColor.withValues(alpha: 0.1),
+                      color: enabled
+                          ? color.withValues(alpha: 0.1)
+                          : AppConstants.textTertiaryColor
+                              .withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Icon(
@@ -153,15 +159,15 @@ class GridQuickActionButton extends StatelessWidget {
                     ),
                 ],
               ),
-              
               SizedBox(height: 8.h),
-              
               Text(
                 title,
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
-                  color: enabled ? AppConstants.textPrimaryColor : AppConstants.textTertiaryColor,
+                  color: enabled
+                      ? AppConstants.textPrimaryColor
+                      : AppConstants.textTertiaryColor,
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 2,
@@ -212,7 +218,8 @@ class CircularQuickActionButton extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: (enabled ? color : AppConstants.textTertiaryColor).withValues(alpha: 0.3),
+                    color: (enabled ? color : AppConstants.textTertiaryColor)
+                        .withValues(alpha: 0.3),
                     offset: const Offset(0, 2),
                     blurRadius: 8,
                   ),
@@ -226,7 +233,6 @@ class CircularQuickActionButton extends StatelessWidget {
             ),
           ),
         ),
-        
         if (label != null) ...[
           SizedBox(height: 8.h),
           Text(
@@ -234,7 +240,9 @@ class CircularQuickActionButton extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w500,
-              color: enabled ? AppConstants.textPrimaryColor : AppConstants.textTertiaryColor,
+              color: enabled
+                  ? AppConstants.textPrimaryColor
+                  : AppConstants.textTertiaryColor,
             ),
             textAlign: TextAlign.center,
           ),
@@ -288,7 +296,9 @@ class HorizontalQuickActionButton extends StatelessWidget {
                 width: 40.w,
                 height: 40.w,
                 decoration: BoxDecoration(
-                  color: enabled ? color.withValues(alpha: 0.1) : AppConstants.textTertiaryColor.withValues(alpha: 0.1),
+                  color: enabled
+                      ? color.withValues(alpha: 0.1)
+                      : AppConstants.textTertiaryColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Icon(
@@ -297,9 +307,7 @@ class HorizontalQuickActionButton extends StatelessWidget {
                   size: 20.sp,
                 ),
               ),
-              
               SizedBox(width: 12.w),
-              
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -309,31 +317,35 @@ class HorizontalQuickActionButton extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
-                        color: enabled ? AppConstants.textPrimaryColor : AppConstants.textTertiaryColor,
+                        color: enabled
+                            ? AppConstants.textPrimaryColor
+                            : AppConstants.textTertiaryColor,
                       ),
                     ),
-                    
                     if (subtitle != null) ...[
                       SizedBox(height: 2.h),
                       Text(
                         subtitle!,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: enabled ? AppConstants.textSecondaryColor : AppConstants.textTertiaryColor,
+                          color: enabled
+                              ? AppConstants.textSecondaryColor
+                              : AppConstants.textTertiaryColor,
                         ),
                       ),
                     ],
                   ],
                 ),
               ),
-              
               if (trailing != null) ...[
                 SizedBox(width: 8.w),
                 trailing!,
               ] else if (onTap != null)
                 Icon(
                   Icons.chevron_right,
-                  color: enabled ? AppConstants.textTertiaryColor : AppConstants.textQuaternaryColor,
+                  color: enabled
+                      ? AppConstants.textTertiaryColor
+                      : AppConstants.textQuaternaryColor,
                   size: 20.sp,
                 ),
             ],

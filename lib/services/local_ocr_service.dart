@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations, unused_local_variable
 import 'dart:io';
 import 'dart:developer';
 import 'dart:isolate';

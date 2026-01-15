@@ -17,7 +17,7 @@ class AIConfigPage extends StatefulWidget {
   State<AIConfigPage> createState() => _AIConfigPageState();
 }
 
-class _AIConfigPageState extends State<AIConfigPage> 
+class _AIConfigPageState extends State<AIConfigPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   bool _showOnlyEnabled = false;
@@ -122,10 +122,10 @@ class _AIConfigPageState extends State<AIConfigPage>
       children: [
         // 过滤选项
         _buildFilterOptions(),
-        
+
         // 状态概览
         _buildStatusOverview(aiProvider),
-        
+
         // 服务列表
         Expanded(
           child: _buildProvidersList(aiProvider),
@@ -137,7 +137,7 @@ class _AIConfigPageState extends State<AIConfigPage>
   /// 构建统计标签页
   Widget _buildStatisticsTab(AIProvider aiProvider) {
     final statistics = aiProvider.getServiceStatistics();
-    
+
     return SingleChildScrollView(
       padding: EdgeInsets.all(16.w),
       child: Column(
@@ -145,14 +145,14 @@ class _AIConfigPageState extends State<AIConfigPage>
         children: [
           // 整体统计
           _buildOverallStats(statistics),
-          
+
           SizedBox(height: 16.h),
-          
+
           // 服务详情
           _buildServiceDetails(statistics),
-          
+
           SizedBox(height: 16.h),
-          
+
           // 性能监控
           _buildPerformanceMonitor(aiProvider),
         ],
@@ -175,9 +175,7 @@ class _AIConfigPageState extends State<AIConfigPage>
               color: AppConstants.textSecondaryColor,
             ),
           ),
-          
           SizedBox(width: 12.w),
-          
           FilterChip(
             label: const Text('仅显示已启用'),
             selected: _showOnlyEnabled,
@@ -200,7 +198,7 @@ class _AIConfigPageState extends State<AIConfigPage>
     final totalProviders = aiProvider.providers.length;
     final enabledProviders = aiProvider.enabledProviders.length;
     final healthyProviders = aiProvider.healthyProviders.length;
-    
+
     return Container(
       color: Colors.white,
       padding: EdgeInsets.all(16.w),
@@ -214,7 +212,6 @@ class _AIConfigPageState extends State<AIConfigPage>
               color: AppConstants.infoColor,
             ),
           ),
-          
           Expanded(
             child: _buildStatItem(
               icon: Icons.power_settings_new,
@@ -223,7 +220,6 @@ class _AIConfigPageState extends State<AIConfigPage>
               color: AppConstants.primaryColor,
             ),
           ),
-          
           Expanded(
             child: _buildStatItem(
               icon: Icons.check_circle_outline,
@@ -270,22 +266,22 @@ class _AIConfigPageState extends State<AIConfigPage>
   /// 构建服务列表
   Widget _buildProvidersList(AIProvider aiProvider) {
     var providers = aiProvider.providers;
-    
+
     if (_showOnlyEnabled) {
       providers = aiProvider.enabledProviders;
     }
-    
+
     if (providers.isEmpty) {
       return _buildEmptyState();
     }
-    
+
     return ListView.builder(
       padding: EdgeInsets.all(16.w),
       itemCount: providers.length,
       itemBuilder: (context, index) {
         final provider = providers[index];
         final isHealthy = aiProvider.healthStatus[provider.id] ?? false;
-        
+
         return Padding(
           padding: EdgeInsets.only(bottom: 12.h),
           child: AIProviderCard(
@@ -296,7 +292,8 @@ class _AIConfigPageState extends State<AIConfigPage>
             onEdit: () => _editProvider(provider),
             onDelete: () => _deleteProvider(provider.id),
             onTest: () => _testProvider(provider),
-            onPriorityChanged: (priority) => _updatePriority(provider.id, priority),
+            onPriorityChanged: (priority) =>
+                _updatePriority(provider.id, priority),
           ),
         );
       },
@@ -362,25 +359,20 @@ class _AIConfigPageState extends State<AIConfigPage>
               color: AppConstants.textPrimaryColor,
             ),
           ),
-          
           SizedBox(height: 16.h),
-          
           _buildStatRow('总服务数', '${statistics['totalServices']}'),
           _buildStatRow('健康服务', '${statistics['healthyServices']}'),
           _buildStatRow('异常服务', '${statistics['unhealthyServices']}'),
-          
           SizedBox(height: 12.h),
-          
           LinearProgressIndicator(
-            value: statistics['totalServices'] > 0 
+            value: statistics['totalServices'] > 0
                 ? statistics['healthyServices'] / statistics['totalServices']
                 : 0.0,
             backgroundColor: AppConstants.errorColor.withValues(alpha: 0.2),
-            valueColor: AlwaysStoppedAnimation<Color>(AppConstants.successColor),
+            valueColor:
+                AlwaysStoppedAnimation<Color>(AppConstants.successColor),
           ),
-          
           SizedBox(height: 8.h),
-          
           Text(
             '服务健康率: ${statistics['totalServices'] > 0 ? ((statistics['healthyServices'] / statistics['totalServices']) * 100).toStringAsFixed(1) : 0}%',
             style: TextStyle(
@@ -423,7 +415,7 @@ class _AIConfigPageState extends State<AIConfigPage>
   /// 构建服务详情
   Widget _buildServiceDetails(Map<String, dynamic> statistics) {
     final services = statistics['services'] as Map<String, dynamic>? ?? {};
-    
+
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -436,9 +428,7 @@ class _AIConfigPageState extends State<AIConfigPage>
               color: AppConstants.textPrimaryColor,
             ),
           ),
-          
           SizedBox(height: 16.h),
-          
           if (services.isEmpty)
             Text(
               '暂无服务信息',
@@ -485,13 +475,14 @@ class _AIConfigPageState extends State<AIConfigPage>
             width: 12.w,
             height: 12.w,
             decoration: BoxDecoration(
-              color: healthy ? AppConstants.successColor : AppConstants.errorColor,
+              color:
+                  healthy ? AppConstants.successColor : AppConstants.errorColor,
               shape: BoxShape.circle,
             ),
           ),
-          
+
           SizedBox(width: 12.w),
-          
+
           // 服务信息
           Expanded(
             child: Column(
@@ -502,7 +493,9 @@ class _AIConfigPageState extends State<AIConfigPage>
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
-                    color: enabled ? AppConstants.textPrimaryColor : AppConstants.textTertiaryColor,
+                    color: enabled
+                        ? AppConstants.textPrimaryColor
+                        : AppConstants.textTertiaryColor,
                   ),
                 ),
                 if (lastCheck != null)
@@ -516,7 +509,7 @@ class _AIConfigPageState extends State<AIConfigPage>
               ],
             ),
           ),
-          
+
           // 优先级标签
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
@@ -561,9 +554,7 @@ class _AIConfigPageState extends State<AIConfigPage>
               ),
             ],
           ),
-          
           SizedBox(height: 16.h),
-          
           if (aiProvider.hasActiveRequest)
             Row(
               children: [
@@ -665,7 +656,7 @@ class _AIConfigPageState extends State<AIConfigPage>
   /// 测试服务
   void _testProvider(AIProviderModel provider) async {
     final aiProvider = context.read<AIProvider>();
-    
+
     // 显示测试对话框
     showDialog(
       context: context,
@@ -682,18 +673,18 @@ class _AIConfigPageState extends State<AIConfigPage>
         ),
       ),
     );
-    
+
     final result = await aiProvider.testProvider(provider);
-    
+
     if (mounted) {
       Navigator.pop(context); // 关闭测试对话框
-      
+
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
           title: Text(result ? '测试成功' : '测试失败'),
           content: Text(
-            result 
+            result
                 ? '${provider.displayName} 连接正常，可以正常使用。'
                 : '${provider.displayName} 连接失败，请检查配置信息。',
           ),
@@ -717,7 +708,7 @@ class _AIConfigPageState extends State<AIConfigPage>
   /// 测试所有服务
   void _testAllProviders() async {
     final aiProvider = context.read<AIProvider>();
-    
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -733,9 +724,9 @@ class _AIConfigPageState extends State<AIConfigPage>
         ),
       ),
     );
-    
+
     await aiProvider.refreshServices();
-    
+
     if (mounted) {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -786,7 +777,7 @@ class _AIConfigPageState extends State<AIConfigPage>
       final dateTime = DateTime.parse(dateTimeString);
       final now = DateTime.now();
       final difference = now.difference(dateTime);
-      
+
       if (difference.inMinutes < 1) {
         return '刚刚';
       } else if (difference.inHours < 1) {

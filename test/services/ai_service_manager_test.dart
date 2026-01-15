@@ -60,9 +60,9 @@ void main() {
     test('should add provider correctly', () async {
       final testProvider = TestHelper.createTestAIProvider();
       final provider = AIProviderModel.fromJson(testProvider);
-      
+
       await manager.addProvider(provider);
-      
+
       // 验证provider已添加到存储
       expect(true, isTrue); // 简化验证
     });
@@ -70,10 +70,10 @@ void main() {
     test('should remove provider correctly', () async {
       final testProvider = TestHelper.createTestAIProvider();
       final provider = AIProviderModel.fromJson(testProvider);
-      
+
       await manager.addProvider(provider);
       await manager.removeProvider(provider.id);
-      
+
       final service = manager.getService(provider.id);
       expect(service, isNull);
     });
@@ -81,16 +81,16 @@ void main() {
     test('should update provider correctly', () async {
       final testProvider = TestHelper.createTestAIProvider();
       final provider = AIProviderModel.fromJson(testProvider);
-      
+
       await manager.addProvider(provider);
-      
+
       final updatedProvider = provider.copyWith(
         displayName: 'Updated Name',
         enabled: false,
       );
-      
+
       await manager.updateProvider(updatedProvider);
-      
+
       // 验证provider已更新
       expect(true, isTrue); // 简化验证
     });
@@ -129,7 +129,8 @@ void main() {
 
     test('should handle provider selection for tasks', () {
       // 使用正确的PromptFunction枚举
-      final service = manager.selectServiceForTask(PromptFunction.contentAnalysis);
+      final service =
+          manager.selectServiceForTask(PromptFunction.contentAnalysis);
       expect(service, isNull); // 没有可用服务时应该返回null
     });
 
@@ -158,7 +159,7 @@ void main() {
 
       // 重新初始化以加载服务
       await manager.initialize();
-      
+
       expect(true, isTrue); // 简化验证
     });
 
@@ -174,7 +175,8 @@ void main() {
         updatedAt: DateTime.now(),
       );
 
-      expect(() async => await manager.addProvider(invalidProvider), returnsNormally);
+      expect(() async => await manager.addProvider(invalidProvider),
+          returnsNormally);
     });
 
     test('should prioritize services correctly', () async {

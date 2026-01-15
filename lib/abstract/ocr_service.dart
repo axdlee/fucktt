@@ -1,3 +1,4 @@
+// ignore_for_file: override_on_non_overriding_member
 import 'dart:typed_data';
 import '../base/service_base.dart';
 

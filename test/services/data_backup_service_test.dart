@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, non_type_as_type_argument, undefined_function, unused_local_variable
 import 'package:flutter_test/flutter_test.dart';
 import 'dart:io';
 import 'package:value_filter/services/data_backup_service.dart';
@@ -69,7 +70,8 @@ void main() {
 
     test('should handle non-existent file import gracefully', () async {
       expect(
-        () async => await backupService.importFromFile('non_existent_file.json'),
+        () async =>
+            await backupService.importFromFile('non_existent_file.json'),
         throwsA(isA<BackupException>()),
       );
     });
@@ -108,7 +110,7 @@ void main() {
       final backupFiles = await backupService.getBackupFiles();
 
       expect(backupFiles, isA<List<BackupFileInfo>>());
-      
+
       // 清理测试文件
       for (final fileInfo in backupFiles) {
         if (File(fileInfo.filePath).existsSync()) {

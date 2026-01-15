@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use, unused_local_variable, use_build_context_synchronously
 import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';

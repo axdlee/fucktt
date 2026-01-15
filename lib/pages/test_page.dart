@@ -113,7 +113,7 @@ class _TestPageState extends State<TestPage>
         children: [
           // 测试控制面板
           _buildControlPanel(),
-          
+
           // 测试结果展示
           Expanded(
             child: _buildTestResults(),
@@ -145,11 +145,10 @@ class _TestPageState extends State<TestPage>
           Text(
             '测试控制',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+                  fontWeight: FontWeight.bold,
+                ),
           ),
           const SizedBox(height: AppSizes.spacing),
-          
           if (_isRunning) ...[
             Row(
               children: [
@@ -189,7 +188,6 @@ class _TestPageState extends State<TestPage>
               ],
             ),
           ],
-          
           if (_testSummary != null) ...[
             const SizedBox(height: AppSizes.spacing),
             _buildTestSummaryCard(),
@@ -203,10 +201,10 @@ class _TestPageState extends State<TestPage>
   Widget _buildTestSummaryCard() {
     final summary = _testSummary!;
     final successRate = summary.successRate;
-    
+
     Color statusColor;
     IconData statusIcon;
-    
+
     if (successRate >= 0.9) {
       statusColor = Colors.green;
       statusIcon = Icons.check_circle;
@@ -242,27 +240,23 @@ class _TestPageState extends State<TestPage>
             ],
           ),
           const SizedBox(height: AppSizes.spacing),
-          
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _buildStatItem('总数', summary.totalCount.toString()),
               _buildStatItem('通过', summary.passedCount.toString()),
               _buildStatItem('失败', summary.failedCount.toString()),
-              _buildStatItem('成功率', '${(successRate * 100).toStringAsFixed(1)}%'),
+              _buildStatItem(
+                  '成功率', '${(successRate * 100).toStringAsFixed(1)}%'),
             ],
           ),
-          
           const SizedBox(height: AppSizes.spacing),
-          
           LinearProgressIndicator(
             value: successRate,
             backgroundColor: Colors.grey.withValues(alpha: 0.3),
             valueColor: AlwaysStoppedAnimation<Color>(statusColor),
           ),
-          
           const SizedBox(height: AppSizes.spacing / 2),
-          
           Text(
             '耗时: ${summary.totalDuration.inMilliseconds}ms',
             style: Theme.of(context).textTheme.bodySmall,
@@ -279,8 +273,8 @@ class _TestPageState extends State<TestPage>
         Text(
           value,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+                fontWeight: FontWeight.bold,
+              ),
         ),
         Text(
           label,
@@ -316,7 +310,7 @@ class _TestPageState extends State<TestPage>
     }
 
     final results = _testSummary!.results;
-    
+
     return ListView.builder(
       padding: const EdgeInsets.all(AppSizes.padding),
       itemCount: results.length,
@@ -449,7 +443,7 @@ class TestMenuItem extends StatelessWidget {
       ),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: enabled 
+          backgroundColor: enabled
               ? AppColors.primary.withValues(alpha: 0.1)
               : Colors.grey.withValues(alpha: 0.1),
           child: Icon(
@@ -470,9 +464,8 @@ class TestMenuItem extends StatelessWidget {
             color: enabled ? null : Colors.grey,
           ),
         ),
-        trailing: enabled
-            ? const Icon(Icons.arrow_forward_ios, size: 16)
-            : null,
+        trailing:
+            enabled ? const Icon(Icons.arrow_forward_ios, size: 16) : null,
         onTap: enabled ? onTap : null,
         enabled: enabled,
       ),

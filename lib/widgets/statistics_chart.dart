@@ -15,7 +15,7 @@ class StatisticsChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalAnalyzed = data['totalAnalyzed'] as int? ?? 0;
     final actionCounts = data['actionCounts'] as Map<String, dynamic>? ?? {};
-    
+
     if (totalAnalyzed == 0) {
       return _buildEmptyState();
     }
@@ -61,11 +61,12 @@ class StatisticsChart extends StatelessWidget {
   }
 
   /// 构建概览统计
-  Widget _buildOverviewStats(int totalAnalyzed, Map<String, dynamic> actionCounts) {
+  Widget _buildOverviewStats(
+      int totalAnalyzed, Map<String, dynamic> actionCounts) {
     final allowedCount = actionCounts['FilterAction.allow'] as int? ?? 0;
     final blockedCount = actionCounts['FilterAction.block'] as int? ?? 0;
     final warnedCount = actionCounts['FilterAction.warning'] as int? ?? 0;
-    
+
     return Row(
       children: [
         Expanded(
@@ -76,9 +77,7 @@ class StatisticsChart extends StatelessWidget {
             icon: Icons.analytics_outlined,
           ),
         ),
-        
         SizedBox(width: 12.w),
-        
         Expanded(
           child: _buildStatItem(
             title: '已允许',
@@ -87,9 +86,7 @@ class StatisticsChart extends StatelessWidget {
             icon: Icons.check_circle_outline,
           ),
         ),
-        
         SizedBox(width: 12.w),
-        
         Expanded(
           child: _buildStatItem(
             title: '已屏蔽',
@@ -98,9 +95,7 @@ class StatisticsChart extends StatelessWidget {
             icon: Icons.block_outlined,
           ),
         ),
-        
         SizedBox(width: 12.w),
-        
         Expanded(
           child: _buildStatItem(
             title: '已警告',
@@ -155,7 +150,8 @@ class StatisticsChart extends StatelessWidget {
   }
 
   /// 构建动作分布图
-  Widget _buildActionDistribution(Map<String, dynamic> actionCounts, int total) {
+  Widget _buildActionDistribution(
+      Map<String, dynamic> actionCounts, int total) {
     final actions = [
       {
         'name': '允许',
@@ -190,9 +186,9 @@ class StatisticsChart extends StatelessWidget {
             color: AppConstants.textPrimaryColor,
           ),
         ),
-        
+
         SizedBox(height: 8.h),
-        
+
         // 简化的条形图
         Container(
           height: 8.h,
@@ -200,19 +196,22 @@ class StatisticsChart extends StatelessWidget {
             borderRadius: BorderRadius.circular(4.r),
             color: AppConstants.dividerColor,
           ),
-          child: total > 0 ? _buildProgressBar(actions, actionCounts, total) : null,
+          child: total > 0
+              ? _buildProgressBar(actions, actionCounts, total)
+              : null,
         ),
-        
+
         SizedBox(height: 8.h),
-        
+
         // 图例
         Wrap(
           spacing: 12.w,
           runSpacing: 4.h,
           children: actions.map((action) {
             final count = actionCounts[action['key']] as int? ?? 0;
-            final percentage = total > 0 ? (count / total * 100).toStringAsFixed(1) : '0.0';
-            
+            final percentage =
+                total > 0 ? (count / total * 100).toStringAsFixed(1) : '0.0';
+
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -241,14 +240,15 @@ class StatisticsChart extends StatelessWidget {
   }
 
   /// 构建进度条
-  Widget _buildProgressBar(List<Map<String, dynamic>> actions, Map<String, dynamic> actionCounts, int total) {
+  Widget _buildProgressBar(List<Map<String, dynamic>> actions,
+      Map<String, dynamic> actionCounts, int total) {
     double currentPosition = 0.0;
     final segments = <Widget>[];
-    
+
     for (final action in actions) {
       final count = actionCounts[action['key']] as int? ?? 0;
       final width = count / total;
-      
+
       if (width > 0) {
         segments.add(
           Positioned(
@@ -259,7 +259,7 @@ class StatisticsChart extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: action['color'] as Color,
-                borderRadius: currentPosition == 0.0 
+                borderRadius: currentPosition == 0.0
                     ? BorderRadius.only(
                         topLeft: Radius.circular(4.r),
                         bottomLeft: Radius.circular(4.r),
@@ -277,7 +277,7 @@ class StatisticsChart extends StatelessWidget {
         currentPosition += width;
       }
     }
-    
+
     return Stack(children: segments);
   }
 }
@@ -354,34 +354,39 @@ class _LineChartPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     final path = Path();
-    
+
     // 找到最大值用于归一化
-    final maxValue = data.map((d) => d['count'] as int).reduce((a, b) => a > b ? a : b).toDouble();
-    
+    final maxValue = data
+        .map((d) => d['count'] as int)
+        .reduce((a, b) => a > b ? a : b)
+        .toDouble();
+
     if (maxValue == 0) return;
-    
+
     // 绘制线条
     for (int i = 0; i < data.length; i++) {
       final x = (i / (data.length - 1)) * size.width;
-      final y = size.height - ((data[i]['count'] as int) / maxValue) * size.height;
-      
+      final y =
+          size.height - ((data[i]['count'] as int) / maxValue) * size.height;
+
       if (i == 0) {
         path.moveTo(x, y);
       } else {
         path.lineTo(x, y);
       }
     }
-    
+
     canvas.drawPath(path, paint);
-    
+
     // 绘制点
     final pointPaint = Paint()
       ..color = lineColor
       ..style = PaintingStyle.fill;
-    
+
     for (int i = 0; i < data.length; i++) {
       final x = (i / (data.length - 1)) * size.width;
-      final y = size.height - ((data[i]['count'] as int) / maxValue) * size.height;
+      final y =
+          size.height - ((data[i]['count'] as int) / maxValue) * size.height;
       canvas.drawCircle(Offset(x, y), 3.0, pointPaint);
     }
   }

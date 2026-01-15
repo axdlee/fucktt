@@ -1,3 +1,4 @@
+// ignore_for_file: unused_local_variable
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,9 +36,11 @@ void main() {
           home: MultiProvider(
             providers: [
               ChangeNotifierProvider<AppProvider>.value(value: appProvider),
-              ChangeNotifierProvider<ContentProvider>.value(value: contentProvider),
+              ChangeNotifierProvider<ContentProvider>.value(
+                  value: contentProvider),
               ChangeNotifierProvider<AIProvider>.value(value: aiProvider),
-              ChangeNotifierProvider<ValuesProvider>.value(value: valuesProvider),
+              ChangeNotifierProvider<ValuesProvider>.value(
+                  value: valuesProvider),
             ],
             child: const HomePage(),
           ),
@@ -51,10 +54,10 @@ void main() {
 
       // 验证AppBar存在
       expect(find.byType(AppBar), findsOneWidget);
-      
+
       // 验证主要内容区域
       expect(find.byType(SingleChildScrollView), findsWidgets);
-      
+
       // 验证底部导航栏
       expect(find.byType(BottomNavigationBar), findsOneWidget);
     });
@@ -81,7 +84,7 @@ void main() {
         of: bottomNav,
         matching: find.byType(BottomNavigationBarItem),
       );
-      
+
       // 验证导航项存在
       expect(navItems, findsWidgets);
     });
@@ -97,7 +100,7 @@ void main() {
     testWidgets('应该处理加载状态', (WidgetTester tester) async {
       // 设置加载状态
       contentProvider = ContentProvider();
-      
+
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
 

@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import 'package:flutter_test/flutter_test.dart';
 import 'package:value_filter/providers/ai_provider.dart';
 import 'package:value_filter/models/ai_provider_model.dart';
@@ -11,7 +12,8 @@ void main() {
       await TestHelper.initializeTestEnvironment();
 
       // 创建测试专用的Box
-      final testBox = await TestHelper.createTestBox<AIProviderModel>('ai_providers');
+      final testBox =
+          await TestHelper.createTestBox<AIProviderModel>('ai_providers');
       await testBox.clear();
 
       aiProvider = AIProvider();
@@ -37,7 +39,7 @@ void main() {
 
     test('should initialize successfully', () async {
       await aiProvider.initialize();
-      
+
       expect(aiProvider.isInitialized, isTrue);
       expect(aiProvider.isLoading, isFalse);
       expect(aiProvider.errorMessage, isNull);
@@ -77,7 +79,7 @@ void main() {
 
     test('should update AI provider successfully', () async {
       await aiProvider.initialize();
-      
+
       final originalProvider = AIProviderModel(
         id: 'update_test_provider',
         name: 'OriginalAI',
@@ -108,7 +110,7 @@ void main() {
 
     test('should remove AI provider successfully', () async {
       await aiProvider.initialize();
-      
+
       final testProvider = AIProviderModel(
         id: 'remove_test_provider',
         name: 'RemoveTestAI',
@@ -130,7 +132,7 @@ void main() {
 
     test('should toggle provider enabled state', () async {
       await aiProvider.initialize();
-      
+
       final testProvider = AIProviderModel(
         id: 'toggle_test_provider',
         name: 'ToggleTestAI',
@@ -143,7 +145,7 @@ void main() {
       );
 
       await aiProvider.addProvider(testProvider);
-      
+
       // 验证初始状态
       expect(aiProvider.getProvider(testProvider.id)!.enabled, isTrue);
 
@@ -158,7 +160,7 @@ void main() {
 
     test('should set provider priority correctly', () async {
       await aiProvider.initialize();
-      
+
       final provider1 = AIProviderModel(
         id: 'priority_test_1',
         name: 'PriorityTest1',
@@ -172,17 +174,17 @@ void main() {
       );
 
       await aiProvider.addProvider(provider1);
-      
+
       // 更新优先级
       await aiProvider.setProviderPriority(provider1.id, 1);
-      
+
       final updated = aiProvider.getProvider(provider1.id);
       expect(updated!.priority, equals(1));
     });
 
     test('should filter enabled providers correctly', () async {
       await aiProvider.initialize();
-      
+
       final enabledProvider = AIProviderModel(
         id: 'enabled_provider',
         name: 'EnabledAI',
@@ -225,7 +227,10 @@ void main() {
       expect(openAIProvider.baseUrl, equals('https://api.openai.com/v1'));
       expect(openAIProvider.enabled, isTrue);
       expect(openAIProvider.supportedModels.length, greaterThan(0));
-      expect(openAIProvider.supportedModels.any((m) => m.modelId == 'gpt-3.5-turbo'), isTrue);
+      expect(
+          openAIProvider.supportedModels
+              .any((m) => m.modelId == 'gpt-3.5-turbo'),
+          isTrue);
     });
 
     test('should create DeepSeek provider with correct configuration', () {
@@ -240,12 +245,15 @@ void main() {
       expect(deepSeekProvider.baseUrl, equals('https://api.deepseek.com/v1'));
       expect(deepSeekProvider.enabled, isTrue);
       expect(deepSeekProvider.supportedModels.length, greaterThan(0));
-      expect(deepSeekProvider.supportedModels.any((m) => m.modelId == 'deepseek-chat'), isTrue);
+      expect(
+          deepSeekProvider.supportedModels
+              .any((m) => m.modelId == 'deepseek-chat'),
+          isTrue);
     });
 
     test('should handle provider lookup correctly', () async {
       await aiProvider.initialize();
-      
+
       final testProvider = AIProviderModel(
         id: 'lookup_test_provider',
         name: 'LookupTestAI',
@@ -272,7 +280,7 @@ void main() {
     test('should handle errors gracefully', () async {
       // 测试在未初始化状态下执行操作
       expect(aiProvider.isInitialized, isFalse);
-      
+
       // 这些操作应该不会抛出异常，但可能设置错误状态
       final invalidProvider = AIProviderModel(
         id: 'invalid_provider',
@@ -287,22 +295,22 @@ void main() {
 
       // 先初始化
       await aiProvider.initialize();
-      
+
       // 然后尝试添加无效provider
       await aiProvider.addProvider(invalidProvider);
-      
+
       // 应该能够处理错误而不崩溃
       expect(aiProvider.isInitialized, isTrue);
     });
 
     test('should manage loading state correctly', () async {
       expect(aiProvider.isLoading, isFalse);
-      
+
       // 初始化时应该设置加载状态
       final initFuture = aiProvider.initialize();
       // 注意：由于异步操作，这里可能无法捕获到loading状态
       await initFuture;
-      
+
       expect(aiProvider.isLoading, isFalse); // 完成后应该为false
     });
 

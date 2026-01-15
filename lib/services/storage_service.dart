@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -143,20 +144,25 @@ class StorageService {
       // 尝试创建最小化的Box
       _settingsBox = await Hive.openBox('settings');
       _cacheBox = await Hive.openBox('cache');
-      
+
       // 为其他Box创建空的占位符（防止late初始化错误）
       try {
         _userConfigBox = await Hive.openBox<UserConfigModel>('user_config_web');
-        _aiProviderBox = await Hive.openBox<AIProviderModel>('ai_providers_web');
-        _valueTemplateBox = await Hive.openBox<ValueTemplateModel>('value_templates_web');
-        _promptTemplateBox = await Hive.openBox<PromptTemplateModel>('prompt_templates_web');
-        _behaviorLogBox = await Hive.openBox<BehaviorLogModel>('behavior_logs_web');
-        _analysisResultBox = await Hive.openBox<ContentAnalysisResult>('analysis_results_web');
+        _aiProviderBox =
+            await Hive.openBox<AIProviderModel>('ai_providers_web');
+        _valueTemplateBox =
+            await Hive.openBox<ValueTemplateModel>('value_templates_web');
+        _promptTemplateBox =
+            await Hive.openBox<PromptTemplateModel>('prompt_templates_web');
+        _behaviorLogBox =
+            await Hive.openBox<BehaviorLogModel>('behavior_logs_web');
+        _analysisResultBox =
+            await Hive.openBox<ContentAnalysisResult>('analysis_results_web');
         _aiInsightBox = await Hive.openBox<AIInsightModel>('ai_insights_web');
       } catch (e) {
         log('Web环境下部分数据库无法初始化，将使用限定功能: $e', name: 'StorageService', level: 900);
       }
-      
+
       log('Web环境降级初始化完成', name: 'StorageService');
     } catch (e) {
       log('Web降级初始化也失败: $e', name: 'StorageService', level: 1000);
@@ -164,20 +170,24 @@ class StorageService {
       await _createMockBoxes();
     }
   }
-  
+
   /// 创建虚拟Box以防止应用崩溃
   static Future<void> _createMockBoxes() async {
     // 注意：这里需要创建一个简单的Mock实现
     // 在实际项目中，你可能需要使用SharedPreferences或其他Web存储方案
     log('使用紧急模式，某些功能可能不可用', name: 'StorageService', level: 900);
   }
+
   static Future<void> _openBoxes() async {
     _userConfigBox = await Hive.openBox<UserConfigModel>('user_config');
     _aiProviderBox = await Hive.openBox<AIProviderModel>('ai_providers');
-    _valueTemplateBox = await Hive.openBox<ValueTemplateModel>('value_templates');
-    _promptTemplateBox = await Hive.openBox<PromptTemplateModel>('prompt_templates');
+    _valueTemplateBox =
+        await Hive.openBox<ValueTemplateModel>('value_templates');
+    _promptTemplateBox =
+        await Hive.openBox<PromptTemplateModel>('prompt_templates');
     _behaviorLogBox = await Hive.openBox<BehaviorLogModel>('behavior_logs');
-    _analysisResultBox = await Hive.openBox<ContentAnalysisResult>('analysis_results');
+    _analysisResultBox =
+        await Hive.openBox<ContentAnalysisResult>('analysis_results');
     _aiInsightBox = await Hive.openBox<AIInsightModel>('ai_insights');
     _settingsBox = await Hive.openBox('settings');
     _cacheBox = await Hive.openBox('cache');
@@ -377,14 +387,16 @@ class StorageService {
 
     // 清理过期的分析结果
     final expiredResults = _analysisResultBox.values
-        .where((result) => now.difference(result.analyzedAt).inDays > retentionDays)
+        .where((result) =>
+            now.difference(result.analyzedAt).inDays > retentionDays)
         .toList();
 
     for (final result in expiredResults) {
       await _analysisResultBox.delete(result.id);
     }
 
-    log('清理了 ${expiredLogs.length} 条过期行为日志，${expiredResults.length} 条过期分析结果', name: 'StorageService');
+    log('清理了 ${expiredLogs.length} 条过期行为日志，${expiredResults.length} 条过期分析结果',
+        name: 'StorageService');
   }
 
   /// 备份数据

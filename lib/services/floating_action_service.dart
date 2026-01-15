@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations
 import 'package:flutter/services.dart';
 import 'dart:developer';
 import '../models/behavior_model.dart';
@@ -5,33 +6,35 @@ import '../services/content_capture_service.dart';
 
 /// 悬浮操作服务 - 管理悬浮窗和快捷操作
 class FloatingActionService {
-  static const MethodChannel _channel = MethodChannel('value_filter/floating_action');
-  
+  static const MethodChannel _channel =
+      MethodChannel('value_filter/floating_action');
+
   static FloatingActionService? _instance;
-  static FloatingActionService get instance => _instance ??= FloatingActionService._();
-  
+  static FloatingActionService get instance =>
+      _instance ??= FloatingActionService._();
+
   FloatingActionService._();
-  
+
   bool _isFloatingWindowShown = false;
   Function(String actionType, Map<String, dynamic> data)? _onActionCallback;
-  
+
   /// 显示悬浮窗
   Future<bool> showFloatingWindow() async {
     try {
       final result = await _channel.invokeMethod('showFloatingWindow');
       _isFloatingWindowShown = result as bool? ?? false;
-      
+
       if (_isFloatingWindowShown) {
         _channel.setMethodCallHandler(_handleMethodCall);
       }
-      
+
       return _isFloatingWindowShown;
     } catch (e) {
       log('显示悬浮窗失败: $e');
       return false;
     }
   }
-  
+
   /// 隐藏悬浮窗
   Future<void> hideFloatingWindow() async {
     try {
@@ -42,7 +45,7 @@ class FloatingActionService {
       log('隐藏悬浮窗失败: $e');
     }
   }
-  
+
   /// 更新悬浮窗位置
   Future<void> updateFloatingWindowPosition(double x, double y) async {
     try {
@@ -54,7 +57,7 @@ class FloatingActionService {
       log('更新悬浮窗位置失败: $e');
     }
   }
-  
+
   /// 更新悬浮窗透明度
   Future<void> updateFloatingWindowOpacity(double opacity) async {
     try {
@@ -65,7 +68,7 @@ class FloatingActionService {
       log('更新悬浮窗透明度失败: $e');
     }
   }
-  
+
   /// 显示快捷菜单
   Future<void> showQuickMenu() async {
     try {
@@ -74,7 +77,7 @@ class FloatingActionService {
       log('显示快捷菜单失败: $e');
     }
   }
-  
+
   /// 隐藏快捷菜单
   Future<void> hideQuickMenu() async {
     try {
@@ -83,7 +86,7 @@ class FloatingActionService {
       log('隐藏快捷菜单失败: $e');
     }
   }
-  
+
   /// 执行举报操作
   Future<void> reportContent(String contentText, ReportReason reason) async {
     try {
@@ -92,7 +95,7 @@ class FloatingActionService {
         'reason': reason.index,
         'timestamp': DateTime.now().millisecondsSinceEpoch,
       });
-      
+
       // 触发回调
       _onActionCallback?.call('report', {
         'contentText': contentText,
@@ -103,7 +106,7 @@ class FloatingActionService {
       log('举报内容失败: $e');
     }
   }
-  
+
   /// 执行屏蔽操作
   Future<void> blockContent(String contentText, BlockType blockType) async {
     try {
@@ -112,7 +115,7 @@ class FloatingActionService {
         'blockType': blockType.index,
         'timestamp': DateTime.now().millisecondsSinceEpoch,
       });
-      
+
       // 触发回调
       _onActionCallback?.call('block', {
         'contentText': contentText,
@@ -123,7 +126,7 @@ class FloatingActionService {
       log('屏蔽内容失败: $e');
     }
   }
-  
+
   /// 执行标记操作
   Future<void> markContent(String contentText, MarkType markType) async {
     try {
@@ -132,7 +135,7 @@ class FloatingActionService {
         'markType': markType.index,
         'timestamp': DateTime.now().millisecondsSinceEpoch,
       });
-      
+
       // 触发回调
       _onActionCallback?.call('mark', {
         'contentText': contentText,
@@ -143,7 +146,7 @@ class FloatingActionService {
       log('标记内容失败: $e');
     }
   }
-  
+
   /// 获取当前屏幕内容
   Future<String?> getCurrentContent() async {
     try {
@@ -157,12 +160,13 @@ class FloatingActionService {
       return null;
     }
   }
-  
+
   /// 设置操作回调
-  void setActionCallback(Function(String actionType, Map<String, dynamic> data) callback) {
+  void setActionCallback(
+      Function(String actionType, Map<String, dynamic> data) callback) {
     _onActionCallback = callback;
   }
-  
+
   /// 处理原生方法调用
   Future<dynamic> _handleMethodCall(MethodCall call) async {
     switch (call.method) {
@@ -183,7 +187,7 @@ class FloatingActionService {
         log('未知的方法调用: ${call.method}');
     }
   }
-  
+
   /// 处理悬浮按钮点击
   Future<void> _handleFloatingButtonClick() async {
     try {
@@ -192,12 +196,12 @@ class FloatingActionService {
       log('处理悬浮按钮点击失败: $e');
     }
   }
-  
+
   /// 处理快捷操作
   Future<void> _handleQuickAction(String action) async {
     try {
       final currentContent = await getCurrentContent();
-      
+
       switch (action) {
         case 'report':
           await _showReportDialog(currentContent);
@@ -225,11 +229,11 @@ class FloatingActionService {
       log('处理快捷操作失败: $e');
     }
   }
-  
+
   /// 显示举报对话框
   Future<void> _showReportDialog(String? content) async {
     if (content == null) return;
-    
+
     try {
       await _channel.invokeMethod('showReportDialog', {
         'content': content,
@@ -239,11 +243,11 @@ class FloatingActionService {
       log('显示举报对话框失败: $e');
     }
   }
-  
+
   /// 显示屏蔽对话框
   Future<void> _showBlockDialog(String? content) async {
     if (content == null) return;
-    
+
     try {
       await _channel.invokeMethod('showBlockDialog', {
         'content': content,
@@ -253,10 +257,10 @@ class FloatingActionService {
       log('显示屏蔽对话框失败: $e');
     }
   }
-  
+
   /// 检查悬浮窗状态
   bool get isFloatingWindowShown => _isFloatingWindowShown;
-  
+
   /// 检查是否支持悬浮窗
   Future<bool> isFloatingWindowSupported() async {
     try {
@@ -271,13 +275,13 @@ class FloatingActionService {
 
 /// 举报原因
 enum ReportReason {
-  inappropriate,  // 内容不当
-  spam,          // 垃圾信息
-  harassment,    // 骚扰
-  fakeNews,      // 虚假信息
-  copyright,     // 版权侵犯
-  violence,      // 暴力内容
-  other,         // 其他
+  inappropriate, // 内容不当
+  spam, // 垃圾信息
+  harassment, // 骚扰
+  fakeNews, // 虚假信息
+  copyright, // 版权侵犯
+  violence, // 暴力内容
+  other, // 其他
 }
 
 extension ReportReasonExtension on ReportReason {
@@ -303,10 +307,10 @@ extension ReportReasonExtension on ReportReason {
 
 /// 屏蔽类型
 enum BlockType {
-  temporary,  // 临时屏蔽
-  permanent,  // 永久屏蔽
-  author,     // 屏蔽作者
-  topic,      // 屏蔽话题
+  temporary, // 临时屏蔽
+  permanent, // 永久屏蔽
+  author, // 屏蔽作者
+  topic, // 屏蔽话题
 }
 
 extension BlockTypeExtension on BlockType {
@@ -326,10 +330,10 @@ extension BlockTypeExtension on BlockType {
 
 /// 标记类型
 enum MarkType {
-  like,     // 喜欢
-  dislike,  // 不喜欢
+  like, // 喜欢
+  dislike, // 不喜欢
   bookmark, // 书签
-  share,    // 分享
+  share, // 分享
 }
 
 extension MarkTypeExtension on MarkType {
@@ -345,7 +349,7 @@ extension MarkTypeExtension on MarkType {
         return '分享';
     }
   }
-  
+
   BehaviorType get behaviorType {
     switch (this) {
       case MarkType.like:

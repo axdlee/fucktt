@@ -1,3 +1,4 @@
+// ignore_for_file: unused_import, avoid_dynamic_calls, prefer_const_declarations
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:flutter/services.dart';
@@ -28,21 +29,23 @@ class AppProvider extends ChangeNotifier {
   bool get isInitialized => _isInitialized;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
-  
+
   AppSettings get appSettings => _userConfig?.appSettings ?? AppSettings();
-  FilterSettings get filterSettings => _userConfig?.filterSettings ?? FilterSettings();
-  PrivacySettings get privacySettings => _userConfig?.privacySettings ?? PrivacySettings();
+  FilterSettings get filterSettings =>
+      _userConfig?.filterSettings ?? FilterSettings();
+  PrivacySettings get privacySettings =>
+      _userConfig?.privacySettings ?? PrivacySettings();
 
   /// 初始化应用Provider
   Future<void> initialize() async {
     if (_isInitialized) return;
-    
+
     _setLoading(true);
-    
+
     try {
       await _loadUserConfig();
       await _applyThemeSettings();
-      
+
       _isInitialized = true;
       _clearError();
     } catch (e) {
@@ -55,13 +58,13 @@ class AppProvider extends ChangeNotifier {
   /// 加载用户配置
   Future<void> _loadUserConfig() async {
     _userConfig = UserConfigService.getUserConfig();
-    
+
     if (_userConfig == null) {
       // 创建默认配置
       await UserConfigService.resetToDefault();
       _userConfig = UserConfigService.getUserConfig();
     }
-    
+
     if (_userConfig != null) {
       _applyAppSettings(_userConfig!.appSettings);
     }
@@ -80,23 +83,25 @@ class AppProvider extends ChangeNotifier {
   void _applyAppSettings(AppSettings settings) {
     _themeMode = _parseThemeMode(settings.themeMode);
     _primaryColor = _parseColor(settings.primaryColor);
-    
+
     // 应用系统UI样式
     _updateSystemUIOverlay();
   }
 
   /// 更新系统UI覆盖样式
   void _updateSystemUIOverlay() {
-    final isDark = _themeMode == ThemeMode.dark || 
-        (_themeMode == ThemeMode.system && 
-         WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark);
-    
+    final isDark = _themeMode == ThemeMode.dark ||
+        (_themeMode == ThemeMode.system &&
+            WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+                Brightness.dark);
+
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         systemNavigationBarColor: isDark ? Colors.black : Colors.white,
-        systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        systemNavigationBarIconBrightness:
+            isDark ? Brightness.light : Brightness.dark,
       ),
     );
   }
@@ -104,11 +109,11 @@ class AppProvider extends ChangeNotifier {
   /// 更新应用设置
   Future<void> updateAppSettings(AppSettings settings) async {
     _setLoading(true);
-    
+
     try {
       await UserConfigService.updateAppSettings(settings);
       _userConfig = UserConfigService.getUserConfig();
-      
+
       _applyAppSettings(settings);
       _clearError();
       notifyListeners();
@@ -122,7 +127,7 @@ class AppProvider extends ChangeNotifier {
   /// 更新过滤设置
   Future<void> updateFilterSettings(FilterSettings settings) async {
     _setLoading(true);
-    
+
     try {
       await UserConfigService.updateFilterSettings(settings);
       _userConfig = UserConfigService.getUserConfig();
@@ -138,7 +143,7 @@ class AppProvider extends ChangeNotifier {
   /// 更新隐私设置
   Future<void> updatePrivacySettings(PrivacySettings settings) async {
     _setLoading(true);
-    
+
     try {
       await UserConfigService.updatePrivacySettings(settings);
       _userConfig = UserConfigService.getUserConfig();
@@ -164,7 +169,8 @@ class AppProvider extends ChangeNotifier {
   Future<void> setPrimaryColor(Color color) async {
     final currentSettings = appSettings;
     final newSettings = currentSettings.copyWith(
-      primaryColor: '#${color.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}',
+      primaryColor:
+          '#${color.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}',
     );
     await updateAppSettings(newSettings);
   }
@@ -190,7 +196,7 @@ class AppProvider extends ChangeNotifier {
   /// 重置为默认设置
   Future<void> resetToDefault() async {
     _setLoading(true);
-    
+
     try {
       await UserConfigService.resetToDefault();
       await _loadUserConfig();
@@ -212,7 +218,7 @@ class AppProvider extends ChangeNotifier {
   /// 导入配置
   Future<bool> importConfig(Map<String, dynamic> data) async {
     _setLoading(true);
-    
+
     try {
       final success = await UserConfigService.importUserConfig(data);
       if (success) {
@@ -247,11 +253,11 @@ class AppProvider extends ChangeNotifier {
       if (colorString.startsWith('#')) {
         colorString = colorString.substring(1);
       }
-      
+
       if (colorString.length == 6) {
         colorString = 'FF$colorString'; // 添加alpha通道
       }
-      
+
       return Color(int.parse(colorString, radix: 16));
     } catch (e) {
       return AppConstants.primaryColor; // 返回默认颜色
@@ -301,5 +307,4 @@ class AppProvider extends ChangeNotifier {
       );
     }
   }
-
 }

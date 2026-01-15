@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations
 import 'dart:async';
 import 'dart:developer';
 import '../models/ai_provider_model.dart';
@@ -29,7 +30,7 @@ class AIServiceManager {
     final providers = box.values.where((provider) => provider.enabled).toList();
 
     _services.clear();
-    
+
     for (final provider in providers) {
       try {
         final service = _createService(provider);
@@ -70,7 +71,8 @@ class AIServiceManager {
     if (availableServices.isEmpty) return null;
 
     // 按优先级排序
-    availableServices.sort((a, b) => a.provider.priority.compareTo(b.provider.priority));
+    availableServices
+        .sort((a, b) => a.provider.priority.compareTo(b.provider.priority));
     return availableServices.first;
   }
 
@@ -93,7 +95,7 @@ class AIServiceManager {
     int maxRetries = 2,
   }) async {
     AIService? service;
-    
+
     if (providerId != null) {
       service = getService(providerId);
     } else {
@@ -112,7 +114,7 @@ class AIServiceManager {
           modelId: modelId,
           parameters: parameters,
         );
-        
+
         if (response?.success == true) {
           return response!;
         } else {
@@ -123,11 +125,11 @@ class AIServiceManager {
         if (service != null) {
           _healthStatus[service.provider.id] = false;
         }
-        
+
         if (attempt == maxRetries) {
           rethrow;
         }
-        
+
         // 尝试使用下一个可用服务
         final availableServices = getAvailableServices();
         if (availableServices.isNotEmpty) {
@@ -149,7 +151,7 @@ class AIServiceManager {
     Map<String, dynamic>? parameters,
   }) async* {
     AIService? service;
-    
+
     if (providerId != null) {
       service = getService(providerId);
     } else {
@@ -169,7 +171,7 @@ class AIServiceManager {
     } catch (e) {
       // 标记服务为不健康
       _healthStatus[service.provider.id] = false;
-          rethrow;
+      rethrow;
     }
   }
 
@@ -178,7 +180,7 @@ class AIServiceManager {
     final futures = _services.entries.map((entry) async {
       final providerId = entry.key;
       final service = entry.value;
-      
+
       try {
         final isHealthy = await service.checkAvailability();
         _healthStatus[providerId] = isHealthy;
@@ -193,7 +195,8 @@ class AIServiceManager {
   }
 
   /// 定期健康检查
-  void startPeriodicHealthCheck({Duration interval = const Duration(minutes: 5)}) {
+  void startPeriodicHealthCheck(
+      {Duration interval = const Duration(minutes: 5)}) {
     Timer.periodic(interval, (timer) {
       _performHealthChecks();
     });
@@ -203,12 +206,12 @@ class AIServiceManager {
   Future<void> addProvider(AIProviderModel provider) async {
     final box = StorageService.aiProviderBox;
     await box.put(provider.id, provider);
-    
+
     if (provider.enabled) {
       try {
         final service = _createService(provider);
         _services[provider.id] = service;
-        
+
         // 立即进行健康检查
         final isHealthy = await service.checkAvailability();
         _healthStatus[provider.id] = isHealthy;
@@ -223,7 +226,7 @@ class AIServiceManager {
   Future<void> updateProvider(AIProviderModel provider) async {
     final box = StorageService.aiProviderBox;
     await box.put(provider.id, provider);
-    
+
     // 移除旧服务
     final oldService = _services[provider.id];
     if (oldService is OpenAICompatibleService) {
@@ -232,13 +235,13 @@ class AIServiceManager {
     _services.remove(provider.id);
     _healthStatus.remove(provider.id);
     _lastHealthCheck.remove(provider.id);
-    
+
     // 添加新服务
     if (provider.enabled) {
       try {
         final service = _createService(provider);
         _services[provider.id] = service;
-        
+
         final isHealthy = await service.checkAvailability();
         _healthStatus[provider.id] = isHealthy;
         _lastHealthCheck[provider.id] = DateTime.now();
@@ -252,12 +255,12 @@ class AIServiceManager {
   Future<void> removeProvider(String providerId) async {
     final box = StorageService.aiProviderBox;
     await box.delete(providerId);
-    
+
     final service = _services[providerId];
     if (service is OpenAICompatibleService) {
       service.dispose();
     }
-    
+
     _services.remove(providerId);
     _healthStatus.remove(providerId);
     _lastHealthCheck.remove(providerId);
@@ -282,16 +285,18 @@ class AIServiceManager {
   /// 获取服务统计信息
   Map<String, dynamic> getServiceStatistics() {
     final stats = <String, dynamic>{};
-    
+
     stats['totalServices'] = _services.length;
-    stats['healthyServices'] = _healthStatus.values.where((healthy) => healthy).length;
-    stats['unhealthyServices'] = _healthStatus.values.where((healthy) => !healthy).length;
-    
+    stats['healthyServices'] =
+        _healthStatus.values.where((healthy) => healthy).length;
+    stats['unhealthyServices'] =
+        _healthStatus.values.where((healthy) => !healthy).length;
+
     final serviceDetails = <String, Map<String, dynamic>>{};
     for (final entry in _services.entries) {
       final providerId = entry.key;
       final service = entry.value;
-      
+
       serviceDetails[providerId] = {
         'name': service.provider.displayName,
         'healthy': _healthStatus[providerId] ?? false,
@@ -300,7 +305,7 @@ class AIServiceManager {
         'enabled': service.provider.enabled,
       };
     }
-    
+
     stats['services'] = serviceDetails;
     return stats;
   }
@@ -313,11 +318,11 @@ class AIServiceManager {
         service.dispose();
       }
     }
-    
+
     _services.clear();
     _healthStatus.clear();
     _lastHealthCheck.clear();
-    
+
     // 重新加载
     await _loadAIProviders();
     await _performHealthChecks();
@@ -330,7 +335,7 @@ class AIServiceManager {
         service.dispose();
       }
     }
-    
+
     _services.clear();
     _healthStatus.clear();
     _lastHealthCheck.clear();

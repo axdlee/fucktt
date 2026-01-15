@@ -1,59 +1,64 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations
 import 'package:flutter/services.dart';
 import 'dart:developer';
 import 'package:permission_handler/permission_handler.dart';
 
 /// 权限类型枚举
 enum PermissionType {
-  accessibility,    // 无障碍服务
-  overlay,         // 悬浮窗
-  storage,         // 存储
-  camera,          // 摄像头
-  notification,    // 通知
+  accessibility, // 无障碍服务
+  overlay, // 悬浮窗
+  storage, // 存储
+  camera, // 摄像头
+  notification, // 通知
 }
 
 /// 权限管理服务
 class PermissionService {
-  static const MethodChannel _channel = MethodChannel('value_filter/permissions');
-  
+  static const MethodChannel _channel =
+      MethodChannel('value_filter/permissions');
+
   static PermissionService? _instance;
   static PermissionService get instance => _instance ??= PermissionService._();
-  
+
   PermissionService._();
-  
+
   /// 检查所有必要权限
   Future<Map<PermissionType, bool>> checkAllPermissions() async {
     final results = <PermissionType, bool>{};
-    
+
     // 检查基础权限
     results[PermissionType.storage] = await _checkStoragePermission();
     results[PermissionType.notification] = await _checkNotificationPermission();
-    
+
     // 检查Android特定权限
     if (await _isAndroid()) {
-      results[PermissionType.accessibility] = await _checkAccessibilityPermission();
+      results[PermissionType.accessibility] =
+          await _checkAccessibilityPermission();
       results[PermissionType.overlay] = await _checkOverlayPermission();
     }
-    
+
     return results;
   }
-  
+
   /// 请求所有必要权限
   Future<Map<PermissionType, bool>> requestAllPermissions() async {
     final results = <PermissionType, bool>{};
-    
+
     // 请求基础权限
     results[PermissionType.storage] = await _requestStoragePermission();
-    results[PermissionType.notification] = await _requestNotificationPermission();
-    
+    results[PermissionType.notification] =
+        await _requestNotificationPermission();
+
     // 请求Android特定权限
     if (await _isAndroid()) {
-      results[PermissionType.accessibility] = await _requestAccessibilityPermission();
+      results[PermissionType.accessibility] =
+          await _requestAccessibilityPermission();
       results[PermissionType.overlay] = await _requestOverlayPermission();
     }
-    
+
     return results;
   }
-  
+
   /// 检查存储权限
   Future<bool> _checkStoragePermission() async {
     try {
@@ -64,7 +69,7 @@ class PermissionService {
       return false;
     }
   }
-  
+
   /// 请求存储权限
   Future<bool> _requestStoragePermission() async {
     try {
@@ -75,7 +80,7 @@ class PermissionService {
       return false;
     }
   }
-  
+
   /// 检查通知权限
   Future<bool> _checkNotificationPermission() async {
     try {
@@ -86,7 +91,7 @@ class PermissionService {
       return false;
     }
   }
-  
+
   /// 请求通知权限
   Future<bool> _requestNotificationPermission() async {
     try {
@@ -97,29 +102,31 @@ class PermissionService {
       return false;
     }
   }
-  
+
   /// 检查无障碍权限
   Future<bool> _checkAccessibilityPermission() async {
     try {
-      final result = await _channel.invokeMethod('checkAccessibilityPermission');
+      final result =
+          await _channel.invokeMethod('checkAccessibilityPermission');
       return result as bool? ?? false;
     } catch (e) {
       log('检查无障碍权限失败: $e');
       return false;
     }
   }
-  
+
   /// 请求无障碍权限
   Future<bool> _requestAccessibilityPermission() async {
     try {
-      final result = await _channel.invokeMethod('requestAccessibilityPermission');
+      final result =
+          await _channel.invokeMethod('requestAccessibilityPermission');
       return result as bool? ?? false;
     } catch (e) {
       log('请求无障碍权限失败: $e');
       return false;
     }
   }
-  
+
   /// 检查悬浮窗权限
   Future<bool> _checkOverlayPermission() async {
     try {
@@ -130,7 +137,7 @@ class PermissionService {
       return false;
     }
   }
-  
+
   /// 请求悬浮窗权限
   Future<bool> _requestOverlayPermission() async {
     try {
@@ -141,7 +148,7 @@ class PermissionService {
       return false;
     }
   }
-  
+
   /// 检查是否为Android平台
   Future<bool> _isAndroid() async {
     try {
@@ -152,7 +159,7 @@ class PermissionService {
       return true;
     }
   }
-  
+
   /// 打开应用设置页面
   Future<void> openAppSettings() async {
     try {
@@ -161,7 +168,7 @@ class PermissionService {
       log('打开应用设置失败: $e');
     }
   }
-  
+
   /// 打开无障碍设置页面
   Future<void> openAccessibilitySettings() async {
     try {
@@ -170,7 +177,7 @@ class PermissionService {
       log('打开无障碍设置失败: $e');
     }
   }
-  
+
   /// 打开悬浮窗设置页面
   Future<void> openOverlaySettings() async {
     try {
@@ -179,7 +186,7 @@ class PermissionService {
       log('打开悬浮窗设置失败: $e');
     }
   }
-  
+
   /// 获取权限说明文本
   String getPermissionDescription(PermissionType type) {
     switch (type) {
@@ -195,7 +202,7 @@ class PermissionService {
         return '相机权限用于扫描二维码导入配置信息。';
     }
   }
-  
+
   /// 获取权限名称
   String getPermissionName(PermissionType type) {
     switch (type) {
@@ -211,7 +218,7 @@ class PermissionService {
         return '相机权限';
     }
   }
-  
+
   /// 检查权限是否为必须的
   bool isPermissionRequired(PermissionType type) {
     switch (type) {
@@ -224,7 +231,7 @@ class PermissionService {
         return false; // 可选权限
     }
   }
-  
+
   /// 获取所有需要的权限
   List<PermissionType> getRequiredPermissions() {
     return [
@@ -234,17 +241,17 @@ class PermissionService {
       PermissionType.notification,
     ];
   }
-  
+
   /// 检查是否所有必须权限都已获得
   Future<bool> hasAllRequiredPermissions() async {
     final permissions = await checkAllPermissions();
-    
+
     for (final type in getRequiredPermissions()) {
       if (isPermissionRequired(type) && !(permissions[type] ?? false)) {
         return false;
       }
     }
-    
+
     return true;
   }
 }

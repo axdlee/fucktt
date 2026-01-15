@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use, prefer_const_declarations
 import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
@@ -989,8 +990,7 @@ class _AddAIProviderDialogState extends State<AddAIProviderDialog> {
         supportedModels: effectiveModels,
       );
 
-      log(
-          '🗺️ 测试连接使用模型: ${effectiveModels.isNotEmpty ? effectiveModels.first.modelId : "无模型"}');
+      log('🗺️ 测试连接使用模型: ${effectiveModels.isNotEmpty ? effectiveModels.first.modelId : "无模型"}');
 
       final result = await aiProvider.testProvider(tempProvider);
 

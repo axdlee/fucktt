@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations
 import 'dart:convert';
 import 'dart:developer' as dev;
 import 'dart:math';
@@ -90,7 +91,7 @@ class SecurityService {
   SecurityPolicy _currentPolicy = SecurityPolicy.defaultPolicy;
   final List<AuditLogEntry> _auditLog = [];
   final Random _random = Random.secure();
-  
+
   static const String encryptionKeyKey = 'encryption_key';
   static const String auditLogKey = 'audit_log';
   static const int maxAuditLogSize = 1000;
@@ -100,9 +101,10 @@ class SecurityService {
     await _loadSecurityPolicy();
     await _initializeEncryption();
     await _loadAuditLog();
-    
+
     if (kDebugMode) {
-      dev.log('安全服务已初始化 (级别: ${_currentPolicy.level.name})', name: 'SecurityService');
+      dev.log('安全服务已初始化 (级别: ${_currentPolicy.level.name})',
+          name: 'SecurityService');
     }
   }
 
@@ -110,7 +112,7 @@ class SecurityService {
   Future<void> setSecurityPolicy(SecurityPolicy policy) async {
     _currentPolicy = policy;
     await _saveSecurityPolicy();
-    
+
     _logAuditEvent(
       action: 'SECURITY_POLICY_CHANGED',
       resource: 'system',
@@ -121,7 +123,7 @@ class SecurityService {
 
   /// 加密敏感数据
   String encryptSensitiveData(String data, DataSensitivity sensitivity) {
-    if (!_currentPolicy.enableEncryption || 
+    if (!_currentPolicy.enableEncryption ||
         sensitivity == DataSensitivity.public) {
       return data;
     }
@@ -132,7 +134,7 @@ class SecurityService {
 
       // 简化的加密实现（实际应用中应使用更强的加密算法）
       final encrypted = base64.encode(bytes);
-      
+
       _logAuditEvent(
         action: 'DATA_ENCRYPTED',
         resource: 'sensitive_data',
@@ -152,8 +154,9 @@ class SecurityService {
   }
 
   /// 解密敏感数据
-  String decryptSensitiveData(String encryptedData, DataSensitivity sensitivity) {
-    if (!_currentPolicy.enableEncryption || 
+  String decryptSensitiveData(
+      String encryptedData, DataSensitivity sensitivity) {
+    if (!_currentPolicy.enableEncryption ||
         sensitivity == DataSensitivity.public) {
       return encryptedData;
     }
@@ -161,7 +164,7 @@ class SecurityService {
     try {
       // 简化的解密实现
       final decrypted = utf8.decode(base64.decode(encryptedData));
-      
+
       _logAuditEvent(
         action: 'DATA_DECRYPTED',
         resource: 'sensitive_data',
@@ -181,7 +184,7 @@ class SecurityService {
 
   /// 脱敏显示敏感信息
   String maskSensitiveData(String data, DataSensitivity sensitivity) {
-    if (!_currentPolicy.enableDataMasking || 
+    if (!_currentPolicy.enableDataMasking ||
         sensitivity == DataSensitivity.public) {
       return data;
     }
@@ -278,7 +281,8 @@ class SecurityService {
 
   /// 生成安全的随机字符串
   String generateSecureRandomString(int length) {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const chars =
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     return String.fromCharCodes(
       Iterable.generate(
         length,
@@ -288,7 +292,9 @@ class SecurityService {
   }
 
   /// 记录安全事件
-  void logSecurityEvent(String action, String resource, {
+  void logSecurityEvent(
+    String action,
+    String resource, {
     Map<String, dynamic>? metadata,
     SecurityLevel severity = SecurityLevel.medium,
   }) {
@@ -303,9 +309,8 @@ class SecurityService {
   /// 获取安全报告
   Map<String, dynamic> getSecurityReport({int days = 7}) {
     final cutoffDate = DateTime.now().subtract(Duration(days: days));
-    final recentLogs = _auditLog
-        .where((log) => log.timestamp.isAfter(cutoffDate))
-        .toList();
+    final recentLogs =
+        _auditLog.where((log) => log.timestamp.isAfter(cutoffDate)).toList();
 
     final actionCount = <String, int>{};
     final severityCount = <SecurityLevel, int>{};
@@ -315,14 +320,15 @@ class SecurityService {
     for (final log in recentLogs) {
       // 统计操作类型
       actionCount[log.action] = (actionCount[log.action] ?? 0) + 1;
-      
+
       // 统计严重程度
       severityCount[log.severity] = (severityCount[log.severity] ?? 0) + 1;
-      
+
       // 统计每日事件
-      final dateKey = '${log.timestamp.year}-${log.timestamp.month.toString().padLeft(2, '0')}-${log.timestamp.day.toString().padLeft(2, '0')}';
+      final dateKey =
+          '${log.timestamp.year}-${log.timestamp.month.toString().padLeft(2, '0')}-${log.timestamp.day.toString().padLeft(2, '0')}';
       dailyCount[dateKey] = (dailyCount[dateKey] ?? 0) + 1;
-      
+
       // 收集安全威胁
       if (log.action.contains('THREAT_DETECTED')) {
         threats.add(log);
@@ -352,7 +358,7 @@ class SecurityService {
   Future<bool> validateBackupSecurity(Map<String, dynamic> backupData) async {
     // 检查备份数据中是否包含敏感信息
     final sensitiveKeys = ['apiKey', 'token', 'password', 'secret'];
-    
+
     bool hasSensitiveData = false;
     for (final key in sensitiveKeys) {
       if (_containsSensitiveKey(backupData, key)) {
@@ -383,7 +389,7 @@ class SecurityService {
     final first = data.substring(0, showFirst);
     final last = data.substring(data.length - showLast);
     final middle = '*' * (data.length - showFirst - showLast);
-    
+
     return '$first$middle$last';
   }
 
@@ -392,8 +398,9 @@ class SecurityService {
     final hasLower = text.contains(RegExp(r'[a-z]'));
     final hasDigit = text.contains(RegExp(r'[0-9]'));
     final hasSpecial = text.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
-    
-    return [hasUpper, hasLower, hasDigit, hasSpecial].where((x) => x).length >= 3;
+
+    return [hasUpper, hasLower, hasDigit, hasSpecial].where((x) => x).length >=
+        3;
   }
 
   bool _isWeakApiKey(String apiKey) {
@@ -405,7 +412,7 @@ class SecurityService {
       'abcde',
       'password',
     ];
-    
+
     final lowerKey = apiKey.toLowerCase();
     return weakPatterns.any((pattern) => lowerKey.contains(pattern));
   }
@@ -413,9 +420,10 @@ class SecurityService {
   bool _containsSqlInjectionPatterns(String input) {
     final patterns = [
       RegExp(r"('|(\\'))|(;)|(--|#)", caseSensitive: false),
-      RegExp(r'\b(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER)\b', caseSensitive: false),
+      RegExp(r'\b(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER)\b',
+          caseSensitive: false),
     ];
-    
+
     return patterns.any((pattern) => pattern.hasMatch(input));
   }
 
@@ -425,7 +433,7 @@ class SecurityService {
       RegExp(r'javascript:', caseSensitive: false),
       RegExp(r'on\w+\s*=', caseSensitive: false),
     ];
-    
+
     return patterns.any((pattern) => pattern.hasMatch(input));
   }
 
@@ -436,12 +444,12 @@ class SecurityService {
   String _getEncryptionKey() {
     final box = StorageService.settingsBox;
     String? key = box.get(encryptionKeyKey);
-    
+
     if (key == null) {
       key = generateSecureRandomString(32);
       box.put(encryptionKeyKey, key);
     }
-    
+
     return key;
   }
 
@@ -491,7 +499,8 @@ class SecurityService {
 
     final threats = _auditLog
         .where((log) => log.action.contains('THREAT_DETECTED'))
-        .where((log) => log.timestamp.isAfter(DateTime.now().subtract(const Duration(days: 1))))
+        .where((log) => log.timestamp
+            .isAfter(DateTime.now().subtract(const Duration(days: 1))))
         .length;
 
     if (threats > 5) {

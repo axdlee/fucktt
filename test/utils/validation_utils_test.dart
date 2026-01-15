@@ -76,7 +76,9 @@ void main() {
       test('有效URL', () {
         expect(ValidationUtils.isValidUrl('https://example.com'), isTrue);
         expect(ValidationUtils.isValidUrl('http://example.com'), isTrue);
-        expect(ValidationUtils.isValidUrl('https://example.com/path?param=value'), isTrue);
+        expect(
+            ValidationUtils.isValidUrl('https://example.com/path?param=value'),
+            isTrue);
       });
 
       test('无效URL', () {
