@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, use_build_context_synchronously, prefer_final_locals, prefer_const_constructors, unawaited_futures, unnecessary_to_list_in_spreads, unused_element
+// ignore_for_file: unnecessary_import
 import 'dart:ui';
 import 'package:flutter/material.dart';
 

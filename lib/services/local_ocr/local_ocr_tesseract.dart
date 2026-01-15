@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_declarations, prefer_final_locals, prefer_final_fields, unawaited_futures, use_build_context_synchronously
 import 'dart:typed_data';
 import 'dart:isolate';
 import 'dart:math' as math;

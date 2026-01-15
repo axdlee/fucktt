@@ -1,0 +1,215 @@
+name: Coverage Report
+
+# T107 [US3]: 覆盖率上传流水线
+# 功能：上传覆盖率到Codecov或类似服务
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # 获取完整历史记录用于Codecov
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Verify Flutter installation
+        run: flutter --version
+
+      # ========== 运行测试并生成覆盖率 ==========
+      - name: Run tests with coverage
+        run: |
+          echo "::group::Running tests with coverage"
+          flutter test --coverage --coverage-path=coverage/lcov.info
+          echo "::endgroup::"
+
+      # ========== 安装lcov ==========
+      - name: Install lcov
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lcov
+
+      # ========== 过滤不需要的文件 ==========
+      - name: Filter coverage
+        run: |
+          echo "::group::Filtering coverage"
+          # 移除生成的文件、测试文件等
+          lcov --remove coverage/lcov.info \
+            '**/*.g.dart' \
+            '**/*.freezed.dart' \
+            '**/generated/**' \
+            '**/l10n/**' \
+            '**/test/**' \
+            -o coverage/lcov_filtered.info
+
+          # 使用过滤后的文件
+          mv coverage/lcov_filtered.info coverage/lcov.info
+          echo "::endgroup::"
+
+      # ========== 生成HTML报告 ==========
+      - name: Generate HTML coverage report
+        run: |
+          echo "::group::Generating HTML coverage report"
+          genhtml coverage/lcov.info \
+            -o coverage/html \
+            --title "Value Filter Coverage Report" \
+            --show-details \
+            --legend
+          echo "::endgroup::"
+
+      # ========== 计算覆盖率统计 ==========
+      - name: Calculate coverage statistics
+        id: coverage
+        run: |
+          echo "::group::Coverage Statistics"
+
+          # 提取覆盖率信息
+          lcov --summary coverage/lcov.info > coverage_summary.txt 2>&1
+
+          # 解析行覆盖率
+          line_coverage=$(grep "lines" coverage_summary.txt | awk '{print $2}' | cut -d'%' -f1 || echo "0")
+          # 解析函数覆盖率
+          function_coverage=$(grep "functions" coverage_summary.txt | awk '{print $2}' | cut -d'%' -f1 || echo "0")
+
+          echo "line_coverage=$line_coverage" >> $GITHUB_OUTPUT
+          echo "function_coverage=$function_coverage" >> $GITHUB_OUTPUT
+
+          echo "📊 覆盖率统计："
+          echo "  - 行覆盖率: ${line_coverage}%"
+          echo "  - 函数覆盖率: ${function_coverage}%"
+
+          # 检查是否达到目标
+          threshold=75
+          if (( $(echo "$line_coverage >= $threshold" | bc -l) )); then
+            echo "✅ 行覆盖率达到目标 (${line_coverage}% >= ${threshold}%)"
+            echo "coverage_status=success" >> $GITHUB_OUTPUT
+          else
+            echo "⚠️ 行覆盖率未达到目标 (${line_coverage}% < ${threshold}%)"
+            echo "  目标: ${threshold}%"
+            echo "  当前: ${line_coverage}%"
+            echo "  差距: $(echo "$threshold - $line_coverage" | bc)%"
+            echo "coverage_status=warning" >> $GITHUB_OUTPUT
+          fi
+
+          cat coverage_summary.txt
+          echo "::endgroup::"
+
+      # ========== 上传到Codecov (如果配置了CODECOV_TOKEN) ==========
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        continue-on-error: true  # 如果没有token也不失败
+        with:
+          files: ./coverage/lcov.info
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+          verbose: true
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+      # ========== 生成覆盖率徽章数据 ==========
+      - name: Generate coverage badge data
+        run: |
+          echo "::group::Generating coverage badge data"
+          line_coverage="${{ steps.coverage.outputs.line_coverage }}"
+
+          # 确定颜色
+          if (( $(echo "$line_coverage >= 80" | bc -l) )); then
+            color="brightgreen"
+          elif (( $(echo "$line_coverage >= 60" | bc -l) )); then
+            color="green"
+          elif (( $(echo "$line_coverage >= 40" | bc -l) )); then
+            color="yellow"
+          elif (( $(echo "$line_coverage >= 20" | bc -l) )); then
+            color="orange"
+          else
+            color="red"
+          fi
+
+          # 生成徽章JSON
+          mkdir -p badges
+          cat > badges/coverage.json << EOF
+{
+  "schemaVersion": 1,
+  "label": "coverage",
+  "message": "${line_coverage}%",
+  "color": "${color}"
+}
+EOF
+          echo "::endgroup::"
+
+      # ========== 上传覆盖率报告到artifacts ==========
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            coverage/
+            badges/
+            coverage_summary.txt
+          retention-days: 90
+
+      # ========== 上传HTML报告到GitHub Pages (可选) ==========
+      - name: Deploy coverage to GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./coverage/html
+          destination_dir: coverage
+
+      # ========== 生成覆盖率报告摘要 ==========
+      - name: Generate coverage summary
+        if: always()
+        run: |
+          echo "::group::Coverage Summary"
+          line_coverage="${{ steps.coverage.outputs.line_coverage }}"
+          function_coverage="${{ steps.coverage.outputs.function_coverage }}"
+          status="${{ steps.coverage.outputs.coverage_status }}"
+
+          echo "### 📊 代码覆盖率报告" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| 指标 | 覆盖率 | 目标 | 状态 |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|--------|------|------|" >> $GITHUB_STEP_SUMMARY
+          echo "| 行覆盖率 | ${line_coverage}% | 75% | $([ "$status" = "success" ] && echo "✅" || echo "⚠️") |" >> $GITHUB_STEP_SUMMARY
+          echo "| 函数覆盖率 | ${function_coverage}% | - | - |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          if [ "$status" = "success" ]; then
+            echo "✅ **覆盖率达标**：代码覆盖率已达到75%的目标！" >> $GITHUB_STEP_SUMMARY
+          else
+            gap=$(echo "75 - $line_coverage" | bc)
+            echo "⚠️ **需要提升**：还需提升 ${gap}% 才能达到75%的目标" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**生成时间**: $(date)" >> $GITHUB_STEP_SUMMARY
+          echo "**Commit**: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+          echo "::endgroup::"
+
+      # ========== 覆盖率未达标时发出警告 ==========
+      - name: Coverage check
+        if: steps.coverage.outputs.coverage_status != 'success'
+        run: |
+          echo "::warning::代码覆盖率未达到75%的目标，当前为 ${{ steps.coverage.outputs.line_coverage }}%"
+          # 注意：这里不使用exit 1，因为我们希望CI继续运行
+          # 但会在PR中显示警告

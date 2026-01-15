@@ -1,3 +1,4 @@
+// ignore_for_file: unnecessary_brace_in_string_interps, unnecessary_string_escapes, valid_regexps, prefer_single_quotes, sort_child_properties_last
 import 'dart:developer' as developer;
 
 /// 权限缓存管理器

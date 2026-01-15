@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../services/ocr/ocr_strategy.dart';
@@ -45,12 +46,15 @@ class OCRStrategySelectionCard extends StatelessWidget {
             return Card(
               margin: EdgeInsets.only(bottom: 8.h),
               color: isSelected
-                  ? AppConstants.primaryColor.withOpacity(0.1)
+                  ? AppConstants.primaryColor.withValues(alpha: 0.1)
                   : null,
               child: ListTile(
                 leading: Radio<OCRStrategy>(
+                  // ignore: deprecated_member_use
                   value: strategy,
+                  // ignore: deprecated_member_use
                   groupValue: status?.currentStrategy,
+                  // ignore: deprecated_member_use
                   onChanged: (value) {
                     if (value != null) {
                       onStrategyChanged(value);

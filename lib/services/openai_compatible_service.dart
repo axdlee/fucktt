@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_dynamic_calls
+// ignore_for_file: prefer_const_declarations
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:async';
@@ -228,9 +230,11 @@ class OpenAICompatibleService implements AIService {
     String model,
     Map<String, dynamic>? parameters,
   ) {
-    final modelConfig = _provider.supportedModels
-        .where((config) => config.modelId == model)
-        .firstOrNull;
+    final modelConfig =
+        _provider.supportedModels.cast<ModelConfig?>().firstWhere(
+              (config) => config?.modelId == model,
+              orElse: () => null,
+            );
 
     final Map<String, dynamic> config = {};
     if (modelConfig != null) {
@@ -267,8 +271,4 @@ class OpenAICompatibleService implements AIService {
   void dispose() {
     _dio.close();
   }
-}
-
-extension on List<ModelConfig> {
-  ModelConfig? get firstOrNull => isEmpty ? null : first;
 }

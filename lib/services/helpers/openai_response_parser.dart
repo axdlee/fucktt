@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls
 import '../ai_service_interface.dart';
 
 /// OpenAI兼容服务的响应解析器

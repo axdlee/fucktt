@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_final_locals, use_build_context_synchronously
 import 'package:flutter/material.dart';
 
 import '../../providers/values_provider.dart';

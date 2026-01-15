@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import '../../models/value_template_model.dart';
 
 /// 价值观内容匹配器

@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_relative_imports
 import 'package:value_filter/abstract/i_performance_monitor.dart';
 
 /// APM服务

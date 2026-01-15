@@ -1,3 +1,4 @@
+// ignore_for_file: comment_references, dangling_library_doc_comments
 /// OCR结果数据模型
 
 /// OCR识别结果

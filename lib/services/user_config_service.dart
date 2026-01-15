@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import '../models/user_config_model.dart';
 import '../models/app_settings_model.dart';
 import '../models/filter_settings_model.dart';

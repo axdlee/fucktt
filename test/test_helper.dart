@@ -1,10 +1,12 @@
+// ignore_for_file: prefer_final_fields, prefer_final_locals
+// ignore_for_file: depend_on_referenced_packages
+// ignore_for_file: avoid_print
+// ignore_for_file: unused_field
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:synchronized/synchronized.dart';
 import 'package:value_filter/services/storage_service.dart';
-import 'package:value_filter/models/value_template_model.dart';
-import 'package:value_filter/models/ai_provider_model.dart';
 
 import 'mocks/mock_path_provider.dart';
 
@@ -13,6 +15,7 @@ class TestHelper {
   static bool _isInitialized = false;
   static final _lock = Lock();
   static final Set<String> _openedBoxes = {};
+  static bool _isTestEnvironment = false;
 
   /// 初始化测试环境
   static Future<void> initializeTestEnvironment() async {
@@ -40,16 +43,8 @@ class TestHelper {
     // 初始化Hive
     Hive.init('./test/temp');
 
-    // 预注册必要的适配器
-    if (!Hive.isAdapterRegistered(1)) {
-      Hive.registerAdapter(AIProviderModelAdapter());
-    }
-    if (!Hive.isAdapterRegistered(2)) {
-      Hive.registerAdapter(ModelConfigAdapter());
-    }
-    if (!Hive.isAdapterRegistered(3)) {
-      Hive.registerAdapter(ValueTemplateModelAdapter());
-    }
+    // 注意：不再在这里注册适配器，让StorageService.init()来注册
+    // 避免重复注册适配器
   }
 
   /// 清理测试环境
@@ -70,7 +65,32 @@ class TestHelper {
       // 重置StorageService状态
       await StorageService.reset();
 
-      // 清理Hive
+      // 不再清理Hive，避免适配器注册状态丢失
+      // 测试之间共享Hive实例
+
+      _isInitialized = false;
+    });
+  }
+
+  /// 完全清理测试环境（在所有测试结束后调用）
+  static Future<void> cleanupTestEnvironmentFull() async {
+    await _lock.synchronized(() async {
+      // 关闭所有已打开的测试Box
+      for (final boxName in _openedBoxes.toList()) {
+        if (Hive.isBoxOpen(boxName)) {
+          try {
+            await Hive.box(boxName).close();
+          } catch (e) {
+            print('⚠️ 关闭Box失败: $boxName - $e');
+          }
+        }
+      }
+      _openedBoxes.clear();
+
+      // 重置StorageService状态
+      await StorageService.reset();
+
+      // 清理Hive（完全重置）
       try {
         await Hive.deleteFromDisk();
         await Hive.close();

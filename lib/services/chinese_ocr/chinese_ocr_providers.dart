@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_dynamic_calls
+// ignore_for_file: prefer_const_constructors
 /// 中文OCR服务提供商配置
 /// 支持百度、腾讯、阿里云、科大讯飞
 library;

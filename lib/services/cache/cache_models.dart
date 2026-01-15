@@ -1,4 +1,4 @@
-library cache_models;
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 
 /// L1 内存缓存条目
 class CacheEntry<T> {

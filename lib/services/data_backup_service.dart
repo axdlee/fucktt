@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'backup/backup_models.dart';
 import 'backup/backup_file_operations.dart';
 import 'backup/backup_data_manager.dart';

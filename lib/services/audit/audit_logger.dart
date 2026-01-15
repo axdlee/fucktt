@@ -1,3 +1,6 @@
+// ignore_for_file: prefer_relative_imports
+// ignore_for_file: prefer_final_locals
+// ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:value_filter/abstract/i_audit_logger.dart';
 import 'package:value_filter/models/audit_event_model.dart';
 import 'package:value_filter/services/storage/box_initializer.dart';

@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls
 import '../../services/behavior_log_service.dart';
 import '../../services/storage_service.dart';
 import '../../models/behavior_types.dart';

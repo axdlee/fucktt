@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'dart:developer';
 
 import '../../models/ai_provider_model.dart';
@@ -36,8 +37,8 @@ class AIModelConfigHelper {
       } else {
         // 如果选中的模型不在列表中，创建一个新的
         modelConfig = ModelConfig(
-          modelId: selectedModelId!,
-          displayName: selectedModelId!,
+          modelId: selectedModelId,
+          displayName: selectedModelId,
           temperature: temperature,
           maxTokens: maxTokens,
           topP: topP,

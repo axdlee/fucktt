@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_final_locals, use_build_context_synchronously
+// ignore_for_file: unawaited_futures
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

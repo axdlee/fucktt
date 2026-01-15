@@ -1,8 +1,8 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import '../../../models/ai_provider_model.dart';
 import '../../../providers/ai_provider.dart';
 
 /// Prompt编辑对话框组件
@@ -102,6 +102,7 @@ class _PromptEditDialogState extends State<PromptEditDialog> {
               ),
               SizedBox(height: 16.h),
               DropdownButtonFormField<String>(
+                // ignore: deprecated_member_use
                 value: _selectedProviderId,
                 decoration: const InputDecoration(
                   labelText: 'AI服务商（可选）',
@@ -129,6 +130,7 @@ class _PromptEditDialogState extends State<PromptEditDialog> {
               if (_selectedProviderId != null) ...[
                 SizedBox(height: 16.h),
                 DropdownButtonFormField<String>(
+                  // ignore: deprecated_member_use
                   value: _selectedModelId,
                   decoration: const InputDecoration(
                     labelText: 'AI模型（可选）',

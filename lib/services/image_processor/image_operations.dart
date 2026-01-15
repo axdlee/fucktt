@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_declarations, prefer_final_locals, prefer_final_fields, unawaited_futures, use_build_context_synchronously
+// ignore_for_file: unnecessary_library_name
 /// 图像操作模块
 ///
 /// 提供各种图像预处理操作：裁剪、灰度化、直方图均衡化、降噪

@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 /// AI服务提供商默认配置工具类
 class AIProviderDefaults {
   /// 获取服务商默认配置

@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_declarations
 /// AI分析提示词模板
 final String contentAnalysisPrompt = '''你是一个专业的内容分析师。请分析以下内容的价值观倾向：
 

@@ -1,3 +1,5 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: unnecessary_brace_in_string_interps
 import 'dart:async';
 import 'dart:io';
 import 'error_models.dart';

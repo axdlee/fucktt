@@ -1,3 +1,4 @@
+// ignore_for_file: comment_references, dangling_library_doc_comments
 /// 审计事件
 class AuditEvent {
   final String id;

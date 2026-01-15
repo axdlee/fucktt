@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_final_locals, use_build_context_synchronously
 import 'package:flutter/material.dart';
 
 import '../../models/ai_provider_model.dart';

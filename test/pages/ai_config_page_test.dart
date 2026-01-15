@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, avoid_print, avoid_relative_lib_imports, depend_on_referenced_packages, unnecessary_brace_in_string_interps, unnecessary_string_escapes, valid_regexps, prefer_single_quotes, sort_child_properties_last, use_super_parameters, invalid_literal_use, invalid_assignment, unnecessary_local_variables, prefer_const_literals_to_create_immutables, unnecessary_import, unused_local_variable, uses_await_for_non_async
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,10 +39,10 @@ void main() {
 
       // 验证AppBar存在
       expect(find.byType(AppBar), findsOneWidget);
-      
+
       // 验证标题
       expect(find.text('AI服务配置'), findsOneWidget);
-      
+
       // 验证主要内容区域
       expect(find.byType(CustomScrollView), findsOneWidget);
     });
@@ -62,7 +63,7 @@ void main() {
       // 点击添加按钮
       final addButton = find.byType(FloatingActionButton);
       expect(addButton, findsOneWidget);
-      
+
       await tester.tap(addButton);
       await tester.pumpAndSettle();
 
@@ -108,9 +109,11 @@ void main() {
       // 查找健康状态相关图标
       final healthIcons = find.byIcon(Icons.check_circle);
       final errorIcons = find.byIcon(Icons.error_outline);
-      
+
       // 至少应该有状态指示器
-      expect(healthIcons.evaluate().isNotEmpty || errorIcons.evaluate().isNotEmpty, isTrue);
+      expect(
+          healthIcons.evaluate().isNotEmpty || errorIcons.evaluate().isNotEmpty,
+          isTrue);
     });
 
     testWidgets('应该支持测试连接功能', (WidgetTester tester) async {
@@ -136,7 +139,7 @@ void main() {
       if (testButtons.evaluate().isNotEmpty) {
         await tester.tap(testButtons.first);
         await tester.pumpAndSettle();
-        
+
         // 验证测试过程或结果显示
         expect(find.byType(CircularProgressIndicator), findsWidgets);
       }
@@ -165,7 +168,7 @@ void main() {
       if (switches.evaluate().isNotEmpty) {
         await tester.tap(switches.first);
         await tester.pumpAndSettle();
-        
+
         // 验证状态改变
         final updatedProvider = aiProvider.getProvider('toggle_test_provider');
         expect(updatedProvider?.enabled, isFalse);
@@ -228,7 +231,7 @@ void main() {
       if (editButtons.evaluate().isNotEmpty) {
         await tester.tap(editButtons.first);
         await tester.pumpAndSettle();
-        
+
         // 验证编辑对话框打开
         expect(find.byType(AlertDialog), findsOneWidget);
       }
@@ -257,7 +260,7 @@ void main() {
       if (deleteButtons.evaluate().isNotEmpty) {
         await tester.tap(deleteButtons.first);
         await tester.pumpAndSettle();
-        
+
         // 可能出现确认对话框
         final confirmDialog = find.byType(AlertDialog);
         if (confirmDialog.evaluate().isNotEmpty) {

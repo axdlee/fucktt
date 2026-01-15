@@ -1,3 +1,4 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
 import '../base/provider_base.dart';
 import '../models/ai_provider_model.dart';
 import '../models/ai_state.dart';

@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_declarations, prefer_final_locals, prefer_final_fields, unawaited_futures, use_build_context_synchronously
+// ignore_for_file: unnecessary_library_name
 /// 图像工具模块
 ///
 /// 提供图像尺寸获取、缓存键生成、尺寸限制等功能

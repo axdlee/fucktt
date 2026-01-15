@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_declarations, prefer_final_locals, prefer_final_fields, unawaited_futures, use_build_context_synchronously
 import '../models/behavior_log_model.dart';
 import '../models/behavior_types.dart';
 import 'storage_service.dart';

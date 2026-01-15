@@ -1,0 +1,183 @@
+# T014 + T108: Pre-commit hooks配置
+# 功能：代码提交前自动运行质量检查和测试
+
+repos:
+  # ========== Flutter/Dart 代码格式化 ==========
+  - repo: local
+    hooks:
+      - id: dart-format
+        name: Dart Format
+        description: 格式化Dart代码
+        entry: dart format
+        language: system
+        types: [dart]
+        pass_filenames: false
+        args: ['--set-exit-if-changed', '--line-length', '80', 'lib/', 'test/']
+
+  # ========== Flutter Analyze ==========
+  - repo: local
+    hooks:
+      - id: flutter-analyze
+        name: Flutter Analyze
+        description: 运行Flutter静态分析
+        entry: flutter analyze
+        language: system
+        pass_filenames: false
+        args: ['--no-fatal-infos']
+
+  # ========== 检查文件大小 (不超过300行) ==========
+  - repo: local
+    hooks:
+      - id: check-file-size
+        name: Check File Size (max 300 lines)
+        description: 检查文件是否超过300行
+        entry: bash
+        language: system
+        files: \.dart$
+        pass_filenames: true
+        args:
+          - -c
+          - |
+            for file in "$@"; do
+              if [ -f "$file" ]; then
+                lines=$(wc -l < "$file")
+                if [ "$lines" -gt 300 ]; then
+                  echo "❌ 文件 $file 超过300行限制 ($lines lines)"
+                  exit 1
+                fi
+              fi
+            done
+            echo "✅ 所有文件都在300行以内"
+
+  # ========== 检查print语句 ==========
+  - repo: local
+    hooks:
+      - id: check-print-statements
+        name: Check Print Statements
+        description: 检查是否使用print()而非logger
+        entry: bash
+        language: system
+        files: ^lib/.*\.dart$
+        exclude: ^lib/demo/
+        pass_filenames: true
+        args:
+          - -c
+          - |
+            violations=0
+            for file in "$@"; do
+              # 检查是否有print语句且没有ignore注释
+              if grep -n "print(" "$file" | grep -v "// ignore: avoid_print" | grep -v "ignore: avoid_print"; then
+                echo "⚠️ 文件 $file 包含print语句"
+                violations=$((violations + 1))
+              fi
+            done
+            if [ $violations -gt 0 ]; then
+              echo "❌ 发现 $violations 个文件包含print语句"
+              echo "建议使用 StructuredLogger 替代 print()"
+              exit 1
+            fi
+
+  # ========== T108: 运行单元测试 ==========
+  - repo: local
+    hooks:
+      - id: run-unit-tests
+        name: Run Unit Tests
+        description: 运行单元测试
+        entry: bash
+        language: system
+        pass_filenames: false
+        stages: [commit]
+        args:
+          - -c
+          - |
+            echo "🧪 运行单元测试..."
+            if flutter test test/unit/ --no-pub --reporter=compact; then
+              echo "✅ 单元测试通过"
+            else
+              echo "❌ 单元测试失败"
+              exit 1
+            fi
+
+  # ========== 运行Widget测试（可选，较慢） ==========
+  - repo: local
+    hooks:
+      - id: run-widget-tests
+        name: Run Widget Tests (Optional)
+        description: 运行Widget测试（可以用SKIP=run-widget-tests跳过）
+        entry: bash
+        language: system
+        pass_filenames: false
+        stages: [commit]
+        args:
+          - -c
+          - |
+            echo "🧪 运行Widget测试..."
+            if flutter test test/widget/ --no-pub --reporter=compact 2>/dev/null; then
+              echo "✅ Widget测试通过"
+            else
+              echo "⚠️ Widget测试失败或跳过"
+              # Widget测试失败不阻止提交
+            fi
+
+  # ========== 检查TODO和FIXME ==========
+  - repo: local
+    hooks:
+      - id: check-todos
+        name: Check TODOs
+        description: 检查是否有未解决的TODO/FIXME
+        entry: bash
+        language: system
+        files: \.dart$
+        pass_filenames: true
+        args:
+          - -c
+          - |
+            todos=0
+            for file in "$@"; do
+              if grep -n "TODO\|FIXME" "$file"; then
+                todos=$((todos + 1))
+              fi
+            done
+            if [ $todos -gt 0 ]; then
+              echo "⚠️ 发现 $todos 个文件包含TODO/FIXME"
+              echo "这不会阻止提交，但请考虑解决这些问题"
+            fi
+
+  # ========== 通用hooks（来自pre-commit官方） ==========
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        name: Trim Trailing Whitespace
+        description: 移除行尾空白
+      - id: end-of-file-fixer
+        name: Fix End of Files
+        description: 确保文件以换行符结尾
+      - id: check-yaml
+        name: Check YAML
+        description: 检查YAML文件语法
+      - id: check-added-large-files
+        name: Check for Large Files
+        description: 防止提交大文件
+        args: ['--maxkb=500']
+      - id: check-merge-conflict
+        name: Check for Merge Conflicts
+        description: 检查合并冲突标记
+      - id: mixed-line-ending
+        name: Fix Mixed Line Endings
+        description: 统一行尾符号
+
+# ========== 配置说明 ==========
+# 使用方法：
+#   1. 安装pre-commit: pip install pre-commit
+#   2. 安装hooks: pre-commit install
+#   3. 手动运行所有hooks: pre-commit run --all-files
+#   4. 跳过某个hook: SKIP=run-widget-tests git commit -m "message"
+#   5. 跳过所有hooks: git commit --no-verify -m "message"
+#
+# 注意：
+#   - dart-format 会自动格式化代码
+#   - flutter-analyze 会检查代码质量
+#   - check-file-size 确保文件不超过300行
+#   - run-unit-tests 会在提交前运行单元测试（必须通过）
+#   - run-widget-tests 会尝试运行Widget测试（失败不阻止提交）

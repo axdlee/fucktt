@@ -1,3 +1,7 @@
+// ignore_for_file: avoid_print
+// ignore_for_file: avoid_dynamic_calls
+// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_declarations
 import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';

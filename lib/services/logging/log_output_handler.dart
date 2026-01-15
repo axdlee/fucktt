@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_relative_imports
 import 'package:value_filter/abstract/i_structured_logger.dart';
 import 'log_formatter.dart';
 import 'dart:developer' as developer;

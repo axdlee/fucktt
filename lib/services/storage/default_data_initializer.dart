@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'dart:developer';
 import '../../models/user_config_model.dart';
 import '../../models/ai_provider_model.dart';
@@ -25,6 +26,7 @@ class DefaultDataInitializer {
   }
 
   /// 初始化默认用户配置
+  // ignore: unused_element
   static Future<void> _initializeDefaultUserConfig() async {
     final defaultConfig = UserConfigModel(
       userId: 'default_user',
@@ -42,6 +44,7 @@ class DefaultDataInitializer {
   }
 
   /// 初始化默认AI服务提供商
+  // ignore: unused_element
   static Future<void> _initializeDefaultAIProviders() async {
     final providers = [
       AIProviderModel(
@@ -87,6 +90,7 @@ class DefaultDataInitializer {
   }
 
   /// 初始化默认价值观模板
+  // ignore: unused_element
   static Future<void> _initializeDefaultValueTemplates() async {
     final templates = [
       ValueTemplateModel(
@@ -123,6 +127,7 @@ class DefaultDataInitializer {
   }
 
   /// 初始化默认Prompt模板
+  // ignore: unused_element
   static Future<void> _initializeDefaultPromptTemplates() async {
     final templates = [
       PromptTemplateModel(

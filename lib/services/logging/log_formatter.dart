@@ -1,3 +1,6 @@
+// ignore_for_file: prefer_relative_imports
+// ignore_for_file: prefer_const_declarations
+// ignore_for_file: unnecessary_brace_in_string_interps
 import 'package:value_filter/abstract/i_structured_logger.dart';
 
 /// 日志格式化器

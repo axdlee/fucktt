@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../models/behavior_enums.dart';
@@ -21,7 +22,7 @@ class FilterActionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: config.backgroundColor,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: config.textColor.withOpacity(0.3)),
+        border: Border.all(color: config.textColor.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -44,7 +45,7 @@ class FilterActionCard extends StatelessWidget {
                   config.description,
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: config.textColor.withOpacity(0.8),
+                    color: config.textColor.withValues(alpha: 0.8),
                   ),
                 ),
               ],

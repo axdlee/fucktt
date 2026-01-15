@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_final_fields, prefer_final_locals
 import '../../abstract/ocr_service.dart';
 import 'dart:async';
 import 'dart:developer' as developer;

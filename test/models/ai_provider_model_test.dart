@@ -1,10 +1,11 @@
+// ignore_for_file: avoid_dynamic_calls, avoid_print, avoid_relative_lib_imports, depend_on_referenced_packages, unnecessary_brace_in_string_interps, unnecessary_string_escapes, valid_regexps, prefer_single_quotes, sort_child_properties_last, use_super_parameters, invalid_literal_use, invalid_assignment, unnecessary_local_variables, prefer_const_literals_to_create_immutables, unnecessary_import, unused_local_variable, uses_await_for_non_async
 import 'package:flutter_test/flutter_test.dart';
 import 'package:value_filter/models/ai_provider_model.dart';
 
 void main() {
   group('AIProviderModel Tests', () {
     late AIProviderModel testProvider;
-    
+
     setUp(() {
       testProvider = AIProviderModel(
         id: 'test_provider',
@@ -43,7 +44,7 @@ void main() {
 
     test('should convert to JSON correctly', () {
       final json = testProvider.toJson();
-      
+
       expect(json['id'], equals('test_provider'));
       expect(json['name'], equals('TestAI'));
       expect(json['displayName'], equals('Test AI Provider'));
@@ -56,7 +57,7 @@ void main() {
     test('should create from JSON correctly', () {
       final json = testProvider.toJson();
       final fromJson = AIProviderModel.fromJson(json);
-      
+
       expect(fromJson.id, equals(testProvider.id));
       expect(fromJson.name, equals(testProvider.name));
       expect(fromJson.displayName, equals(testProvider.displayName));
@@ -71,7 +72,7 @@ void main() {
         enabled: false,
         priority: 5,
       );
-      
+
       expect(copy.id, equals(testProvider.id)); // 未修改的属性保持不变
       expect(copy.name, equals('ModifiedAI')); // 修改的属性
       expect(copy.enabled, isFalse); // 修改的属性
@@ -89,7 +90,7 @@ void main() {
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
-      
+
       final differentProvider = AIProviderModel(
         id: 'different_provider', // 不同ID
         name: 'TestAI',
@@ -99,7 +100,7 @@ void main() {
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
-      
+
       expect(testProvider == anotherProvider, isTrue); // 相同ID应该相等
       expect(testProvider == differentProvider, isFalse); // 不同ID应该不相等
       expect(testProvider.hashCode, equals(anotherProvider.hashCode));
@@ -109,7 +110,7 @@ void main() {
       final providerWithoutModels = testProvider.copyWith(
         supportedModels: [],
       );
-      
+
       expect(providerWithoutModels.supportedModels, isEmpty);
       expect(providerWithoutModels.toJson()['supportedModels'], isA<List>());
     });
@@ -118,7 +119,7 @@ void main() {
       final providerWithoutDescription = testProvider.copyWith(
         description: null,
       );
-      
+
       expect(providerWithoutDescription.description, isNull);
       expect(providerWithoutDescription.toJson()['description'], isNull);
     });
@@ -126,7 +127,7 @@ void main() {
 
   group('ModelConfig Tests', () {
     late ModelConfig testModel;
-    
+
     setUp(() {
       testModel = ModelConfig(
         modelId: 'gpt-3.5-turbo',
@@ -152,7 +153,7 @@ void main() {
 
     test('should convert to JSON correctly', () {
       final json = testModel.toJson();
-      
+
       expect(json['modelId'], equals('gpt-3.5-turbo'));
       expect(json['displayName'], equals('GPT-3.5 Turbo'));
       expect(json['maxTokens'], equals(4096));
@@ -163,7 +164,7 @@ void main() {
     test('should create from JSON correctly', () {
       final json = testModel.toJson();
       final fromJson = ModelConfig.fromJson(json);
-      
+
       expect(fromJson.modelId, equals(testModel.modelId));
       expect(fromJson.displayName, equals(testModel.displayName));
       expect(fromJson.maxTokens, equals(testModel.maxTokens));
@@ -176,7 +177,7 @@ void main() {
         temperature: 0.5,
         enabled: false,
       );
-      
+
       expect(copy.modelId, equals(testModel.modelId));
       expect(copy.maxTokens, equals(8192));
       expect(copy.temperature, equals(0.5));
@@ -188,7 +189,7 @@ void main() {
         modelId: 'test-model',
         displayName: 'Test Model',
       );
-      
+
       expect(defaultModel.maxTokens, equals(4096));
       expect(defaultModel.temperature, equals(0.7));
       expect(defaultModel.enabled, isTrue);

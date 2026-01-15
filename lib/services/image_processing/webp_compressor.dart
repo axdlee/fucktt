@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_relative_imports
 import 'package:value_filter/abstract/i_image_processor.dart';
 import 'dart:typed_data';
 import 'package:image/image.dart' as img;

@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, avoid_print, avoid_relative_lib_imports, depend_on_referenced_packages, unnecessary_brace_in_string_interps, unnecessary_string_escapes, valid_regexps, prefer_single_quotes, sort_child_properties_last, use_super_parameters, invalid_literal_use, invalid_assignment, unnecessary_local_variables, prefer_const_literals_to_create_immutables, unnecessary_import, unused_local_variable, uses_await_for_non_async
 import 'package:flutter_test/flutter_test.dart';
 import 'package:value_filter/services/ai_service_manager.dart';
 import 'package:value_filter/services/ai_service_interface.dart';
@@ -60,9 +61,9 @@ void main() {
     test('should add provider correctly', () async {
       final testProvider = TestHelper.createTestAIProvider();
       final provider = AIProviderModel.fromJson(testProvider);
-      
+
       await manager.addProvider(provider);
-      
+
       // 验证provider已添加到存储
       expect(true, isTrue); // 简化验证
     });
@@ -70,10 +71,10 @@ void main() {
     test('should remove provider correctly', () async {
       final testProvider = TestHelper.createTestAIProvider();
       final provider = AIProviderModel.fromJson(testProvider);
-      
+
       await manager.addProvider(provider);
       await manager.removeProvider(provider.id);
-      
+
       final service = manager.getService(provider.id);
       expect(service, isNull);
     });
@@ -81,16 +82,16 @@ void main() {
     test('should update provider correctly', () async {
       final testProvider = TestHelper.createTestAIProvider();
       final provider = AIProviderModel.fromJson(testProvider);
-      
+
       await manager.addProvider(provider);
-      
+
       final updatedProvider = provider.copyWith(
         displayName: 'Updated Name',
         enabled: false,
       );
-      
+
       await manager.updateProvider(updatedProvider);
-      
+
       // 验证provider已更新
       expect(true, isTrue); // 简化验证
     });
@@ -128,8 +129,9 @@ void main() {
     });
 
     test('should handle provider selection for tasks', () {
-      // 使用正确的PromptFunction枚举
-      final service = manager.selectServiceForTask(PromptFunction.contentAnalysis);
+      // 使用正确的PromptFunction枚举的name
+      final service =
+          manager.selectServiceForTask(PromptFunction.contentAnalysis.name);
       expect(service, isNull); // 没有可用服务时应该返回null
     });
 
@@ -158,7 +160,7 @@ void main() {
 
       // 重新初始化以加载服务
       await manager.initialize();
-      
+
       expect(true, isTrue); // 简化验证
     });
 
@@ -174,7 +176,8 @@ void main() {
         updatedAt: DateTime.now(),
       );
 
-      expect(() async => await manager.addProvider(invalidProvider), returnsNormally);
+      expect(() async => await manager.addProvider(invalidProvider),
+          returnsNormally);
     });
 
     test('should prioritize services correctly', () async {

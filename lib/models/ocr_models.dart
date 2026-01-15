@@ -1,3 +1,4 @@
+// ignore_for_file: comment_references, dangling_library_doc_comments
 /// OCR相关数据模型
 /// 包含OCR提供商、配置、结果等数据结构
 

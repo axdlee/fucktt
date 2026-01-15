@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_declarations
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';

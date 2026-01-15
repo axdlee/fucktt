@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls
 import '../../services/user_config_service.dart';
 import '../../models/user_config_model.dart';
 

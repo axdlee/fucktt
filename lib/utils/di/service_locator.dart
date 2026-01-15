@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_relative_imports
 import 'package:get_it/get_it.dart';
 import 'package:value_filter/abstract/i_cache_manager.dart';
 import 'package:value_filter/abstract/i_image_processor.dart';

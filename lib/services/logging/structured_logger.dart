@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_final_fields, prefer_final_locals
+// ignore_for_file: prefer_relative_imports
 import 'package:logging/logging.dart';
 import 'package:value_filter/abstract/i_structured_logger.dart';
 import 'package:value_filter/abstract/i_error_reporter.dart';

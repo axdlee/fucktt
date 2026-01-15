@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors, prefer_const_declarations, prefer_final_locals, prefer_final_fields, unawaited_futures, use_build_context_synchronously
 import 'dart:convert';
 import '../services/ai_service_interface.dart';
 import '../models/ai_provider_model.dart';

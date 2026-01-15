@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, avoid_print, avoid_relative_lib_imports, depend_on_referenced_packages, unnecessary_brace_in_string_interps, unnecessary_string_escapes, valid_regexps, prefer_single_quotes, sort_child_properties_last, use_super_parameters, invalid_literal_use, invalid_assignment, unnecessary_local_variables, prefer_const_literals_to_create_immutables, unnecessary_import, unused_local_variable, uses_await_for_non_async
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,10 +39,10 @@ void main() {
 
       // 验证AppBar存在
       expect(find.byType(AppBar), findsOneWidget);
-      
+
       // 验证标题
       expect(find.text('价值观配置'), findsOneWidget);
-      
+
       // 验证主要内容区域
       expect(find.byType(CustomScrollView), findsOneWidget);
     });
@@ -87,7 +88,7 @@ void main() {
       // 点击添加按钮
       final addButton = find.byType(FloatingActionButton);
       expect(addButton, findsOneWidget);
-      
+
       await tester.tap(addButton);
       await tester.pumpAndSettle();
 
@@ -145,7 +146,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // 验证状态改变
-      final updatedTemplate = valuesProvider.getTemplate('toggle_test_template');
+      final updatedTemplate =
+          valuesProvider.getTemplate('toggle_test_template');
       expect(updatedTemplate?.enabled, isFalse);
     });
 

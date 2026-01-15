@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_final_fields, prefer_final_locals
 import 'package:flutter/foundation.dart';
 
 /// Provider基类

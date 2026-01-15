@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls
 import '../../services/content_capture_service.dart';
 
 /// 内容捕获管理器 - 处理内容捕获生命周期

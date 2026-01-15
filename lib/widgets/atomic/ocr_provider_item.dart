@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../constants/app_constants.dart';
@@ -38,13 +39,13 @@ class OCRProviderItem extends StatelessWidget {
       padding: EdgeInsets.all(_kPadding.w),
       decoration: BoxDecoration(
         color: available
-            ? AppConstants.successColor.withOpacity(_kOpacityLight)
-            : AppConstants.errorColor.withOpacity(_kOpacityLight),
+            ? AppConstants.successColor.withValues(alpha: _kOpacityLight)
+            : AppConstants.errorColor.withValues(alpha: _kOpacityLight),
         borderRadius: BorderRadius.circular(_kBorderRadius.r),
         border: Border.all(
           color: available
-              ? AppConstants.successColor.withOpacity(_kOpacityMedium)
-              : AppConstants.errorColor.withOpacity(_kOpacityMedium),
+              ? AppConstants.successColor.withValues(alpha: _kOpacityMedium)
+              : AppConstants.errorColor.withValues(alpha: _kOpacityMedium),
         ),
       ),
       child: Column(

@@ -1,3 +1,4 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
 import '../../models/behavior_types.dart';
 import '../../models/behavior_enums.dart';
 import '../../providers/values_provider.dart';

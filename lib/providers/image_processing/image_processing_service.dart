@@ -1,3 +1,5 @@
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: sort_child_properties_last
 import 'package:flutter/material.dart';
 
 /// 图像处理页面 - 演示图像处理流水线

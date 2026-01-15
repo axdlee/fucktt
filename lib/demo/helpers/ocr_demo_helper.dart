@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import '../../models/ocr_models.dart';
 import 'dart:async';
 

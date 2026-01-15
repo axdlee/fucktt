@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_dynamic_calls
+// ignore_for_file: prefer_const_declarations
 import 'dart:developer';
 import '../models/content_state.dart';
 import '../models/behavior_log_model.dart';

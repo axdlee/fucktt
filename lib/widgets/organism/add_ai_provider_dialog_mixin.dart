@@ -1,5 +1,5 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, use_build_context_synchronously, prefer_final_locals, prefer_const_constructors, unawaited_futures, unnecessary_to_list_in_spreads, unused_element
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../models/ai_provider_model.dart';
 

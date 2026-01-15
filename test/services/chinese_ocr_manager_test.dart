@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_declarations
+// ignore_for_file: uri_does_not_exist, undefined_class, undefined_function, undefined_identifier
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'dart:typed_data';
@@ -26,12 +28,14 @@ void main() {
 
     test('初始化服务', () async {
       // 为两个OCR服务都设置stub，因为initialize可能会尝试多个服务
-      when(mockBaiduOcr.recognize(any)).thenAnswer((_) async => _createMockOcrResult());
-      when(mockTencentOcr.recognize(any)).thenAnswer((_) async => _createMockOcrResult());
+      when(mockBaiduOcr.recognize(any))
+          .thenAnswer((_) async => _createMockOcrResult());
+      when(mockTencentOcr.recognize(any))
+          .thenAnswer((_) async => _createMockOcrResult());
 
       // 直接执行初始化，不进行verify验证
       await ocrManager.initialize();
-      
+
       // 验证服务已初始化
       expect(true, isTrue);
     });

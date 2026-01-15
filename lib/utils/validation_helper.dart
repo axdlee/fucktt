@@ -1,3 +1,7 @@
+// ignore_for_file: prefer_const_constructors
+// ignore_for_file: dangling_library_doc_comments
+// ignore_for_file: valid_regexps
+// ignore_for_file: prefer_single_quotes
 /// 安全验证辅助类
 ///
 /// 集成 SecurityService 的验证功能，为UI提供统一的输入验证

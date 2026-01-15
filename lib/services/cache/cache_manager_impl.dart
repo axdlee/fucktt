@@ -1,3 +1,6 @@
+// ignore_for_file: prefer_relative_imports
+// ignore_for_file: unnecessary_library_name
+// ignore_for_file: prefer_null_aware_operators
 library cache_manager;
 
 import 'dart:developer' as developer;

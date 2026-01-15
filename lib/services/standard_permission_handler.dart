@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_declarations
 import 'dart:developer' as developer;
 import 'package:permission_handler/permission_handler.dart' as ph;
 

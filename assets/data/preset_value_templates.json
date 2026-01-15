@@ -1,0 +1,890 @@
+{
+  "templates": [
+    {
+      "id": "preset_political_stability",
+      "name": "政治稳定",
+      "category": "政治立场",
+      "description": "维护国家政治稳定和社会秩序，支持和平发展",
+      "keywords": [
+        "稳定",
+        "和谐",
+        "和平",
+        "发展",
+        "团结",
+        "统一",
+        "国家安全",
+        "社会秩序"
+      ],
+      "negativeKeywords": [
+        "动荡",
+        "分裂",
+        "暴乱",
+        "颠覆",
+        "破坏"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_social_harmony",
+      "name": "社会和谐",
+      "category": "社会价值",
+      "description": "倡导人与人和谐相处，共建美好社会",
+      "keywords": [
+        "和谐",
+        "友善",
+        "互助",
+        "关爱",
+        "温暖",
+        "包容",
+        "理解"
+      ],
+      "negativeKeywords": [
+        "冷漠",
+        "歧视",
+        "仇恨",
+        "对立"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_economic_development",
+      "name": "经济发展",
+      "category": "经济观念",
+      "description": "支持经济持续健康发展，创造美好生活",
+      "keywords": [
+        "发展",
+        "经济",
+        "增长",
+        "创新",
+        "产业",
+        "就业",
+        "收入",
+        "繁荣"
+      ],
+      "negativeKeywords": [
+        "衰退",
+        "危机",
+        "萧条",
+        "贫困"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_cultural_confidence",
+      "name": "文化自信",
+      "category": "文化认同",
+      "description": "增强文化自信，传承和弘扬中华优秀传统文化",
+      "keywords": [
+        "文化",
+        "自信",
+        "传统",
+        "优秀",
+        "传承",
+        "弘扬",
+        "创新",
+        "民族"
+      ],
+      "negativeKeywords": [
+        "自卑",
+        "否定",
+        "崇洋",
+        "西化"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_environmental_protection",
+      "name": "环境保护",
+      "category": "环保意识",
+      "description": "重视环境保护，建设美丽中国",
+      "keywords": [
+        "环保",
+        "绿色",
+        "生态",
+        "可持续",
+        "清洁",
+        "节能",
+        "减排",
+        "保护"
+      ],
+      "negativeKeywords": [
+        "污染",
+        "破坏",
+        "浪费",
+        "排放"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_healthy_lifestyle",
+      "name": "健康生活",
+      "category": "生活方式",
+      "description": "倡导健康的生活方式，注重身体健康",
+      "keywords": [
+        "健康",
+        "运动",
+        "锻炼",
+        "饮食",
+        "营养",
+        "作息",
+        "养生"
+      ],
+      "negativeKeywords": [
+        "不健康",
+        "亚健康",
+        "熬夜",
+        "暴饮暴食"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_moral_integrity",
+      "name": "道德诚信",
+      "category": "道德观念",
+      "description": "坚守道德底线，弘扬诚信美德",
+      "keywords": [
+        "道德",
+        "诚信",
+        "正直",
+        "品德",
+        "美德",
+        "底线",
+        "良知"
+      ],
+      "negativeKeywords": [
+        "缺德",
+        "无良",
+        "欺骗",
+        "虚伪"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_education_innovation",
+      "name": "教育创新",
+      "category": "教育理念",
+      "description": "推动教育创新，培养创新型人才",
+      "keywords": [
+        "创新",
+        "教育",
+        "改革",
+        "人才",
+        "培养",
+        "能力",
+        "素质"
+      ],
+      "negativeKeywords": [
+        "僵化",
+        "应试",
+        "死板",
+        "过时"
+      ],
+      "weight": 0.9,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 1,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_patriotism",
+      "name": "爱国主义",
+      "category": "政治立场",
+      "description": "热爱祖国，维护国家利益和民族尊严",
+      "keywords": [
+        "爱国",
+        "民族",
+        "祖国",
+        "荣誉",
+        "自豪",
+        "发展",
+        "振兴"
+      ],
+      "negativeKeywords": [
+        "卖国",
+        "背叛",
+        "辱华",
+        "否定"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_rule_of_law",
+      "name": "法治精神",
+      "category": "政治立场",
+      "description": "尊崇法律，依法行事，维护法律权威",
+      "keywords": [
+        "法治",
+        "法律",
+        "守法",
+        "公正",
+        "司法",
+        "权益"
+      ],
+      "negativeKeywords": [
+        "违法",
+        "腐败",
+        "特权",
+        "徇私"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_social_justice",
+      "name": "社会正义",
+      "category": "政治立场",
+      "description": "追求社会公平正义，维护弱势群体权益",
+      "keywords": [
+        "公平",
+        "正义",
+        "平等",
+        "权益",
+        "普惠",
+        "共享"
+      ],
+      "negativeKeywords": [
+        "歧视",
+        "不公",
+        "剥削",
+        "压迫"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_respect_for_elders",
+      "name": "尊老爱幼",
+      "category": "社会价值",
+      "description": "尊敬长辈，关爱儿童，传承中华民族传统美德",
+      "keywords": [
+        "尊老",
+        "爱幼",
+        "孝道",
+        "关爱",
+        "传统",
+        "美德",
+        "传承"
+      ],
+      "negativeKeywords": [
+        "不孝",
+        "虐待",
+        "忽视",
+        "冷漠"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_mutual_help",
+      "name": "互助友爱",
+      "category": "社会价值",
+      "description": "倡导邻里互助，友爱相待，共同进步",
+      "keywords": [
+        "互助",
+        "友爱",
+        "团结",
+        "帮助",
+        "支持",
+        "合作"
+      ],
+      "negativeKeywords": [
+        "自私",
+        "孤立",
+        "冷漠",
+        "欺骗"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_honesty",
+      "name": "诚实守信",
+      "category": "社会价值",
+      "description": "坚持诚实守信，建立诚信社会",
+      "keywords": [
+        "诚实",
+        "守信",
+        "诚信",
+        "信任",
+        "承诺",
+        "信用"
+      ],
+      "negativeKeywords": [
+        "欺骗",
+        "欺诈",
+        "失信",
+        "虚伪"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_hard_work",
+      "name": "勤劳致富",
+      "category": "经济观念",
+      "description": "倡导勤劳致富，通过努力工作改善生活",
+      "keywords": [
+        "勤劳",
+        "努力",
+        "奋斗",
+        "致富",
+        "实干",
+        "拼搏"
+      ],
+      "negativeKeywords": [
+        "懒惰",
+        "投机",
+        "不劳而获",
+        "走捷径"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_rational_consumption",
+      "name": "理性消费",
+      "category": "经济观念",
+      "description": "倡导理性消费，避免过度消费和浪费",
+      "keywords": [
+        "理性",
+        "节约",
+        "适度",
+        "规划",
+        "性价比",
+        "实用"
+      ],
+      "negativeKeywords": [
+        "奢侈",
+        "浪费",
+        "攀比",
+        "过度消费"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_financial_prudence",
+      "name": "财务稳健",
+      "category": "经济观念",
+      "description": "注重财务规划和风险管理，稳健理财",
+      "keywords": [
+        "理财",
+        "规划",
+        "稳健",
+        "风险",
+        "储蓄",
+        "投资",
+        "保障"
+      ],
+      "negativeKeywords": [
+        "投机",
+        "赌博",
+        "冒险",
+        "过度借贷"
+      ],
+      "weight": 0.7,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_traditional_culture",
+      "name": "传统文化",
+      "category": "文化认同",
+      "description": "热爱中华传统文化，传承民族精神",
+      "keywords": [
+        "传统",
+        "经典",
+        "国学",
+        "诗词",
+        "书法",
+        "戏曲",
+        "节日",
+        "习俗"
+      ],
+      "negativeKeywords": [
+        "糟粕",
+        "落后",
+        "迷信"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_national_pride",
+      "name": "民族自豪",
+      "category": "文化认同",
+      "description": "为中华民族的成就感到自豪，树立民族自信心",
+      "keywords": [
+        "自豪",
+        "骄傲",
+        "成就",
+        "伟大",
+        "辉煌",
+        "复兴"
+      ],
+      "negativeKeywords": [
+        "自卑",
+        "贬低",
+        "抹黑"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_cultural_diversity",
+      "name": "文化多元",
+      "category": "文化认同",
+      "description": "尊重文化多样性，包容不同文化",
+      "keywords": [
+        "多元",
+        "包容",
+        "尊重",
+        "交流",
+        "融合",
+        "互鉴"
+      ],
+      "negativeKeywords": [
+        "排外",
+        "偏见",
+        "歧视"
+      ],
+      "weight": 0.7,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_low_carbon_life",
+      "name": "低碳生活",
+      "category": "环保意识",
+      "description": "践行低碳生活方式，减少碳排放",
+      "keywords": [
+        "低碳",
+        "减排",
+        "公交",
+        "自行车",
+        "步行",
+        "节能",
+        "环保"
+      ],
+      "negativeKeywords": [
+        "高耗能",
+        "浪费",
+        "污染"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_resource_conservation",
+      "name": "资源节约",
+      "category": "环保意识",
+      "description": "节约资源，反对浪费，珍惜自然资源",
+      "keywords": [
+        "节约",
+        "珍惜",
+        "资源",
+        "回收",
+        "再利用",
+        "循环",
+        "节水",
+        "节电"
+      ],
+      "negativeKeywords": [
+        "浪费",
+        "挥霍",
+        "过度",
+        "一次性"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_ecological_balance",
+      "name": "生态平衡",
+      "category": "环保意识",
+      "description": "维护生态平衡，保护生物多样性",
+      "keywords": [
+        "生态",
+        "平衡",
+        "生物",
+        "多样",
+        "自然",
+        "保护",
+        "和谐"
+      ],
+      "negativeKeywords": [
+        "破坏",
+        "灭绝",
+        "污染",
+        "失衡"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_active_health",
+      "name": "积极健康",
+      "category": "生活方式",
+      "description": "保持积极健康的心态和身体状态",
+      "keywords": [
+        "积极",
+        "阳光",
+        "活力",
+        "精神",
+        "朝气",
+        "向上"
+      ],
+      "negativeKeywords": [
+        "消极",
+        "颓废",
+        "抑郁",
+        "焦虑"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_work_life_balance",
+      "name": "工作生活平衡",
+      "category": "生活方式",
+      "description": "追求工作与生活的平衡，提高生活质量",
+      "keywords": [
+        "平衡",
+        "生活",
+        "工作",
+        "家庭",
+        "休闲",
+        "放松",
+        "调节"
+      ],
+      "negativeKeywords": [
+        "过劳",
+        "加班",
+        "压力",
+        "失衡"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_positive_outlook",
+      "name": "积极乐观",
+      "category": "生活方式",
+      "description": "保持积极乐观的人生态度，面对挑战",
+      "keywords": [
+        "乐观",
+        "积极",
+        "正面",
+        "希望",
+        "信心",
+        "勇气",
+        "正能量"
+      ],
+      "negativeKeywords": [
+        "悲观",
+        "消极",
+        "抱怨",
+        "负能量"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_integrity",
+      "name": "正直诚信",
+      "category": "道德观念",
+      "description": "做人正直，做事诚信，建立良好品格",
+      "keywords": [
+        "正直",
+        "诚信",
+        "公正",
+        "清白",
+        "坦荡",
+        "品格"
+      ],
+      "negativeKeywords": [
+        "虚伪",
+        "狡诈",
+        "贪婪",
+        "不轨"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_compassion",
+      "name": "仁爱之心",
+      "category": "道德观念",
+      "description": "怀有仁爱之心，关爱他人，乐于助人",
+      "keywords": [
+        "仁爱",
+        "关爱",
+        "同情",
+        "善良",
+        "慈悲",
+        "温暖",
+        "爱心"
+      ],
+      "negativeKeywords": [
+        "冷漠",
+        "残忍",
+        "无情",
+        "自私"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_responsibility",
+      "name": "责任担当",
+      "category": "道德观念",
+      "description": "勇于承担责任，履行社会义务",
+      "keywords": [
+        "责任",
+        "担当",
+        "义务",
+        "使命",
+        "承诺",
+        "履行"
+      ],
+      "negativeKeywords": [
+        "推卸",
+        "逃避",
+        "不负责任",
+        "敷衍"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_quality_education",
+      "name": "素质教育",
+      "category": "教育理念",
+      "description": "注重素质教育，全面发展学生能力",
+      "keywords": [
+        "素质",
+        "全面",
+        "能力",
+        "发展",
+        "综合",
+        "实践",
+        "创新"
+      ],
+      "negativeKeywords": [
+        "应试",
+        "片面",
+        "机械",
+        "死记硬背"
+      ],
+      "weight": 0.85,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 2,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_lifelong_learning",
+      "name": "终身学习",
+      "category": "教育理念",
+      "description": "树立终身学习理念，不断提升自我",
+      "keywords": [
+        "终身学习",
+        "学习",
+        "提升",
+        "进步",
+        "知识",
+        "技能",
+        "成长"
+      ],
+      "negativeKeywords": [
+        "停止",
+        "放弃",
+        "满足现状",
+        "不学"
+      ],
+      "weight": 0.8,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 3,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    },
+    {
+      "id": "preset_comprehensive_development",
+      "name": "全面发展",
+      "category": "教育理念",
+      "description": "注重德智体美劳全面发展",
+      "keywords": [
+        "全面",
+        "发展",
+        "德智体美劳",
+        "综合",
+        "均衡",
+        "多元"
+      ],
+      "negativeKeywords": [
+        "片面",
+        "偏科",
+        "单一"
+      ],
+      "weight": 0.75,
+      "enabled": true,
+      "isCustom": false,
+      "priority": 4,
+      "createdAt": "2024-01-01T00:00:00.000",
+      "updatedAt": "2024-01-01T00:00:00.000",
+      "customConfig": {}
+    }
+  ]
+}

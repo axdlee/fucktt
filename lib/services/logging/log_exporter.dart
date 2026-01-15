@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_declarations
 import 'dart:developer' as developer;
 import '../../abstract/i_structured_logger.dart';
 

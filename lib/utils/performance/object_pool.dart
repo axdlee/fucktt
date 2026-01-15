@@ -1,3 +1,4 @@
+// ignore_for_file: use_super_parameters
 import 'dart:collection';
 
 /// 对象池 - 复用临时对象以减少GC压力

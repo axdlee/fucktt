@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_relative_imports
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:crypto/crypto.dart';

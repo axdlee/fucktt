@@ -1,3 +1,4 @@
+// ignore_for_file: unawaited_futures, use_build_context_synchronously
 import 'dart:developer' as dev;
 import 'package:flutter/foundation.dart';
 import 'security/security_types.dart';

@@ -1,3 +1,6 @@
+// ignore_for_file: prefer_final_fields, prefer_final_locals
+// ignore_for_file: prefer_relative_imports
+// ignore_for_file: prefer_const_declarations
 import 'package:value_filter/abstract/i_image_processor.dart';
 import 'package:value_filter/abstract/i_cache_manager.dart';
 import 'dart:typed_data';

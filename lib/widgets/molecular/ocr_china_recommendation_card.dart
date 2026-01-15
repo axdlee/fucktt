@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_literals_to_create_immutables, sort_child_properties_last, use_build_context_synchronously, unnecessary_to_list_in_spreads
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../atomic/app_card.dart';
@@ -34,10 +35,10 @@ class OCRChinaRecommendationCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(12.w),
             decoration: BoxDecoration(
-              color: AppConstants.warningColor.withOpacity(0.1),
+              color: AppConstants.warningColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
               border: Border.all(
-                color: AppConstants.warningColor.withOpacity(0.3),
+                color: AppConstants.warningColor.withValues(alpha: 0.3),
               ),
             ),
             child: Column(
@@ -70,10 +71,10 @@ class OCRChinaRecommendationCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(12.w),
             decoration: BoxDecoration(
-              color: AppConstants.successColor.withOpacity(0.1),
+              color: AppConstants.successColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
               border: Border.all(
-                color: AppConstants.successColor.withOpacity(0.3),
+                color: AppConstants.successColor.withValues(alpha: 0.3),
               ),
             ),
             child: Column(

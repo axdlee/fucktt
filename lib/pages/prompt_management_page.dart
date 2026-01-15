@@ -1,3 +1,6 @@
+// ignore_for_file: prefer_final_fields, prefer_final_locals
+// ignore_for_file: avoid_dynamic_calls
+// ignore_for_file: use_build_context_synchronously
 import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';

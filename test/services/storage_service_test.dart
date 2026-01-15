@@ -1,18 +1,57 @@
+// ignore_for_file: avoid_dynamic_calls, avoid_print, avoid_relative_lib_imports, depend_on_referenced_packages, unnecessary_brace_in_string_interps, unnecessary_string_escapes, valid_regexps, prefer_single_quotes, sort_child_properties_last, use_super_parameters, invalid_literal_use, invalid_assignment, unnecessary_local_variables, prefer_const_literals_to_create_immutables, unnecessary_import, unused_local_variable, uses_await_for_non_async
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:value_filter/services/storage_service.dart';
+import 'package:value_filter/services/storage/box_initializer.dart';
 import 'package:value_filter/models/ai_provider_model.dart';
 import 'package:value_filter/models/value_template_model.dart';
 import '../test_helper.dart';
 
 void main() {
   group('StorageService Tests', () {
-    setUp(() async {
+    setUpAll(() async {
+      // 所有测试前初始化一次
       await TestHelper.initializeTestEnvironment();
+    });
+
+    setUp(() async {
+      // 每个测试前重置StorageService并清理所有box数据
+      await StorageService.reset();
+      await StorageService.init(initializeDefaults: false);
+
+      // Box getter现在是async的，需要await
+      final userConfigBox = await BoxInitializer.userConfigBox;
+      await userConfigBox.clear();
+      final aiProviderBox = await BoxInitializer.aiProviderBox;
+      await aiProviderBox.clear();
+      final valueTemplateBox = await BoxInitializer.valueTemplateBox;
+      await valueTemplateBox.clear();
+      final promptTemplateBox = await BoxInitializer.promptTemplateBox;
+      await promptTemplateBox.clear();
+      final behaviorLogBox = await BoxInitializer.behaviorLogBox;
+      await behaviorLogBox.clear();
+      final analysisResultBox = await BoxInitializer.analysisResultBox;
+      await analysisResultBox.clear();
+      final aiInsightBox = await BoxInitializer.aiInsightBox;
+      await aiInsightBox.clear();
+      final settingsBox = await BoxInitializer.settingsBox;
+      await settingsBox.clear();
+      final cacheBox = await BoxInitializer.cacheBox;
+      await cacheBox.clear();
+      final blacklistBox = await BoxInitializer.blacklistBox;
+      await blacklistBox.clear();
+      final whitelistBox = await BoxInitializer.whitelistBox;
+      await whitelistBox.clear();
     });
 
     tearDown(() async {
       await TestHelper.cleanupTestEnvironment();
+      await StorageService.reset();
+    });
+
+    tearDownAll(() async {
+      // 所有测试结束后完全清理Hive环境
+      await TestHelper.cleanupTestEnvironmentFull();
     });
 
     test('should initialize Hive boxes correctly', () async {
@@ -21,6 +60,14 @@ void main() {
       expect(Hive.isBoxOpen('value_templates'), isTrue);
       expect(Hive.isBoxOpen('settings'), isTrue);
       expect(Hive.isBoxOpen('behavior_logs'), isTrue);
+
+      // 验证BoxInitializer的getter方法正常工作
+      final aiProviderBox = await BoxInitializer.aiProviderBox;
+      expect(aiProviderBox, isNotNull);
+      final valueTemplateBox = await BoxInitializer.valueTemplateBox;
+      expect(valueTemplateBox, isNotNull);
+      final settingsBox = await BoxInitializer.settingsBox;
+      expect(settingsBox, isNotNull);
     });
 
     test('should store and retrieve AI provider data', () async {
@@ -34,7 +81,7 @@ void main() {
         updatedAt: DateTime.now(),
       );
 
-      final box = StorageService.aiProviderBox;
+      final box = await StorageService.aiProviderBox;
       await box.put(testProvider.id, testProvider);
 
       final retrieved = box.get(testProvider.id);
@@ -58,7 +105,7 @@ void main() {
         updatedAt: DateTime.now(),
       );
 
-      final box = StorageService.valueTemplateBox;
+      final box = await StorageService.valueTemplateBox;
       await box.put(testTemplate.id, testTemplate);
 
       final retrieved = box.get(testTemplate.id);
@@ -69,37 +116,41 @@ void main() {
     });
 
     test('should handle multiple data operations', () async {
-      final aiBox = StorageService.aiProviderBox;
-      final valueBox = StorageService.valueTemplateBox;
+      final aiBox = await StorageService.aiProviderBox;
+      final valueBox = await StorageService.valueTemplateBox;
 
       // 存储多个AI提供商
-      final providers = List.generate(5, (index) => AIProviderModel(
-        id: 'provider_$index',
-        name: 'Provider $index',
-        displayName: 'Provider $index',
-        baseUrl: 'https://api$index.test.com',
-        apiKey: 'key_$index',
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      ));
+      final providers = List.generate(
+          5,
+          (index) => AIProviderModel(
+                id: 'provider_$index',
+                name: 'Provider $index',
+                displayName: 'Provider $index',
+                baseUrl: 'https://api$index.test.com',
+                apiKey: 'key_$index',
+                createdAt: DateTime.now(),
+                updatedAt: DateTime.now(),
+              ));
 
       for (final provider in providers) {
         await aiBox.put(provider.id, provider);
       }
 
       // 存储多个价值观模板
-      final templates = List.generate(3, (index) => ValueTemplateModel(
-        id: 'template_$index',
-        name: '模板 $index',
-        description: '测试模板 $index',
-        category: '测试',
-        keywords: ['关键词$index'],
-        negativeKeywords: [],
-        enabled: true,
-        weight: 0.5 + (index * 0.1),
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      ));
+      final templates = List.generate(
+          3,
+          (index) => ValueTemplateModel(
+                id: 'template_$index',
+                name: '模板 $index',
+                description: '测试模板 $index',
+                category: '测试',
+                keywords: ['关键词$index'],
+                negativeKeywords: [],
+                enabled: true,
+                weight: 0.5 + (index * 0.1),
+                createdAt: DateTime.now(),
+                updatedAt: DateTime.now(),
+              ));
 
       for (final template in templates) {
         await valueBox.put(template.id, template);
@@ -120,8 +171,8 @@ void main() {
     });
 
     test('should handle data deletion', () async {
-      final aiBox = StorageService.aiProviderBox;
-      
+      final aiBox = await StorageService.aiProviderBox;
+
       final testProvider = AIProviderModel(
         id: 'delete_test_provider',
         name: 'DeleteTest',
@@ -143,7 +194,7 @@ void main() {
     });
 
     test('should handle settings storage', () async {
-      final settingsBox = StorageService.settingsBox;
+      final settingsBox = await StorageService.settingsBox;
 
       // 存储设置
       await settingsBox.put('theme', 'dark');
@@ -159,8 +210,8 @@ void main() {
     });
 
     test('should handle data update operations', () async {
-      final valueBox = StorageService.valueTemplateBox;
-      
+      final valueBox = await StorageService.valueTemplateBox;
+
       final originalTemplate = ValueTemplateModel(
         id: 'update_test_template',
         name: '原始模板',
@@ -198,22 +249,22 @@ void main() {
     });
 
     test('should handle large data sets efficiently', () async {
-      final settingsBox = StorageService.settingsBox;
-      
+      final settingsBox = await StorageService.settingsBox;
+
       // 存储大量设置数据
       final startTime = DateTime.now();
-      
+
       for (int i = 0; i < 1000; i++) {
         await settingsBox.put('setting_$i', 'value_$i');
       }
-      
+
       final endTime = DateTime.now();
       final duration = endTime.difference(startTime);
-      
+
       // 验证性能（应该在合理时间内完成）
       expect(duration.inSeconds, lessThan(10));
       expect(settingsBox.length, equals(1000));
-      
+
       // 验证数据完整性
       expect(settingsBox.get('setting_0'), equals('value_0'));
       expect(settingsBox.get('setting_500'), equals('value_500'));
@@ -221,8 +272,8 @@ void main() {
     });
 
     test('should handle box queries and filters', () async {
-      final aiBox = StorageService.aiProviderBox;
-      
+      final aiBox = await StorageService.aiProviderBox;
+
       // 创建测试数据
       final providers = [
         AIProviderModel(

@@ -1,3 +1,4 @@
+// ignore_for_file: unawaited_futures, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

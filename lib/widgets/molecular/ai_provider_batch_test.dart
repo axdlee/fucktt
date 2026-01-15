@@ -1,3 +1,4 @@
+// ignore_for_file: unawaited_futures, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../providers/ai_provider.dart';

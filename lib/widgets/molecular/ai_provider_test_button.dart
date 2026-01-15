@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -81,7 +82,7 @@ class AIProviderTestButton extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
               decoration: BoxDecoration(
-                color: AppConstants.errorColor.withOpacity(0.1),
+                color: AppConstants.errorColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(6.r),
                 border: Border.all(
                   color: AppConstants.errorColor,
