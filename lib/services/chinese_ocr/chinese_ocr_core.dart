@@ -36,9 +36,4 @@ class ChineseOcrCore extends OcrService {
     // 清理多余空白字符
     return text.replaceAll(RegExp(r'\s+'), ' ').trim();
   }
-
-  @override
-  Future<void> _disposeResources() async {
-    _dio.close();
-  }
 }

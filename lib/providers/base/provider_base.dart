@@ -24,18 +24,6 @@ abstract class ProviderBase with ChangeNotifier {
     }
   }
 
-  /// 设置加载状态
-  void _setLoading(bool loading) {
-    _isLoading = loading;
-    notifyListeners();
-  }
-
-  /// 设置错误
-  void _setError(String? error) {
-    _error = error;
-    notifyListeners();
-  }
-
   /// 清除错误
   void clearError() {
     _error = null;
@@ -43,20 +31,21 @@ abstract class ProviderBase with ChangeNotifier {
   }
 
   /// 包装异步操作
-  Future<T> _runOperation<T>(Future<T> Function() operation) async {
-    _setError(null);
-
-    try {
-      _setLoading(true);
-      final result = await operation();
-      _setLoading(false);
-      return result;
-    } catch (e) {
-      _setError(e.toString());
-      _setLoading(false);
-      rethrow;
-    }
-  }
+  /// TODO: 子类可以重写此方法来统一处理异步操作
+  // Future<T> _runOperation<T>(Future<T> Function() operation) async {
+  //   _setError(null);
+  //
+  //   try {
+  //     _setLoading(true);
+  //     final result = await operation();
+  //     _setLoading(false);
+  //     return result;
+  //   } catch (e) {
+  //     _setError(e.toString());
+  //     _setLoading(false);
+  //     rethrow;
+  //   }
+  // }
 
   /// 重写dispose
   @override

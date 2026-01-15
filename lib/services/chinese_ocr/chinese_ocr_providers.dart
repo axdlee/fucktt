@@ -8,13 +8,13 @@ import 'package:dio/dio.dart';
 import '../../../abstract/ocr_service.dart';
 
 /// OCR提供商类型
-enum OcrProvider {
+enum OcrProviderType {
   baidu('百度OCR'),
   tencent('腾讯OCR'),
   aliyun('阿里云OCR'),
   iflytek('科大讯飞OCR');
 
-  const OcrProvider(this.displayName);
+  const OcrProviderType(this.displayName);
   final String displayName;
 }
 

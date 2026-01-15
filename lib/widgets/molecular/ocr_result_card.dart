@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../atomic/card.dart';
-import '../atomic/button.dart';
+import '../atomic/app_card.dart';
+import '../atomic/app_button.dart';
 
 /// OCR结果卡片 - 分子级组件
 /// 展示OCR识别结果

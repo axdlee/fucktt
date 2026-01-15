@@ -1,5 +1,4 @@
 import '../models/behavior_log_model.dart';
-import '../models/behavior_types.dart';
 import '../models/content_analysis_model.dart';
 
 /// 内容分析状态模型

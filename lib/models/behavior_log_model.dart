@@ -2,7 +2,6 @@ import 'package:hive/hive.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'behavior_types.dart';
-import 'behavior_enums.dart';
 
 part 'behavior_log_model.g.dart';
 

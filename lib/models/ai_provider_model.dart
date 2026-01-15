@@ -8,40 +8,40 @@ part 'ai_provider_model.g.dart';
 class AIProviderModel {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String name;
-  
+
   @HiveField(2)
   final String displayName;
-  
+
   @HiveField(3)
   final String baseUrl;
-  
+
   @HiveField(4)
   final String apiKey;
-  
+
   @HiveField(5)
   final Map<String, String> headers;
-  
+
   @HiveField(6)
   final List<ModelConfig> supportedModels;
-  
+
   @HiveField(7)
   final bool enabled;
-  
+
   @HiveField(8)
   final String? description;
-  
+
   @HiveField(9)
   final DateTime createdAt;
-  
+
   @HiveField(10)
   final DateTime updatedAt;
-  
+
   @HiveField(11)
   final int priority; // 优先级，数字越小优先级越高
-  
+
   @HiveField(12)
   final Map<String, dynamic> customConfig; // 自定义配置
 
@@ -97,13 +97,13 @@ class AIProviderModel {
       customConfig: customConfig ?? this.customConfig,
     );
   }
-  
+
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is AIProviderModel && other.id == id;
   }
-  
+
   @override
   int get hashCode => id.hashCode;
 }
@@ -113,31 +113,31 @@ class AIProviderModel {
 class ModelConfig {
   @HiveField(0)
   final String modelId;
-  
+
   @HiveField(1)
   final String displayName;
-  
+
   @HiveField(2)
   final int maxTokens;
-  
+
   @HiveField(3)
   final double temperature;
-  
+
   @HiveField(4)
   final double? topP;
-  
+
   @HiveField(5)
   final double? frequencyPenalty;
-  
+
   @HiveField(6)
   final double? presencePenalty;
-  
+
   @HiveField(7)
   final Map<String, dynamic> parameters;
-  
+
   @HiveField(8)
   final bool enabled;
-  
+
   @HiveField(9)
   final String? description;
 

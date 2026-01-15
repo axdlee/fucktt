@@ -1,10 +1,10 @@
 import 'dart:async';
+import 'dart:developer';
 import '../models/ai_provider_model.dart';
-import '../models/prompt_template_model.dart';
-import 'storage_service.dart';
 import 'ai_service_interface.dart';
-import 'openai_compatible_service.dart';
-import 'ai_simulation_service.dart';
+import 'ai_service_cache_helper.dart';
+import 'ai_service_health_manager.dart';
+import 'ai_service_provider_helper.dart';
 
 /// AI服务管理器 - 统一管理所有AI服务提供商
 class AIServiceManager {
@@ -13,41 +13,51 @@ class AIServiceManager {
   AIServiceManager._internal();
 
   final Map<String, AIService> _services = {};
-  final Map<String, DateTime> _lastHealthCheck = {};
-  final Map<String, bool> _healthStatus = {};
+
+  final AIServiceCacheHelper _cacheHelper = AIServiceCacheHelper();
+  late final AIServiceHealthManager _healthManager;
+  late final AIServiceProviderHelper _providerHelper;
+
+  /// 测试环境标志
+  bool _isTestEnvironment = false;
+
+  /// 是否已初始化
+  bool _isInitialized = false;
+
+  /// 是否在测试环境中
+  bool get isTestEnvironment => _isTestEnvironment;
+
+  /// 设置测试环境
+  void setTestEnvironment(bool isTest) {
+    _isTestEnvironment = isTest;
+  }
 
   /// 初始化AI服务管理器
   Future<void> initialize() async {
+    if (_isInitialized) return;
+
+    _providerHelper = AIServiceProviderHelper();
+    _healthManager = AIServiceHealthManager(_services);
+
     await _loadAIProviders();
-    await _performHealthChecks();
+    await _healthManager.performHealthChecks();
+
+    _isInitialized = true;
   }
 
   /// 加载AI服务提供商
   Future<void> _loadAIProviders() async {
-    final box = StorageService.aiProviderBox;
-    final providers = box.values.where((provider) => provider.enabled).toList();
+    final providers = await _providerHelper.loadEnabledProviders();
 
     _services.clear();
-    
+
     for (final provider in providers) {
       try {
-        final service = _createService(provider);
+        final service = _providerHelper.createService(provider);
         _services[provider.id] = service;
       } catch (e) {
-        print('创建AI服务失败 ${provider.id}: $e');
+        log('创建AI服务失败 ${provider.id}: $e', name: 'AIServiceManager');
       }
-    }
-  }
-
-  /// 创建AI服务实例
-  AIService _createService(AIProviderModel provider) {
-    // 根据provider的类型创建对应的服务
-    switch (provider.name.toLowerCase()) {
-      case 'simulation':
-        return AISimulationService();
-      default:
-        // 默认使用OpenAI兼容的服务
-        return OpenAICompatibleService(provider);
     }
   }
 
@@ -58,9 +68,7 @@ class AIServiceManager {
 
   /// 获取可用的AI服务列表
   List<AIService> getAvailableServices() {
-    return _services.values
-        .where((service) => _healthStatus[service.provider.id] == true)
-        .toList();
+    return _healthManager.getHealthyServices();
   }
 
   /// 获取最佳可用服务（按优先级）
@@ -69,12 +77,13 @@ class AIServiceManager {
     if (availableServices.isEmpty) return null;
 
     // 按优先级排序
-    availableServices.sort((a, b) => a.provider.priority.compareTo(b.provider.priority));
+    availableServices
+        .sort((a, b) => a.provider.priority.compareTo(b.provider.priority));
     return availableServices.first;
   }
 
   /// 根据功能选择最佳服务
-  AIService? selectServiceForTask(PromptFunction task) {
+  AIService? selectServiceForTask(String task) {
     final availableServices = getAvailableServices();
     if (availableServices.isEmpty) return null;
 
@@ -91,8 +100,18 @@ class AIServiceManager {
     Map<String, dynamic>? parameters,
     int maxRetries = 2,
   }) async {
+    // 生成缓存键
+    final cacheKey =
+        _cacheHelper.generateCacheKey(prompt, providerId, modelId, parameters);
+
+    // 检查缓存
+    final cached = _cacheHelper.getCachedResponse(cacheKey);
+    if (cached != null) {
+      return cached;
+    }
+
     AIService? service;
-    
+
     if (providerId != null) {
       service = getService(providerId);
     } else {
@@ -106,27 +125,29 @@ class AIServiceManager {
     // 执行请求，带重试机制
     for (int attempt = 0; attempt <= maxRetries; attempt++) {
       try {
-        final response = await service?.chat(
+        final response = await service!.chat(
           prompt: prompt,
           modelId: modelId,
           parameters: parameters,
         );
-        
-        if (response?.success == true) {
-          return response!;
+
+        if (response.success == true) {
+          // 缓存成功的响应
+          await _cacheHelper.cacheResponse(cacheKey, response);
+          return response;
         } else {
-          throw AIServiceException(response?.errorMessage ?? '请求失败');
+          throw AIServiceException(response.errorMessage ?? '请求失败');
         }
       } catch (e) {
         // 标记服务为不健康
         if (service != null) {
-          _healthStatus[service.provider.id] = false;
+          _healthManager.markServiceHealth(service.provider.id, false);
         }
-        
+
         if (attempt == maxRetries) {
           rethrow;
         }
-        
+
         // 尝试使用下一个可用服务
         final availableServices = getAvailableServices();
         if (availableServices.isNotEmpty) {
@@ -148,7 +169,7 @@ class AIServiceManager {
     Map<String, dynamic>? parameters,
   }) async* {
     AIService? service;
-    
+
     if (providerId != null) {
       service = getService(providerId);
     } else {
@@ -167,171 +188,117 @@ class AIServiceManager {
       );
     } catch (e) {
       // 标记服务为不健康
-      _healthStatus[service.provider.id] = false;
-          rethrow;
+      _healthManager.markServiceHealth(service.provider.id, false);
+      rethrow;
     }
   }
 
-  /// 执行健康检查
-  Future<void> _performHealthChecks() async {
-    final futures = _services.entries.map((entry) async {
-      final providerId = entry.key;
-      final service = entry.value;
-      
-      try {
-        final isHealthy = await service.checkAvailability();
-        _healthStatus[providerId] = isHealthy;
-        _lastHealthCheck[providerId] = DateTime.now();
-      } catch (e) {
-        _healthStatus[providerId] = false;
-        _lastHealthCheck[providerId] = DateTime.now();
-      }
-    });
-
-    await Future.wait(futures);
+  /// 定期健康检查
+  void startPeriodicHealthCheck(
+      {Duration interval = const Duration(minutes: 5)}) {
+    _healthManager.startPeriodicHealthCheck(interval: interval);
   }
 
-  /// 定期健康检查
-  void startPeriodicHealthCheck({Duration interval = const Duration(minutes: 5)}) {
-    Timer.periodic(interval, (timer) {
-      _performHealthChecks();
-    });
+  /// 停止定期健康检查
+  void stopPeriodicHealthCheck() {
+    _healthManager.stopPeriodicHealthCheck();
   }
 
   /// 添加新的AI服务提供商
   Future<void> addProvider(AIProviderModel provider) async {
-    final box = StorageService.aiProviderBox;
-    await box.put(provider.id, provider);
-    
+    await _providerHelper.addProvider(provider);
+
     if (provider.enabled) {
       try {
-        final service = _createService(provider);
+        final service = _providerHelper.createService(provider);
         _services[provider.id] = service;
-        
+
         // 立即进行健康检查
         final isHealthy = await service.checkAvailability();
-        _healthStatus[provider.id] = isHealthy;
-        _lastHealthCheck[provider.id] = DateTime.now();
+        _healthManager.markServiceHealth(provider.id, isHealthy);
       } catch (e) {
-        print('添加AI服务失败 ${provider.id}: $e');
+        log('添加AI服务失败 ${provider.id}: $e', name: 'AIServiceManager');
       }
     }
   }
 
   /// 更新AI服务提供商
   Future<void> updateProvider(AIProviderModel provider) async {
-    final box = StorageService.aiProviderBox;
-    await box.put(provider.id, provider);
-    
+    await _providerHelper.updateProvider(provider);
+
     // 移除旧服务
     final oldService = _services[provider.id];
-    if (oldService is OpenAICompatibleService) {
-      oldService.dispose();
+    if (oldService != null) {
+      _providerHelper.disposeService(oldService);
     }
     _services.remove(provider.id);
-    _healthStatus.remove(provider.id);
-    _lastHealthCheck.remove(provider.id);
-    
+
     // 添加新服务
     if (provider.enabled) {
       try {
-        final service = _createService(provider);
+        final service = _providerHelper.createService(provider);
         _services[provider.id] = service;
-        
+
         final isHealthy = await service.checkAvailability();
-        _healthStatus[provider.id] = isHealthy;
-        _lastHealthCheck[provider.id] = DateTime.now();
+        _healthManager.markServiceHealth(provider.id, isHealthy);
       } catch (e) {
-        print('更新AI服务失败 ${provider.id}: $e');
+        log('更新AI服务失败 ${provider.id}: $e', name: 'AIServiceManager');
       }
     }
   }
 
   /// 删除AI服务提供商
   Future<void> removeProvider(String providerId) async {
-    final box = StorageService.aiProviderBox;
-    await box.delete(providerId);
-    
+    await _providerHelper.removeProvider(providerId);
+
     final service = _services[providerId];
-    if (service is OpenAICompatibleService) {
-      service.dispose();
+    if (service != null) {
+      _providerHelper.disposeService(service);
     }
-    
+
     _services.remove(providerId);
-    _healthStatus.remove(providerId);
-    _lastHealthCheck.remove(providerId);
   }
 
   /// 测试AI服务提供商配置
   Future<bool> testProvider(AIProviderModel provider) async {
-    try {
-      final service = _createService(provider);
-      return await service.validateConfiguration();
-    } catch (e) {
-      print('测试AI服务配置失败: $e');
-      return false;
-    }
+    return await _providerHelper.testProvider(provider);
   }
 
   /// 获取服务健康状态
   Map<String, bool> getHealthStatus() {
-    return Map.from(_healthStatus);
+    return _healthManager.healthStatus;
   }
 
   /// 获取服务统计信息
   Map<String, dynamic> getServiceStatistics() {
-    final stats = <String, dynamic>{};
-    
-    stats['totalServices'] = _services.length;
-    stats['healthyServices'] = _healthStatus.values.where((healthy) => healthy).length;
-    stats['unhealthyServices'] = _healthStatus.values.where((healthy) => !healthy).length;
-    
-    final serviceDetails = <String, Map<String, dynamic>>{};
-    for (final entry in _services.entries) {
-      final providerId = entry.key;
-      final service = entry.value;
-      
-      serviceDetails[providerId] = {
-        'name': service.provider.displayName,
-        'healthy': _healthStatus[providerId] ?? false,
-        'lastCheck': _lastHealthCheck[providerId]?.toIso8601String(),
-        'priority': service.provider.priority,
-        'enabled': service.provider.enabled,
-      };
-    }
-    
-    stats['services'] = serviceDetails;
-    return stats;
+    return _healthManager.getStatistics();
   }
 
   /// 重新加载所有服务
   Future<void> reloadServices() async {
     // 清理现有服务
     for (final service in _services.values) {
-      if (service is OpenAICompatibleService) {
-        service.dispose();
-      }
+      _providerHelper.disposeService(service);
     }
-    
+
     _services.clear();
-    _healthStatus.clear();
-    _lastHealthCheck.clear();
-    
+
     // 重新加载
     await _loadAIProviders();
-    await _performHealthChecks();
+    await _healthManager.performHealthChecks();
   }
 
   /// 释放资源
   void dispose() {
-    for (final service in _services.values) {
-      if (service is OpenAICompatibleService) {
-        service.dispose();
-      }
+    if (_isInitialized) {
+      stopPeriodicHealthCheck();
+      _healthManager.dispose();
     }
-    
+    for (final service in _services.values) {
+      _providerHelper.disposeService(service);
+    }
+
     _services.clear();
-    _healthStatus.clear();
-    _lastHealthCheck.clear();
+    _isInitialized = false;
   }
 }

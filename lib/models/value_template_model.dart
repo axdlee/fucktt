@@ -8,40 +8,40 @@ part 'value_template_model.g.dart';
 class ValueTemplateModel {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String name;
-  
+
   @HiveField(2)
   final String category;
-  
+
   @HiveField(3)
   final String description;
-  
+
   @HiveField(4)
   final List<String> keywords;
-  
+
   @HiveField(5)
   final List<String> negativeKeywords;
-  
+
   @HiveField(6)
   final double weight; // 权重，0.0-1.0
-  
+
   @HiveField(7)
   final bool enabled;
-  
+
   @HiveField(8)
   final bool isCustom; // 是否为用户自定义
-  
+
   @HiveField(9)
   final DateTime createdAt;
-  
+
   @HiveField(10)
   final DateTime updatedAt;
-  
+
   @HiveField(11)
   final int priority; // 优先级
-  
+
   @HiveField(12)
   final Map<String, dynamic> customConfig; // 自定义配置
 
@@ -97,13 +97,13 @@ class ValueTemplateModel {
       customConfig: customConfig ?? this.customConfig,
     );
   }
-  
+
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ValueTemplateModel && other.id == id;
   }
-  
+
   @override
   int get hashCode => id.hashCode;
 }
@@ -113,25 +113,25 @@ class ValueTemplateModel {
 class UserValuesProfile {
   @HiveField(0)
   final String userId;
-  
+
   @HiveField(1)
   final Map<String, double> templateWeights; // 模板ID -> 权重
-  
+
   @HiveField(2)
   final List<String> blacklist; // 黑名单关键词
-  
+
   @HiveField(3)
   final List<String> whitelist; // 白名单关键词
-  
+
   @HiveField(4)
   final Map<String, ValueCategory> customCategories; // 自定义分类
-  
+
   @HiveField(5)
   final DateTime createdAt;
-  
+
   @HiveField(6)
   final DateTime updatedAt;
-  
+
   @HiveField(7)
   final Map<String, dynamic> preferences; // 个人偏好设置
 
@@ -179,19 +179,19 @@ class UserValuesProfile {
 class ValueCategory {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String name;
-  
+
   @HiveField(2)
   final String description;
-  
+
   @HiveField(3)
   final String color; // 十六进制颜色值
-  
+
   @HiveField(4)
   final String icon; // 图标名称或Unicode
-  
+
   @HiveField(5)
   final int sortOrder;
 

@@ -16,7 +16,6 @@ class StorageService extends ServiceBase {
   static StorageService get instance => _instance ??= StorageService._();
   StorageService._();
 
-  @override
   Future<void> initialize() async {
     if (_isInitialized) return;
 
@@ -73,7 +72,6 @@ class StorageService extends ServiceBase {
     return _dataBox.keys.cast<String>().toList();
   }
 
-  @override
   Future<void> _disposeResources() async {
     await _dataBox.close();
   }

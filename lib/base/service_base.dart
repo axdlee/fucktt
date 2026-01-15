@@ -11,24 +11,27 @@ abstract class ServiceBase {
   bool get isDisposed => _disposed;
 
   /// 保证在非 disposed 状态执行操作
-  T _ensureNotDisposed<T>(T Function() operation) {
-    if (_disposed) {
-      throw StateError('Cannot use service after disposal');
-    }
-    return operation();
-  }
+  /// TODO: 子类可以重写此方法来确保操作在服务未释放时执行
+  // T _ensureNotDisposed<T>(T Function() operation) {
+  //   if (_disposed) {
+  //     throw StateError('Cannot use service after disposal');
+  //   }
+  //   return operation();
+  // }
 
   /// 追踪订阅（可选自动取消）
-  void _trackSubscription(StreamSubscription subscription) {
-    _subscriptions.add(subscription);
-  }
+  /// TODO: 子类可以重写此方法来自动管理订阅
+  // void _trackSubscription(StreamSubscription subscription) {
+  //   _subscriptions.add(subscription);
+  // }
 
   /// 追踪异步操作
-  Completer<void> _trackOperation() {
-    final completer = Completer<void>();
-    _pendingOperations.add(completer);
-    return completer;
-  }
+  /// TODO: 子类可以重写此方法来追踪异步操作状态
+  // Completer<void> _trackOperation() {
+  //   final completer = Completer<void>();
+  //   _pendingOperations.add(completer);
+  //   return completer;
+  // }
 
   /// 子类重写：释放具体资源
   Future<void> _disposeResources() async {
@@ -59,7 +62,5 @@ abstract class ServiceBase {
 
     // 释放具体资源
     await _disposeResources();
-
-    print('✅ 服务 $runtimeType 已释放资源');
   }
 }

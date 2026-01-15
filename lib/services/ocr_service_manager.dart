@@ -1,9 +1,15 @@
 import 'dart:typed_data';
+import 'dart:developer';
 import 'package:flutter/foundation.dart';
 
 import 'ocr_service.dart';
-import 'chinese_ocr_service.dart' as chinese_ocr;
-import 'local_ocr_service.dart';
+import '../models/ocr_result_models.dart';
+import 'chinese_ocr/chinese_ocr_service.dart';
+import 'chinese_ocr/chinese_ocr_providers.dart';
+import 'ocr/ocr_strategy.dart';
+import 'ocr/ocr_service_status.dart';
+import 'ocr/ocr_recommendation.dart';
+import 'ocr/ocr_service_initializer.dart';
 
 /// 🔧 OCR服务管理器
 /// 统一管理Google ML Kit和国产OCR服务
@@ -21,19 +27,15 @@ class OCRServiceManager {
   final OCRService _googleMLKitService = OCRService.instance;
 
   // 国产OCR服务
-  final chinese_ocr.ChineseOCRService _chineseOCRService = chinese_ocr.ChineseOCRService.instance;
-
-  // 本地OCR服务
-  final LocalOCRService _localOCRService = LocalOCRService.instance;
+  final ChineseOcrService _chineseOCRService = ChineseOcrService();
 
   // 可用性状态
   bool _googleMLKitAvailable = false;
   bool _chineseOCRAvailable = false;
-  final bool _localOCRAvailable = false;
 
   /// 初始化OCR服务管理器
   Future<void> initialize() async {
-    print('🔧 OCR服务管理器初始化开始...');
+    log('🔧 OCR服务管理器初始化开始...');
 
     // 检测Google ML Kit可用性
     await _checkGoogleMLKitAvailability();
@@ -44,44 +46,28 @@ class OCRServiceManager {
     // 根据可用性选择最佳策略
     _selectBestStrategy();
 
-    print('✅ OCR服务管理器初始化完成');
-    print('📊 Google ML Kit: ${_googleMLKitAvailable ? "可用" : "不可用"}');
-    print('📊 国产OCR服务: ${_chineseOCRAvailable ? "可用" : "不可用"}');
-    print('🎯 当前策略: ${_currentStrategy.displayName}');
+    log('✅ OCR服务管理器初始化完成');
+    log('📊 Google ML Kit: ${_googleMLKitAvailable ? "可用" : "不可用"}');
+    log('📊 国产OCR服务: ${_chineseOCRAvailable ? "可用" : "不可用"}');
+    log('🎯 当前策略: ${_currentStrategy.displayName}');
   }
 
   /// 检测Google ML Kit可用性
   Future<void> _checkGoogleMLKitAvailability() async {
-    try {
-      await _googleMLKitService.initialize();
-      _googleMLKitAvailable = true;
-      print('✅ Google ML Kit 可用');
-    } catch (e) {
-      _googleMLKitAvailable = false;
-      print('❌ Google ML Kit 不可用: $e');
-
-      // 常见的Google ML Kit问题诊断
-      if (e.toString().contains('Google Play')) {
-        print('💡 建议: 设备缺少Google Play服务，推荐使用国产OCR');
-      } else if (e.toString().contains('network') ||
-          e.toString().contains('timeout')) {
-        print('💡 建议: 网络连接问题，可能需要科学上网或使用国产OCR');
-      } else if (e.toString().contains('model')) {
-        print('💡 建议: ML Kit模型下载失败，建议使用国产OCR');
-      }
-    }
+    final initializer = OCRServiceInitializer(
+      googleMLKitService: _googleMLKitService,
+      chineseOCRService: _chineseOCRService,
+    );
+    _googleMLKitAvailable = await initializer.checkGoogleMLKitAvailability();
   }
 
   /// 初始化国产OCR服务
   Future<void> _initializeChineseOCR() async {
-    try {
-      await _chineseOCRService.initialize();
-      _chineseOCRAvailable = true;
-      print('✅ 国产OCR服务 可用');
-    } catch (e) {
-      _chineseOCRAvailable = false;
-      print('❌ 国产OCR服务 不可用: $e');
-    }
+    final initializer = OCRServiceInitializer(
+      googleMLKitService: _googleMLKitService,
+      chineseOCRService: _chineseOCRService,
+    );
+    _chineseOCRAvailable = await initializer.initializeChineseOCR();
   }
 
   /// 选择最佳策略
@@ -93,13 +79,13 @@ class OCRServiceManager {
     // 在中国大陆，优先使用国产OCR
     if (_isInChina() && _chineseOCRAvailable) {
       _currentStrategy = OCRStrategy.chineseOnly;
-      print('🇨🇳 检测到中国大陆环境，优先使用国产OCR');
+      log('🇨🇳 检测到中国大陆环境，优先使用国产OCR');
     } else if (_googleMLKitAvailable) {
       _currentStrategy = OCRStrategy.googleFirst;
-      print('🌍 使用Google ML Kit优先策略');
+      log('🌍 使用Google ML Kit优先策略');
     } else if (_chineseOCRAvailable) {
       _currentStrategy = OCRStrategy.chineseOnly;
-      print('🔄 Google ML Kit不可用，使用国产OCR');
+      log('🔄 Google ML Kit不可用，使用国产OCR');
     }
   }
 
@@ -117,7 +103,7 @@ class OCRServiceManager {
   /// 设置OCR策略
   void setStrategy(OCRStrategy strategy) {
     _currentStrategy = strategy;
-    print('🔄 OCR策略切换为: ${strategy.displayName}');
+    log('🔄 OCR策略切换为: ${strategy.displayName}');
   }
 
   /// 主要的OCR识别接口
@@ -146,8 +132,8 @@ class OCRServiceManager {
       throw Exception('Google ML Kit 不可用');
     }
 
-    print('🔍 使用Google ML Kit进行OCR识别');
-    return await _googleMLKitService.extractTextFromImage(imageData);
+    log('🔍 使用Google ML Kit进行OCR识别');
+    return _googleMLKitService.extractTextFromImage(imageData);
   }
 
   /// 仅使用国产OCR
@@ -156,50 +142,41 @@ class OCRServiceManager {
       throw Exception('国产OCR服务不可用');
     }
 
-    print('🔍 使用国产OCR服务进行识别');
-    // 获取国产OCR服务的结果并适配为主要OCRResult类型
-    final chineseResult = await _chineseOCRService.extractTextFromImage(imageData);
-    
-    // 这里应该进行类型转换，确保返回的是OCRResult类型
-    // 如果两个OCRResult结构兼容，可以直接返回，否则需要手动转换
-    return chineseResult as OCRResult;
+    log('🔍 使用国产OCR服务进行识别');
+    return _chineseOCRService.extractText(imageData) as OCRResult;
   }
 
-  /// Google优先，失败时使用国产OCR
+  /// Google优先,失败时使用国产OCR
   Future<OCRResult> _extractWithGoogleFirst(Uint8List imageData) async {
     try {
       if (_googleMLKitAvailable) {
-        print('🔍 优先尝试Google ML Kit');
-        return await _googleMLKitService.extractTextFromImage(imageData);
+        log('🔍 优先尝试Google ML Kit');
+        return _googleMLKitService.extractTextFromImage(imageData);
       }
     } catch (e) {
-      print('⚠️ Google ML Kit失败，切换到国产OCR: $e');
+      log('⚠️ Google ML Kit失败,切换到国产OCR: $e');
     }
 
     if (_chineseOCRAvailable) {
-      // 获取国产OCR服务的结果并转换为主要OCRResult类型
-      final chineseResult = await _chineseOCRService.extractTextFromImage(imageData);
-      return chineseResult as OCRResult;
+      return _chineseOCRService.extractText(imageData) as OCRResult;
     }
 
     throw Exception('所有OCR服务都不可用');
   }
 
-  /// 国产OCR优先，失败时使用Google ML Kit
+  /// 国产OCR优先,失败时使用Google ML Kit
   Future<OCRResult> _extractWithChineseFirst(Uint8List imageData) async {
     try {
       if (_chineseOCRAvailable) {
-        print('🔍 优先尝试国产OCR服务');
-        // 获取国产OCR服务的结果并转换为主要OCRResult类型
-        final chineseResult = await _chineseOCRService.extractTextFromImage(imageData);
-        return chineseResult as OCRResult;
+        log('🔍 优先尝试国产OCR服务');
+        return _chineseOCRService.extractText(imageData) as OCRResult;
       }
     } catch (e) {
-      print('⚠️ 国产OCR失败，切换到Google ML Kit: $e');
+      log('⚠️ 国产OCR失败,切换到Google ML Kit: $e');
     }
 
     if (_googleMLKitAvailable) {
-      return await _googleMLKitService.extractTextFromImage(imageData);
+      return _googleMLKitService.extractTextFromImage(imageData);
     }
 
     throw Exception('所有OCR服务都不可用');
@@ -239,15 +216,13 @@ class OCRServiceManager {
 
     // 测试各个国产OCR服务
     final providers = [
-      chinese_ocr.OCRProvider.baidu,
-      chinese_ocr.OCRProvider.tencent,
-      chinese_ocr.OCRProvider.aliyun,
-      chinese_ocr.OCRProvider.iflytek,
+      OcrProviderType.baidu,
+      OcrProviderType.tencent,
     ];
 
     for (final provider in providers) {
       try {
-        _chineseOCRService.setProvider(provider);
+        _chineseOCRService.setCurrentProvider(provider.name);
         // 这里可以用一个小的测试图片来验证
         results[provider.toString()] = true;
       } catch (e) {
@@ -282,54 +257,4 @@ class OCRServiceManager {
       );
     }
   }
-}
-
-/// OCR策略枚举
-enum OCRStrategy {
-  googleOnly('仅使用Google ML Kit'),
-  chineseOnly('仅使用国产OCR'),
-  googleFirst('Google优先，国产备用'),
-  chineseFirst('国产优先，Google备用'),
-  auto('自动选择最佳方案');
-
-  const OCRStrategy(this.displayName);
-  final String displayName;
-}
-
-/// OCR服务状态
-class OCRServiceStatus {
-  final OCRStrategy currentStrategy;
-  final bool googleMLKitAvailable;
-  final bool chineseOCRAvailable;
-  final bool isInChina;
-
-  OCRServiceStatus({
-    required this.currentStrategy,
-    required this.googleMLKitAvailable,
-    required this.chineseOCRAvailable,
-    required this.isInChina,
-  });
-
-  bool get hasAnyService => googleMLKitAvailable || chineseOCRAvailable;
-
-  String get statusSummary {
-    if (!hasAnyService) return '❌ 无可用OCR服务';
-    if (googleMLKitAvailable && chineseOCRAvailable) return '✅ 所有OCR服务可用';
-    if (googleMLKitAvailable) return '⚠️ 仅Google ML Kit可用';
-    if (chineseOCRAvailable) return '⚠️ 仅国产OCR可用';
-    return '❓ 未知状态';
-  }
-}
-
-/// OCR推荐配置
-class OCRRecommendation {
-  final OCRStrategy recommendedStrategy;
-  final String reason;
-  final List<String> alternatives;
-
-  OCRRecommendation({
-    required this.recommendedStrategy,
-    required this.reason,
-    required this.alternatives,
-  });
 }

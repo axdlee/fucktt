@@ -81,20 +81,8 @@ class ErrorHandler extends ServiceBase {
   /// 保存错误日志到本地
   void _saveErrorLog(AppError error) {
     // 实际实现中可以将错误保存到文件或数据库
-    // 这里简化处理
-    final logMessage = '''
-时间: ${error.timestamp}
-类型: ${error.type}
-消息: ${error.message}
-上下文: ${error.context ?? '无'}
-堆栈: ${error.stackTrace}
-''';
-    // 写入文件或发送到日志服务
-  }
-
-  @override
-  Future<void> _disposeResources() async {
-    await _errorStream.close();
+    // 这里简化处理，写入文件或发送到日志服务
+    // TODO: 写入文件或发送到日志服务
   }
 }
 

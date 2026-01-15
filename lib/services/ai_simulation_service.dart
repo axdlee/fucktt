@@ -6,7 +6,7 @@ import '../models/ai_provider_model.dart';
 /// 提供预设的AI响应，模拟真实的AI服务行为
 class AISimulationService implements AIService {
   late final AIProviderModel _provider;
-  
+
   AISimulationService() {
     _provider = AIProviderModel(
       id: 'ai_simulation_${DateTime.now().microsecondsSinceEpoch}',
@@ -53,11 +53,11 @@ class AISimulationService implements AIService {
       modelId: modelId,
       parameters: parameters,
     );
-    
+
     // 将响应分块返回以模拟流式
     final content = response.content;
     final chunks = content.split('');
-    
+
     for (int i = 0; i < chunks.length; i += 5) {
       final chunk = chunks.skip(i).take(5).join('');
       await Future.delayed(const Duration(milliseconds: 50));
@@ -83,7 +83,7 @@ class AISimulationService implements AIService {
 
     // 从prompt中提取要分析的内容
     final content = _extractContentFromPrompt(prompt);
-    
+
     // 生成模拟的AI分析结果
     final analysis = _generateMockAnalysis(content);
 
@@ -104,17 +104,15 @@ class AISimulationService implements AIService {
     );
   }
 
-
-
   /// 从prompt中提取要分析的内容
   String _extractContentFromPrompt(String prompt) {
     // 简单的内容提取逻辑
     final lines = prompt.split('\n');
     for (final line in lines) {
       if (line.contains('内容：') || line.contains('content:')) {
-        return line.split('：').length > 1 
+        return line.split('：').length > 1
             ? line.split('：')[1].trim()
-            : line.split(':').length > 1 
+            : line.split(':').length > 1
                 ? line.split(':')[1].trim()
                 : line.trim();
       }
@@ -126,10 +124,34 @@ class AISimulationService implements AIService {
   Map<String, dynamic> _generateMockAnalysis(String content) {
     // 基于内容关键词进行简单的情感和价值观分析
     final contentLower = content.toLowerCase();
-    
+
     // 检测正面关键词
-    final positiveKeywords = ['志愿者', '帮助', '教育', '奉献', '科技', '创新', '突破', '贡献', '学习', '思考', '清华', '大学'];
-    final negativeKeywords = ['丑闻', '对骂', '失控', '低俗', '八卦', '污染', '负能量', '没有', '差', '不如'];
+    final positiveKeywords = [
+      '志愿者',
+      '帮助',
+      '教育',
+      '奉献',
+      '科技',
+      '创新',
+      '突破',
+      '贡献',
+      '学习',
+      '思考',
+      '清华',
+      '大学'
+    ];
+    final negativeKeywords = [
+      '丑闻',
+      '对骂',
+      '失控',
+      '低俗',
+      '八卦',
+      '污染',
+      '负能量',
+      '没有',
+      '差',
+      '不如'
+    ];
     final neutralKeywords = ['新闻', '报道', '消息', '内容', '信息'];
 
     double positiveScore = 0.0;
@@ -166,7 +188,8 @@ class AISimulationService implements AIService {
     }
 
     // 计算整体价值观匹配度
-    double overallScore = positiveScore * 0.8 + neutralScore * 0.5 - negativeScore * 0.3;
+    double overallScore =
+        positiveScore * 0.8 + neutralScore * 0.5 - negativeScore * 0.3;
     overallScore = overallScore.clamp(0.0, 1.0);
 
     // 确定主导情感
@@ -179,19 +202,29 @@ class AISimulationService implements AIService {
 
     // 生成内容标签
     List<String> tags = [];
-    if (contentLower.contains('教育') || contentLower.contains('学习') || contentLower.contains('大学')) {
+    if (contentLower.contains('教育') ||
+        contentLower.contains('学习') ||
+        contentLower.contains('大学')) {
       tags.add('教育');
     }
-    if (contentLower.contains('科技') || contentLower.contains('创新') || contentLower.contains('技术')) {
+    if (contentLower.contains('科技') ||
+        contentLower.contains('创新') ||
+        contentLower.contains('技术')) {
       tags.add('科技');
     }
-    if (contentLower.contains('志愿') || contentLower.contains('帮助') || contentLower.contains('奉献')) {
+    if (contentLower.contains('志愿') ||
+        contentLower.contains('帮助') ||
+        contentLower.contains('奉献')) {
       tags.add('公益');
     }
-    if (contentLower.contains('八卦') || contentLower.contains('明星') || contentLower.contains('丑闻')) {
+    if (contentLower.contains('八卦') ||
+        contentLower.contains('明星') ||
+        contentLower.contains('丑闻')) {
       tags.add('娱乐');
     }
-    if (contentLower.contains('负面') || contentLower.contains('抱怨') || contentLower.contains('差')) {
+    if (contentLower.contains('负面') ||
+        contentLower.contains('抱怨') ||
+        contentLower.contains('差')) {
       tags.add('负面');
     }
 
@@ -210,7 +243,11 @@ class AISimulationService implements AIService {
         '科技创新': contentLower.contains('科技') ? 0.9 : 0.2,
       },
       'topics': tags,
-      'riskLevel': overallScore < 0.3 ? 'high' : overallScore < 0.6 ? 'medium' : 'low',
+      'riskLevel': overallScore < 0.3
+          ? 'high'
+          : overallScore < 0.6
+              ? 'medium'
+              : 'low',
       'reasoning': _generateReasoning(content, overallScore, dominantSentiment),
       'recommendations': _generateRecommendations(overallScore),
     };

@@ -4,7 +4,6 @@ import '../base/service_base.dart';
 /// OCR服务核心接口
 abstract class OcrService extends ServiceBase {
   /// 初始化OCR服务
-  @override
   Future<void> initialize();
 
   /// 识别图片中的文本

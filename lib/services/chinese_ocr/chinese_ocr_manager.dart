@@ -1,11 +1,12 @@
 import 'dart:typed_data';
+import 'dart:developer';
 import '../../abstract/ocr_service.dart';
 import 'chinese_ocr_providers.dart';
 
 /// 中文OCR服务管理器
 /// 统一管理多家OCR服务商，支持故障转移
 class ChineseOcrManager extends OcrService {
-  final OcrProvider _currentProvider = OcrProvider.baidu;
+  final OcrProviderType _currentProvider = OcrProviderType.baidu;
 
   /// 百度OCR
   final BaiduOcrService? _baiduOcr;
@@ -34,10 +35,10 @@ class ChineseOcrManager extends OcrService {
   Future<OcrResult> extractText(Uint8List imageData) async {
     try {
       switch (_currentProvider) {
-        case OcrProvider.baidu:
+        case OcrProviderType.baidu:
           if (_baiduOcr != null) return await _baiduOcr!.recognize(imageData);
           break;
-        case OcrProvider.tencent:
+        case OcrProviderType.tencent:
           if (_tencentOcr != null) {
             return await _tencentOcr!.recognize(imageData);
           }
@@ -64,24 +65,19 @@ class ChineseOcrManager extends OcrService {
     return text.replaceAll(RegExp(r'\s+'), '');
   }
 
-  @override
-  Future<void> _disposeResources() async {
-    // 服务实例由外部管理，这里不需要特别清理
-  }
-
   /// 故障转移策略
   Future<OcrResult> _fallbackOcr(Uint8List imageData) async {
-    final providers = [OcrProvider.baidu, OcrProvider.tencent];
+    final providers = [OcrProviderType.baidu, OcrProviderType.tencent];
 
     for (final provider in providers) {
       if (provider == _currentProvider) continue;
 
       try {
         switch (provider) {
-          case OcrProvider.baidu:
+          case OcrProviderType.baidu:
             if (_baiduOcr != null) return await _baiduOcr!.recognize(imageData);
             break;
-          case OcrProvider.tencent:
+          case OcrProviderType.tencent:
             if (_tencentOcr != null) {
               return await _tencentOcr!.recognize(imageData);
             }
@@ -98,8 +94,8 @@ class ChineseOcrManager extends OcrService {
   }
 
   /// 切换到指定的OCR提供商
-  void switchProvider(OcrProvider provider) {
+  void switchProvider(OcrProviderType provider) {
     // 实现提供商切换逻辑
-    print('切换到: ${provider.displayName}');
+    log('切换到: ${provider.displayName}', name: 'ChineseOcrManager');
   }
 }

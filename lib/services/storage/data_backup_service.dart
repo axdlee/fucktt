@@ -15,7 +15,6 @@ class DataBackupService extends ServiceBase {
 
   late final StorageService _storage;
 
-  @override
   Future<void> initialize() async {
     _storage = StorageService.instance;
   }
@@ -93,9 +92,6 @@ class DataBackupService extends ServiceBase {
     final bytes = await file.readAsBytes();
     return await restoreFromBackup(bytes);
   }
-
-  @override
-  Future<void> _disposeResources() async {}
 }
 
 /// 备份结果

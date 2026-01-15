@@ -1,8 +1,12 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:async';
 import 'package:dio/dio.dart';
 import '../models/ai_provider_model.dart';
 import 'ai_service_interface.dart';
+import 'helpers/openai_request_builder.dart';
+import 'helpers/openai_response_parser.dart';
+import 'helpers/openai_error_handler.dart';
 
 /// OpenAI兼容的AI服务实现
 /// 支持OpenAI、DeepSeek、通义千问等兼容OpenAI API格式的服务
@@ -24,11 +28,11 @@ class OpenAICompatibleService implements AIService {
       'Authorization': 'Bearer ${_provider.apiKey}',
       ..._provider.headers,
     });
-    
+
     // 设置超时时间
     _dio.options.connectTimeout = const Duration(seconds: 30);
     _dio.options.receiveTimeout = const Duration(seconds: 120);
-    
+
     // 添加拦截器用于日志和错误处理
     _dio.interceptors.add(LogInterceptor(
       requestBody: false, // 避免记录敏感信息
@@ -55,18 +59,18 @@ class OpenAICompatibleService implements AIService {
     try {
       final model = modelId ?? _getDefaultModel();
       final request = _buildChatRequest(prompt, model, parameters);
-      
+
       // 调试日志：打印请求信息
-      print('🚀 AI请求: ${_provider.name}');
-      print('🎯 模型: $model');
-      print('📦 请求URL: ${_provider.baseUrl}/chat/completions');
-      
+      log('🚀 AI请求: ${_provider.name}');
+      log('🎯 模型: $model');
+      log('📦 请求URL: ${_provider.baseUrl}/chat/completions');
+
       final response = await _dio.post('/chat/completions', data: request);
-      
+
       if (response.statusCode == 200) {
         final result = _parseResponse(response.data, model);
-        print('🎯 响应内容: ${result.content}');
-        print('✅ AI响应成功: ${result.content.length}字符');
+        log('🎯 响应内容: ${result.content}');
+        log('✅ AI响应成功: ${result.content.length}字符');
         return result;
       } else {
         throw AIServiceException(
@@ -75,16 +79,16 @@ class OpenAICompatibleService implements AIService {
         );
       }
     } on DioException catch (e) {
-      print('❌ AI请求失败: ${_handleDioError(e)}');
+      log('❌ AI请求失败: ${_handleDioError(e)}');
       if (e.response?.data != null) {
-        print('❌ 错误响应: ${e.response!.data}');
+        log('❌ 错误响应: ${e.response!.data}');
       }
       throw AIServiceException(
         _handleDioError(e),
         code: e.response?.statusCode.toString(),
       );
     } catch (e) {
-      print('❌ AI请求异常: $e');
+      log('❌ AI请求异常: $e');
       throw AIServiceException('请求失败: $e');
     }
   }
@@ -99,13 +103,13 @@ class OpenAICompatibleService implements AIService {
       final model = modelId ?? _getDefaultModel();
       final request = _buildChatRequest(prompt, model, parameters);
       request['stream'] = true;
-      
+
       final response = await _dio.post<ResponseBody>(
         '/chat/completions',
         data: request,
         options: Options(responseType: ResponseType.stream),
       );
-      
+
       if (response.statusCode == 200 && response.data != null) {
         final stream = response.data!.stream.map((event) => event as List<int>);
         await for (final chunk in stream.transform(utf8.decoder)) {
@@ -114,7 +118,7 @@ class OpenAICompatibleService implements AIService {
             if (line.startsWith('data: ')) {
               final data = line.substring(6).trim();
               if (data == '[DONE]') return;
-              
+
               try {
                 final json = jsonDecode(data);
                 final delta = json['choices']?[0]?['delta'];
@@ -140,7 +144,7 @@ class OpenAICompatibleService implements AIService {
   Future<List<ModelConfig>> getAvailableModels() async {
     try {
       final response = await _dio.get('/models');
-      
+
       if (response.statusCode == 200) {
         final data = response.data;
         if (data['data'] is List) {
@@ -153,7 +157,7 @@ class OpenAICompatibleService implements AIService {
           }).toList();
         }
       }
-      
+
       // 如果API不支持获取模型列表，返回预配置的模型
       return _provider.supportedModels;
     } catch (e) {
@@ -179,16 +183,17 @@ class OpenAICompatibleService implements AIService {
     if (_provider.supportedModels.isNotEmpty) {
       return _provider.supportedModels.first.modelId;
     }
-    
+
     // 根据服务商返回默认模型
     final providerName = _provider.name.toLowerCase();
     final baseUrl = _provider.baseUrl.toLowerCase();
-    
+
     // SiliconFlow服务识别
-    if (providerName.contains('siliconflow') || baseUrl.contains('siliconflow')) {
+    if (providerName.contains('siliconflow') ||
+        baseUrl.contains('siliconflow')) {
       return 'deepseek-ai/DeepSeek-V2.5';
     }
-    
+
     switch (providerName) {
       case 'openai':
         return 'gpt-3.5-turbo';
@@ -212,7 +217,7 @@ class OpenAICompatibleService implements AIService {
         } else if (baseUrl.contains('anthropic')) {
           return 'claude-3-haiku-20240307';
         }
-        
+
         // 最后的兜底策略：不返回"default"，而是常见模型
         return 'gpt-3.5-turbo';
     }
@@ -223,112 +228,40 @@ class OpenAICompatibleService implements AIService {
     String model,
     Map<String, dynamic>? parameters,
   ) {
-    final messages = [
-      ChatMessage(role: 'user', content: prompt).toJson(),
-    ];
-
-    final request = <String, dynamic>{
-      'model': model,
-      'messages': messages,
-      'temperature': 0.7,
-      'max_tokens': 2048,
-    };
-
-    // 应用自定义参数
-    if (parameters != null) {
-      request.addAll(parameters);
-    }
-
-    // 应用模型特定配置
     final modelConfig = _provider.supportedModels
         .where((config) => config.modelId == model)
         .firstOrNull;
-    
+
+    final Map<String, dynamic> config = {};
     if (modelConfig != null) {
-      request['temperature'] = modelConfig.temperature;
-      request['max_tokens'] = modelConfig.maxTokens;
+      config['temperature'] = modelConfig.temperature;
+      config['max_tokens'] = modelConfig.maxTokens;
       if (modelConfig.topP != null) {
-        request['top_p'] = modelConfig.topP;
+        config['top_p'] = modelConfig.topP;
       }
       if (modelConfig.frequencyPenalty != null) {
-        request['frequency_penalty'] = modelConfig.frequencyPenalty;
+        config['frequency_penalty'] = modelConfig.frequencyPenalty;
       }
       if (modelConfig.presencePenalty != null) {
-        request['presence_penalty'] = modelConfig.presencePenalty;
+        config['presence_penalty'] = modelConfig.presencePenalty;
       }
-      request.addAll(modelConfig.parameters);
+      config['parameters'] = modelConfig.parameters;
     }
 
-    return request;
+    return OpenAIRequestBuilder.buildChatRequest(
+      prompt,
+      model,
+      parameters,
+      config,
+    );
   }
 
   AIResponse _parseResponse(Map<String, dynamic> data, String model) {
-    try {
-      final choices = data['choices'] as List?;
-      if (choices == null || choices.isEmpty) {
-        throw AIServiceException('响应格式错误：缺少choices字段');
-      }
-
-      final choice = choices.first;
-      final message = choice['message'] as Map<String, dynamic>?;
-      if (message == null) {
-        throw AIServiceException('响应格式错误：缺少message字段');
-      }
-
-      final content = message['content'] as String? ?? '';
-      final usage = data['usage'] as Map<String, dynamic>? ?? {};
-
-      return AIResponse(
-        content: content,
-        modelId: model,
-        usage: usage,
-        timestamp: DateTime.now(),
-        success: true,
-        metadata: {
-          'finishReason': choice['finish_reason'],
-          'rawResponse': data,
-        },
-      );
-    } catch (e) {
-      throw AIServiceException('解析响应失败: $e');
-    }
+    return OpenAIResponseParser.parseResponse(data, model);
   }
 
   String _handleDioError(DioException e) {
-    switch (e.type) {
-      case DioExceptionType.connectionTimeout:
-        return '连接超时，请检查网络连接';
-      case DioExceptionType.sendTimeout:
-        return '请求超时，请稍后重试';
-      case DioExceptionType.receiveTimeout:
-        return '响应超时，请稍后重试';
-      case DioExceptionType.badResponse:
-        final statusCode = e.response?.statusCode;
-        final errorData = e.response?.data;
-        
-        if (statusCode == 401) {
-          return 'API密钥无效，请检查配置';
-        } else if (statusCode == 429) {
-          return '请求频率过高，请稍后重试';
-        } else if (statusCode == 500) {
-          return 'AI服务内部错误，请稍后重试';
-        }
-        
-        if (errorData is Map && errorData.containsKey('error')) {
-          final error = errorData['error'];
-          if (error is Map && error.containsKey('message')) {
-            return error['message'] as String;
-          }
-        }
-        
-        return '请求失败 (HTTP $statusCode)';
-      case DioExceptionType.cancel:
-        return '请求已取消';
-      case DioExceptionType.unknown:
-        return '网络连接失败，请检查网络设置';
-      default:
-        return '未知错误: ${e.message}';
-    }
+    return OpenAIErrorHandler.handleDioError(e);
   }
 
   void dispose() {
