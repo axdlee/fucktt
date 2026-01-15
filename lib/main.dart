@@ -20,7 +20,7 @@ import 'utils/app_router.dart';
 void main() async {
   // 确保 Flutter 框架已初始化
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   try {
     // 首先初始化Hive本地存储（优先级最高）
     if (kIsWeb) {
@@ -31,18 +31,18 @@ void main() async {
       await Hive.initFlutter();
     }
     await StorageService.init();
-    
+
     // 初始化其他服务（依赖存储服务）
     await ErrorHandlingService().initialize();
     await SecurityService().initialize();
-    
+
     // 初始化性能服务
     final performanceService = PerformanceService();
     await performanceService.initialize();
-    
+
     // 预加载关键数据
     await performanceService.preloadData();
-    
+
     // 设置系统状态栏样式
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
@@ -50,10 +50,9 @@ void main() async {
         statusBarIconBrightness: Brightness.dark,
       ),
     );
-    
+
     // 运行应用
     runApp(const ValueFilterApp());
-    
   } catch (error, stackTrace) {
     // 启动错误处理
     final errorService = ErrorHandlingService();
@@ -67,7 +66,7 @@ void main() async {
         context: {'phase': 'app_startup'},
       ),
     );
-    
+
     // 在发布版本中，可以显示一个简单的错误页面
     runApp(ErrorApp(error: error.toString()));
   }
@@ -93,12 +92,12 @@ class ValueFilterApp extends StatelessWidget {
               return MaterialApp.router(
                 title: '价值观内容过滤器',
                 debugShowCheckedModeBanner: false,
-                
+
                 // 主题配置
                 theme: _buildLightTheme(),
                 darkTheme: _buildDarkTheme(),
                 themeMode: appProvider.themeMode,
-                
+
                 // 国际化
                 locale: const Locale('zh', 'CN'),
                 supportedLocales: const [
@@ -110,7 +109,7 @@ class ValueFilterApp extends StatelessWidget {
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
                 ],
-                
+
                 // 路由配置
                 routerConfig: AppRouter.router,
               );
@@ -120,7 +119,7 @@ class ValueFilterApp extends StatelessWidget {
       },
     );
   }
-  
+
   ThemeData _buildLightTheme() {
     return ThemeData(
       useMaterial3: true,
@@ -129,7 +128,7 @@ class ValueFilterApp extends StatelessWidget {
         brightness: Brightness.light,
       ),
       fontFamily: 'PingFang',
-      
+
       // AppBar主题
       appBarTheme: AppBarTheme(
         elevation: 0,
@@ -147,7 +146,7 @@ class ValueFilterApp extends StatelessWidget {
           fontFamily: 'PingFang',
         ),
       ),
-      
+
       // 卡片主题
       cardTheme: CardThemeData(
         elevation: 2,
@@ -155,7 +154,7 @@ class ValueFilterApp extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.r),
         ),
       ),
-      
+
       // 按钮主题
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -168,7 +167,7 @@ class ValueFilterApp extends StatelessWidget {
       ),
     );
   }
-  
+
   ThemeData _buildDarkTheme() {
     return ThemeData(
       useMaterial3: true,
@@ -184,9 +183,9 @@ class ValueFilterApp extends StatelessWidget {
 /// 错误应用组件 - 当应用启动失败时显示
 class ErrorApp extends StatelessWidget {
   final String error;
-  
+
   const ErrorApp({super.key, required this.error});
-  
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

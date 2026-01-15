@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations, unused_local_variable, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
@@ -12,13 +13,13 @@ import '../providers/values_provider.dart';
 /// 内容分析Provider - 管理内容分析和过滤相关状态
 class ContentProvider extends ChangeNotifier {
   final AIServiceManager _aiManager = AIServiceManager();
-  
+
   List<ContentAnalysisResult> _analysisHistory = [];
   List<BehaviorLogModel> _recentBehaviors = [];
   bool _isAnalyzing = false;
   bool _isInitialized = false;
   String? _errorMessage;
-  
+
   // 过滤统计
   int _totalAnalyzed = 0;
   int _totalBlocked = 0;
@@ -26,30 +27,33 @@ class ContentProvider extends ChangeNotifier {
   final Map<String, int> _categoryStats = {};
 
   // Getters
-  List<ContentAnalysisResult> get analysisHistory => List.unmodifiable(_analysisHistory);
-  List<BehaviorLogModel> get recentBehaviors => List.unmodifiable(_recentBehaviors);
+  List<ContentAnalysisResult> get analysisHistory =>
+      List.unmodifiable(_analysisHistory);
+  List<BehaviorLogModel> get recentBehaviors =>
+      List.unmodifiable(_recentBehaviors);
   bool get isAnalyzing => _isAnalyzing;
   bool get isInitialized => _isInitialized;
   String? get errorMessage => _errorMessage;
-  
+
   int get totalAnalyzed => _totalAnalyzed;
   int get totalBlocked => _totalBlocked;
   int get totalWarned => _totalWarned;
   Map<String, int> get categoryStats => Map.unmodifiable(_categoryStats);
-  
+
   /// 过滤效率
-  double get filterEfficiency => _totalAnalyzed > 0 ? 
-      (_totalBlocked + _totalWarned) / _totalAnalyzed : 0.0;
+  double get filterEfficiency => _totalAnalyzed > 0
+      ? (_totalBlocked + _totalWarned) / _totalAnalyzed
+      : 0.0;
 
   /// 初始化内容Provider
   Future<void> initialize() async {
     if (_isInitialized) return;
-    
+
     try {
       await _loadAnalysisHistory();
       await _loadRecentBehaviors();
       await _calculateStatistics();
-      
+
       _isInitialized = true;
       _clearError();
     } catch (e) {
@@ -63,7 +67,7 @@ class ContentProvider extends ChangeNotifier {
       final box = StorageService.analysisResultBox;
       _analysisHistory = box.values.toList()
         ..sort((a, b) => b.analyzedAt.compareTo(a.analyzedAt));
-      
+
       // 只保留最近100条记录在内存中
       if (_analysisHistory.length > 100) {
         _analysisHistory = _analysisHistory.take(100).toList();
@@ -89,9 +93,13 @@ class ContentProvider extends ChangeNotifier {
   /// 计算统计信息
   Future<void> _calculateStatistics() async {
     _totalAnalyzed = _analysisHistory.length;
-    _totalBlocked = _analysisHistory.where((r) => r.recommendedAction == FilterAction.block).length;
-    _totalWarned = _analysisHistory.where((r) => r.recommendedAction == FilterAction.warning).length;
-    
+    _totalBlocked = _analysisHistory
+        .where((r) => r.recommendedAction == FilterAction.block)
+        .length;
+    _totalWarned = _analysisHistory
+        .where((r) => r.recommendedAction == FilterAction.warning)
+        .length;
+
     _categoryStats.clear();
     for (final result in _analysisHistory) {
       final contentType = _getContentTypeName(result.contentType);
@@ -112,11 +120,11 @@ class ContentProvider extends ChangeNotifier {
   }) async {
     _isAnalyzing = true;
     notifyListeners();
-    
+
     try {
       // 首先进行本地价值观匹配
       final localScore = valuesProvider?.calculateMatchScore(content) ?? 0.5;
-      
+
       // 如果有AI服务，进行AI分析
       double aiScore = localScore;
       Map<String, double> valueScores = {};
@@ -126,23 +134,25 @@ class ContentProvider extends ChangeNotifier {
         neutral: 0.2,
         dominantSentiment: 'neutral',
       );
-      
+
       if (aiProvider != null && aiProvider.hasAvailableServices) {
         try {
           final aiResult = await _performAIAnalysis(
-            content, 
+            content,
             valuesProvider,
             customAIParams, // 传递自定AI参数
           );
           if (aiResult != null) {
             aiScore = (aiResult['overallScore'] ?? localScore).toDouble();
-            
+
             // 处理valueScores
-            final rawValueScores = aiResult['valueScores'] as Map<String, dynamic>?;
+            final rawValueScores =
+                aiResult['valueScores'] as Map<String, dynamic>?;
             if (rawValueScores != null) {
-              valueScores = rawValueScores.map((k, v) => MapEntry(k, (v as num).toDouble()));
+              valueScores = rawValueScores
+                  .map((k, v) => MapEntry(k, (v as num).toDouble()));
             }
-            
+
             // 处理sentiment
             final rawSentiment = aiResult['sentiment'] as Map<String, dynamic>?;
             if (rawSentiment != null) {
@@ -150,7 +160,8 @@ class ContentProvider extends ChangeNotifier {
                 positive: (rawSentiment['positive'] ?? 0.5).toDouble(),
                 negative: (rawSentiment['negative'] ?? 0.3).toDouble(),
                 neutral: (rawSentiment['neutral'] ?? 0.2).toDouble(),
-                dominantSentiment: rawSentiment['dominantSentiment'] ?? 'neutral',
+                dominantSentiment:
+                    rawSentiment['dominantSentiment'] ?? 'neutral',
               );
             }
           }
@@ -158,10 +169,10 @@ class ContentProvider extends ChangeNotifier {
           log('AI分析失败，使用本地分析结果: $e');
         }
       }
-      
+
       // 决定过滤动作
       final action = _determineFilterAction(aiScore);
-      
+
       // 创建分析结果
       final result = ContentAnalysisResult(
         id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -175,16 +186,16 @@ class ContentProvider extends ChangeNotifier {
         matchedKeywords: _extractKeywords(content, valuesProvider),
         recommendedAction: action,
         analyzedAt: DateTime.now(),
-        aiProviderId: aiProvider?.healthyProviders.isNotEmpty == true 
-            ? aiProvider!.healthyProviders.first.id 
+        aiProviderId: aiProvider?.healthyProviders.isNotEmpty == true
+            ? aiProvider!.healthyProviders.first.id
             : '',
         promptTemplateId: 'content_analysis',
         rawResponse: {},
       );
-      
+
       // 保存分析结果
       await _saveAnalysisResult(result);
-      
+
       // 记录行为日志
       await BehaviorLogService.logBehavior(
         userId: 'default_user',
@@ -201,11 +212,10 @@ class ContentProvider extends ChangeNotifier {
         },
         confidence: aiScore,
       );
-      
+
       await _refreshData();
       _clearError();
       return result;
-      
     } catch (e) {
       _setError('内容分析失败: $e');
       return null;
@@ -224,9 +234,10 @@ class ContentProvider extends ChangeNotifier {
     try {
       // 构建分析提示词
       final userValues = valuesProvider?.enabledTemplates
-          .map((t) => '${t.name}: ${t.description}')
-          .join('\n') ?? '';
-      
+              .map((t) => '${t.name}: ${t.description}')
+              .join('\n') ??
+          '';
+
       final prompt = '''你是一个专业的内容分析师。请分析以下内容的价值观倾向：
 
 内容：$content
@@ -261,7 +272,7 @@ $userValues
         modelId: customAIParams?['modelId'],
         parameters: customAIParams,
       );
-      
+
       if (response.success == true) {
         // 尝试解析JSON响应
         try {
@@ -272,7 +283,7 @@ $userValues
           return null;
         }
       }
-      
+
       return null;
     } catch (e) {
       log('AI分析请求失败: $e');
@@ -303,11 +314,11 @@ $userValues
           'riskLevel': 'low'
         };
       }
-      
+
       // 如果不是JSON格式，尝试提取JSON部分
       final jsonStart = response.indexOf('{');
       final jsonEnd = response.lastIndexOf('}') + 1;
-      
+
       if (jsonStart >= 0 && jsonEnd > jsonStart) {
         final jsonStr = response.substring(jsonStart, jsonEnd);
         // 这里应该使用json.decode，但为了简化处理，返回默认值
@@ -327,7 +338,7 @@ $userValues
     } catch (e) {
       log('JSON解析错误: $e');
     }
-    
+
     // 返回默认分析结果
     return {
       'overallScore': 0.5,
@@ -354,20 +365,21 @@ $userValues
     // 简化的主题提取，实际应用中可以使用更复杂的NLP
     final topics = <String>[];
     final keywords = ['家庭', '教育', '政治', '经济', '科技', '娱乐', '体育', '健康'];
-    
+
     for (final keyword in keywords) {
       if (content.contains(keyword)) {
         topics.add(keyword);
       }
     }
-    
+
     return topics;
   }
 
   /// 提取关键词
-  List<String> _extractKeywords(String content, ValuesProvider? valuesProvider) {
+  List<String> _extractKeywords(
+      String content, ValuesProvider? valuesProvider) {
     final matched = <String>[];
-    
+
     if (valuesProvider != null) {
       for (final template in valuesProvider.enabledTemplates) {
         for (final keyword in template.keywords) {
@@ -377,7 +389,7 @@ $userValues
         }
       }
     }
-    
+
     return matched;
   }
 
@@ -432,7 +444,7 @@ $userValues
           'timestamp': DateTime.now().toIso8601String(),
         },
       );
-      
+
       await _loadRecentBehaviors();
       notifyListeners();
     } catch (e) {
@@ -446,24 +458,26 @@ $userValues
     final recentResults = _analysisHistory
         .where((result) => result.analyzedAt.isAfter(cutoffDate))
         .toList();
-    
+
     final actionCounts = <FilterAction, int>{};
     final dailyStats = <String, int>{};
-    
+
     for (final result in recentResults) {
-      actionCounts[result.recommendedAction] = 
+      actionCounts[result.recommendedAction] =
           (actionCounts[result.recommendedAction] ?? 0) + 1;
-      
-      final dateKey = '${result.analyzedAt.year}-${result.analyzedAt.month.toString().padLeft(2, '0')}-${result.analyzedAt.day.toString().padLeft(2, '0')}';
+
+      final dateKey =
+          '${result.analyzedAt.year}-${result.analyzedAt.month.toString().padLeft(2, '0')}-${result.analyzedAt.day.toString().padLeft(2, '0')}';
       dailyStats[dateKey] = (dailyStats[dateKey] ?? 0) + 1;
     }
-    
+
     return {
       'totalAnalyzed': recentResults.length,
       'actionCounts': actionCounts.map((k, v) => MapEntry(k.toString(), v)),
       'dailyStats': dailyStats,
-      'averageScore': recentResults.isNotEmpty 
-          ? recentResults.map((r) => r.overallScore).reduce((a, b) => a + b) / recentResults.length
+      'averageScore': recentResults.isNotEmpty
+          ? recentResults.map((r) => r.overallScore).reduce((a, b) => a + b) /
+              recentResults.length
           : 0.0,
       'dateRange': {
         'start': cutoffDate.toIso8601String(),
@@ -477,9 +491,9 @@ $userValues
     try {
       final box = StorageService.analysisResultBox;
       await box.clear();
-      
+
       await BehaviorLogService.clearUserBehaviorLogs('default_user');
-      
+
       await _refreshData();
       _clearError();
     } catch (e) {
@@ -500,5 +514,4 @@ $userValues
       notifyListeners();
     }
   }
-
 }

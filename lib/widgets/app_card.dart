@@ -29,7 +29,8 @@ class AppCard extends StatelessWidget {
       elevation: elevation ?? AppConstants.cardElevation,
       color: backgroundColor ?? AppConstants.cardBackgroundColor,
       shape: RoundedRectangleBorder(
-        borderRadius: borderRadius ?? BorderRadius.circular(AppConstants.borderRadius.r),
+        borderRadius:
+            borderRadius ?? BorderRadius.circular(AppConstants.borderRadius.r),
       ),
       margin: margin ?? EdgeInsets.zero,
       child: Padding(
@@ -41,7 +42,8 @@ class AppCard extends StatelessWidget {
     if (onTap != null) {
       return InkWell(
         onTap: onTap,
-        borderRadius: borderRadius ?? BorderRadius.circular(AppConstants.borderRadius.r),
+        borderRadius:
+            borderRadius ?? BorderRadius.circular(AppConstants.borderRadius.r),
         child: card,
       );
     }
@@ -79,7 +81,6 @@ class CardTitle extends StatelessWidget {
           ),
           SizedBox(width: 8.w),
         ],
-        
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +104,6 @@ class CardTitle extends StatelessWidget {
             ],
           ),
         ),
-        
         if (trailing != null) trailing!,
       ],
     );
@@ -141,9 +141,7 @@ class EmptyStateCard extends StatelessWidget {
                 size: 64.sp,
                 color: AppConstants.textTertiaryColor,
               ),
-              
               SizedBox(height: 16.h),
-              
               Text(
                 title,
                 style: TextStyle(
@@ -153,7 +151,6 @@ class EmptyStateCard extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              
               if (subtitle != null) ...[
                 SizedBox(height: 8.h),
                 Text(
@@ -165,7 +162,6 @@ class EmptyStateCard extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
               ],
-              
               if (buttonText != null && onButtonPressed != null) ...[
                 SizedBox(height: 24.h),
                 ElevatedButton(
@@ -216,9 +212,7 @@ class StatisticCard extends StatelessWidget {
             color: color,
             size: 32.sp,
           ),
-          
           SizedBox(height: 8.h),
-          
           Text(
             value,
             style: TextStyle(
@@ -227,9 +221,7 @@ class StatisticCard extends StatelessWidget {
               color: color,
             ),
           ),
-          
           SizedBox(height: 4.h),
-          
           Text(
             title,
             style: TextStyle(
@@ -239,7 +231,6 @@ class StatisticCard extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          
           if (subtitle != null) ...[
             SizedBox(height: 2.h),
             Text(
@@ -288,7 +279,8 @@ class InfoCard extends StatelessWidget {
               width: 40.w,
               height: 40.w,
               decoration: BoxDecoration(
-                color: (iconColor ?? AppConstants.primaryColor).withValues(alpha: 0.1),
+                color: (iconColor ?? AppConstants.primaryColor)
+                    .withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Icon(
@@ -299,7 +291,6 @@ class InfoCard extends StatelessWidget {
             ),
             SizedBox(width: 12.w),
           ],
-          
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -323,7 +314,6 @@ class InfoCard extends StatelessWidget {
               ],
             ),
           ),
-          
           if (onTap != null)
             Icon(
               Icons.chevron_right,

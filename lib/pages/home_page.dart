@@ -43,15 +43,15 @@ class _HomePageState extends State<HomePage> {
       if (!appProvider.isInitialized) {
         await appProvider.initialize();
       }
-      
+
       if (!aiProvider.isInitialized) {
         await aiProvider.initialize();
       }
-      
+
       if (!valuesProvider.isInitialized) {
         await valuesProvider.initialize();
       }
-      
+
       if (!contentProvider.isInitialized) {
         await contentProvider.initialize();
       }
@@ -83,7 +83,8 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: Consumer4<AppProvider, AIProvider, ValuesProvider, ContentProvider>(
-        builder: (context, appProvider, aiProvider, valuesProvider, contentProvider, child) {
+        builder: (context, appProvider, aiProvider, valuesProvider,
+            contentProvider, child) {
           if (appProvider.isLoading) {
             return const Center(
               child: CircularProgressIndicator(),
@@ -99,28 +100,29 @@ class _HomePageState extends State<HomePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // 状态概览卡片
-                  _buildStatusOverviewCard(appProvider, aiProvider, valuesProvider, contentProvider),
-                  
+                  _buildStatusOverviewCard(
+                      appProvider, aiProvider, valuesProvider, contentProvider),
+
                   SizedBox(height: 16.h),
-                  
+
                   // 快捷操作区域
                   _buildQuickActionsSection(),
-                  
+
                   SizedBox(height: 16.h),
-                  
+
                   // 统计图表
                   _buildStatisticsSection(contentProvider),
-                  
+
                   SizedBox(height: 16.h),
-                  
+
                   // 最近活动
                   _buildRecentActivitiesSection(contentProvider),
-                  
+
                   SizedBox(height: 16.h),
-                  
+
                   // AI服务状态
                   _buildAIServicesSection(aiProvider),
-                  
+
                   SizedBox(height: 80.h), // 底部安全区域
                 ],
               ),
@@ -133,7 +135,7 @@ class _HomePageState extends State<HomePage> {
           if (!appProvider.appSettings.enableFloatingButton) {
             return const SizedBox.shrink();
           }
-          
+
           return FloatingActionButton(
             onPressed: () => _showQuickFilterDialog(),
             backgroundColor: AppConstants.primaryColor,
@@ -173,9 +175,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-          
           SizedBox(height: 16.h),
-          
           Row(
             children: [
               Expanded(
@@ -184,17 +184,16 @@ class _HomePageState extends State<HomePage> {
                   child: _buildStatusItem(
                     icon: Icons.smart_toy_outlined,
                     title: 'AI服务',
-                    value: '${aiProvider.healthyProviders.length}/${aiProvider.providers.length}',
+                    value:
+                        '${aiProvider.healthyProviders.length}/${aiProvider.providers.length}',
                     subtitle: '可用/总数',
-                    color: aiProvider.hasAvailableServices 
-                        ? AppConstants.successColor 
+                    color: aiProvider.hasAvailableServices
+                        ? AppConstants.successColor
                         : AppConstants.errorColor,
                   ),
                 ),
               ),
-              
               SizedBox(width: 16.w),
-              
               Expanded(
                 child: GestureDetector(
                   onTap: () => context.push(AppRoutes.values),
@@ -209,9 +208,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-          
           SizedBox(height: 12.h),
-          
           Row(
             children: [
               Expanded(
@@ -226,16 +223,15 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-              
               SizedBox(width: 16.w),
-              
               Expanded(
                 child: GestureDetector(
                   onTap: () => context.push(AppRoutes.filterHistory),
                   child: _buildStatusItem(
                     icon: Icons.block_outlined,
                     title: '过滤效率',
-                    value: '${(contentProvider.filterEfficiency * 100).toStringAsFixed(1)}%',
+                    value:
+                        '${(contentProvider.filterEfficiency * 100).toStringAsFixed(1)}%',
                     subtitle: '拦截率',
                     color: AppConstants.warningColor,
                   ),
@@ -300,9 +296,7 @@ class _HomePageState extends State<HomePage> {
             color: AppConstants.textPrimaryColor,
           ),
         ),
-        
         SizedBox(height: 12.h),
-        
         Row(
           children: [
             Expanded(
@@ -314,9 +308,7 @@ class _HomePageState extends State<HomePage> {
                 onTap: () => context.push(AppRoutes.values),
               ),
             ),
-            
             SizedBox(width: 12.w),
-            
             Expanded(
               child: QuickActionButton(
                 icon: Icons.smart_toy,
@@ -328,9 +320,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
-        
         SizedBox(height: 12.h),
-        
         Row(
           children: [
             Expanded(
@@ -342,9 +332,7 @@ class _HomePageState extends State<HomePage> {
                 onTap: () => context.push(AppRoutes.prompts),
               ),
             ),
-            
             SizedBox(width: 12.w),
-            
             Expanded(
               child: QuickActionButton(
                 icon: Icons.history_outlined,
@@ -356,9 +344,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
-        
         SizedBox(height: 12.h),
-        
         Row(
           children: [
             Expanded(
@@ -370,9 +356,7 @@ class _HomePageState extends State<HomePage> {
                 onTap: () => context.push(AppRoutes.test),
               ),
             ),
-            
             SizedBox(width: 12.w),
-            
             Expanded(
               child: QuickActionButton(
                 icon: Icons.psychology,
@@ -411,9 +395,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-          
           SizedBox(height: 16.h),
-          
           StatisticsChart(
             data: contentProvider.getFilterStatistics(),
           ),
@@ -425,7 +407,7 @@ class _HomePageState extends State<HomePage> {
   /// 构建最近活动区域
   Widget _buildRecentActivitiesSection(ContentProvider contentProvider) {
     final recentBehaviors = contentProvider.recentBehaviors.take(5).toList();
-    
+
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -438,9 +420,7 @@ class _HomePageState extends State<HomePage> {
               color: AppConstants.textPrimaryColor,
             ),
           ),
-          
           SizedBox(height: 16.h),
-          
           if (recentBehaviors.isEmpty)
             Center(
               child: Padding(
@@ -465,7 +445,7 @@ class _HomePageState extends State<HomePage> {
   Widget _buildActivityItem(BehaviorLogModel behavior) {
     IconData icon;
     Color color;
-    
+
     switch (behavior.actionType) {
       case BehaviorType.like:
         icon = Icons.thumb_up_outlined;
@@ -487,7 +467,7 @@ class _HomePageState extends State<HomePage> {
         icon = Icons.visibility_outlined;
         color = AppConstants.infoColor;
     }
-    
+
     return Padding(
       padding: EdgeInsets.only(bottom: 12.h),
       child: Row(
@@ -501,9 +481,7 @@ class _HomePageState extends State<HomePage> {
             ),
             child: Icon(icon, color: color, size: 20.sp),
           ),
-          
           SizedBox(width: 12.w),
-          
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -517,7 +495,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 Text(
-                  behavior.content.length > 50 
+                  behavior.content.length > 50
                       ? '${behavior.content.substring(0, 50)}...'
                       : behavior.content,
                   style: TextStyle(
@@ -528,7 +506,6 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
           ),
-          
           Text(
             _formatTimeAgo(behavior.timestamp),
             style: TextStyle(
@@ -564,9 +541,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
-          
           SizedBox(height: 16.h),
-          
           if (aiProvider.providers.isEmpty)
             Center(
               child: Padding(
@@ -596,7 +571,9 @@ class _HomePageState extends State<HomePage> {
               ),
             )
           else
-            ...aiProvider.providers.take(3).map((provider) => _buildAIServiceItem(provider, aiProvider)),
+            ...aiProvider.providers
+                .take(3)
+                .map((provider) => _buildAIServiceItem(provider, aiProvider)),
         ],
       ),
     );
@@ -605,7 +582,7 @@ class _HomePageState extends State<HomePage> {
   /// 构建AI服务项
   Widget _buildAIServiceItem(AIProviderModel provider, AIProvider aiProvider) {
     final isHealthy = aiProvider.healthStatus[provider.id] ?? false;
-    
+
     return Padding(
       padding: EdgeInsets.only(bottom: 12.h),
       child: Row(
@@ -614,13 +591,13 @@ class _HomePageState extends State<HomePage> {
             width: 12.w,
             height: 12.w,
             decoration: BoxDecoration(
-              color: isHealthy ? AppConstants.successColor : AppConstants.errorColor,
+              color: isHealthy
+                  ? AppConstants.successColor
+                  : AppConstants.errorColor,
               shape: BoxShape.circle,
             ),
           ),
-          
           SizedBox(width: 12.w),
-          
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -644,12 +621,13 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
           ),
-          
           Text(
             isHealthy ? '正常' : '异常',
             style: TextStyle(
               fontSize: 12.sp,
-              color: isHealthy ? AppConstants.successColor : AppConstants.errorColor,
+              color: isHealthy
+                  ? AppConstants.successColor
+                  : AppConstants.errorColor,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -682,7 +660,7 @@ class _HomePageState extends State<HomePage> {
   String _formatTimeAgo(DateTime time) {
     final now = DateTime.now();
     final difference = now.difference(time);
-    
+
     if (difference.inMinutes < 1) {
       return '刚刚';
     } else if (difference.inHours < 1) {
@@ -698,7 +676,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _refreshData() async {
     final aiProvider = context.read<AIProvider>();
     final contentProvider = context.read<ContentProvider>();
-    
+
     await Future.wait([
       aiProvider.refreshServices(),
       contentProvider.initialize(),

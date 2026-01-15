@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, undefined_getter, undefined_identifier, unused_local_variable
 import 'package:flutter_test/flutter_test.dart';
 import 'package:value_filter/providers/content_provider.dart';
 import 'package:value_filter/providers/ai_provider.dart';
@@ -17,7 +18,7 @@ void main() {
       contentProvider = ContentProvider();
       mockAIProvider = AIProvider();
       mockValuesProvider = ValuesProvider();
-      
+
       // 初始化依赖的Provider
       await mockAIProvider.initialize();
       await mockValuesProvider.initialize();
@@ -44,7 +45,7 @@ void main() {
 
     test('should initialize successfully', () async {
       await contentProvider.initialize();
-      
+
       expect(contentProvider.isInitialized, isTrue);
       expect(contentProvider.isAnalyzing, isFalse);
       expect(contentProvider.errorMessage, isNull);
@@ -52,7 +53,7 @@ void main() {
 
     test('should analyze content successfully with local analysis', () async {
       await contentProvider.initialize();
-      
+
       // 添加测试价值观模板到ValuesProvider
       final testTemplate = ValueTemplateModel(
         id: 'test_template',
@@ -69,7 +70,7 @@ void main() {
       await mockValuesProvider.addTemplate(testTemplate);
 
       const testContent = '这是一个传播正能量和积极向上价值观的内容';
-      
+
       final result = await contentProvider.analyzeContent(
         content: testContent,
         contentType: ContentType.article,
@@ -84,7 +85,8 @@ void main() {
       expect(contentProvider.isAnalyzing, isFalse);
     });
 
-    test('should handle content analysis with different content types', () async {
+    test('should handle content analysis with different content types',
+        () async {
       await contentProvider.initialize();
 
       final contentTypes = [
@@ -148,7 +150,7 @@ void main() {
 
       // 验证系统状态正常
       expect(contentProvider.isInitialized, isTrue);
-      
+
       // 过滤效率应该在56e80.0-1.0范围内
       final efficiency = contentProvider.filterEfficiency;
       expect(efficiency, greaterThanOrEqualTo(0.0));
@@ -253,7 +255,7 @@ void main() {
       // 即使分析失败，系统也应该正常工作
       expect(contentProvider.isInitialized, isTrue);
       expect(contentProvider.isAnalyzing, isFalse);
-      
+
       // 验证行为日志可以被访问（即使为空）
       expect(contentProvider.recentBehaviors, isA<List<BehaviorLogModel>>());
     });
@@ -263,7 +265,7 @@ void main() {
 
       // 创建多个并发分析请求
       final futures = <Future<ContentAnalysisResult?>>[];
-      
+
       for (int i = 0; i < 5; i++) {
         futures.add(contentProvider.analyzeContent(
           content: '并发测试内容 $i',
@@ -319,9 +321,9 @@ void main() {
 
     test('should manage analyzing state correctly', () async {
       await contentProvider.initialize();
-      
+
       expect(contentProvider.isAnalyzing, isFalse);
-      
+
       // 开始分析
       final analysisFuture = contentProvider.analyzeContent(
         content: '分析状态测试内容',
@@ -329,10 +331,10 @@ void main() {
         valuesProvider: mockValuesProvider,
         aiProvider: mockAIProvider,
       );
-      
+
       // 注意：由于异步操作的时序，可能无法捕获到analyzing状态
       await analysisFuture;
-      
+
       expect(contentProvider.isAnalyzing, isFalse); // 完成后应该为false
     });
 

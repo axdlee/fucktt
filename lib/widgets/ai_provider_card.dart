@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_const_declarations, unused_import
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,20 +37,20 @@ class AIProviderCard extends StatelessWidget {
         children: [
           // 头部信息
           _buildHeader(),
-          
+
           SizedBox(height: 12.h),
-          
+
           // 服务信息
           _buildServiceInfo(),
-          
+
           if (provider.enabled) ...[
             SizedBox(height: 12.h),
-            
+
             // 模型信息
             _buildModelsInfo(),
-            
+
             SizedBox(height: 12.h),
-            
+
             // 操作按钮
             _buildActionButtons(),
           ],
@@ -76,9 +77,9 @@ class AIProviderCard extends StatelessWidget {
             size: 24.sp,
           ),
         ),
-        
+
         SizedBox(width: 12.w),
-        
+
         // 服务商信息
         Expanded(
           child: Column(
@@ -91,17 +92,18 @@ class AIProviderCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
-                      color: provider.enabled 
-                          ? AppConstants.textPrimaryColor 
+                      color: provider.enabled
+                          ? AppConstants.textPrimaryColor
                           : AppConstants.textTertiaryColor,
                     ),
                   ),
-                  
+
                   SizedBox(width: 8.w),
-                  
+
                   // 优先级标签
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
                     decoration: BoxDecoration(
                       color: AppConstants.primaryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8.r),
@@ -117,9 +119,7 @@ class AIProviderCard extends StatelessWidget {
                   ),
                 ],
               ),
-              
               SizedBox(height: 4.h),
-              
               Row(
                 children: [
                   // 状态指示器
@@ -127,15 +127,17 @@ class AIProviderCard extends StatelessWidget {
                     width: 8.w,
                     height: 8.w,
                     decoration: BoxDecoration(
-                      color: provider.enabled 
-                          ? (isHealthy ? AppConstants.successColor : AppConstants.errorColor)
+                      color: provider.enabled
+                          ? (isHealthy
+                              ? AppConstants.successColor
+                              : AppConstants.errorColor)
                           : AppConstants.textTertiaryColor,
                       shape: BoxShape.circle,
                     ),
                   ),
-                  
+
                   SizedBox(width: 6.w),
-                  
+
                   Text(
                     _getStatusText(),
                     style: TextStyle(
@@ -143,7 +145,7 @@ class AIProviderCard extends StatelessWidget {
                       color: AppConstants.textSecondaryColor,
                     ),
                   ),
-                  
+
                   if (isLoading) ...[
                     SizedBox(width: 8.w),
                     SizedBox(
@@ -157,7 +159,7 @@ class AIProviderCard extends StatelessWidget {
             ],
           ),
         ),
-        
+
         // 启用开关
         Switch(
           value: provider.enabled,
@@ -267,9 +269,7 @@ class AIProviderCard extends StatelessWidget {
             color: AppConstants.textSecondaryColor,
           ),
         ),
-        
         SizedBox(height: 8.h),
-        
         Wrap(
           spacing: 6.w,
           runSpacing: 4.h,
@@ -290,7 +290,6 @@ class AIProviderCard extends StatelessWidget {
             );
           }).toList(),
         ),
-        
         if (provider.supportedModels.length > 4)
           Padding(
             padding: EdgeInsets.only(top: 4.h),
@@ -323,9 +322,9 @@ class AIProviderCard extends StatelessWidget {
             ),
           ),
         ),
-        
+
         SizedBox(width: 8.w),
-        
+
         // 编辑
         Expanded(
           child: OutlinedButton.icon(
@@ -338,9 +337,9 @@ class AIProviderCard extends StatelessWidget {
             ),
           ),
         ),
-        
+
         SizedBox(width: 8.w),
-        
+
         // 更多操作
         Builder(
           builder: (context) => PopupMenuButton<String>(
@@ -413,7 +412,7 @@ class AIProviderCard extends StatelessWidget {
     } else if (currentPriority < 1) {
       currentPriority = 1; // 低于范围的值统一设为最高优先级
     }
-    
+
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -454,7 +453,9 @@ class AIProviderCard extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
                 // 如果原始优先级是99（模拟服务），保持不变
-                int finalPriority = provider.priority > 10 ? provider.priority : currentPriority;
+                int finalPriority = provider.priority > 10
+                    ? provider.priority
+                    : currentPriority;
                 onPriorityChanged?.call(finalPriority);
               },
               child: const Text('确定'),

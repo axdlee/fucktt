@@ -38,10 +38,10 @@ void main() {
 
       // 验证AppBar存在
       expect(find.byType(AppBar), findsOneWidget);
-      
+
       // 验证标题
       expect(find.text('价值观配置'), findsOneWidget);
-      
+
       // 验证主要内容区域
       expect(find.byType(CustomScrollView), findsOneWidget);
     });
@@ -87,7 +87,7 @@ void main() {
       // 点击添加按钮
       final addButton = find.byType(FloatingActionButton);
       expect(addButton, findsOneWidget);
-      
+
       await tester.tap(addButton);
       await tester.pumpAndSettle();
 
@@ -145,7 +145,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // 验证状态改变
-      final updatedTemplate = valuesProvider.getTemplate('toggle_test_template');
+      final updatedTemplate =
+          valuesProvider.getTemplate('toggle_test_template');
       expect(updatedTemplate?.enabled, isFalse);
     });
 

@@ -1,3 +1,4 @@
+// ignore_for_file: unused_local_variable
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +34,8 @@ void main() {
       );
     });
 
-    testWidgets('should display provider information correctly', (WidgetTester tester) async {
+    testWidgets('should display provider information correctly',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -52,18 +54,19 @@ void main() {
 
       // 验证provider名称显示
       expect(find.text('Test AI Provider'), findsOneWidget);
-      
+
       // 验证描述显示
       expect(find.text('Test AI provider for testing'), findsOneWidget);
-      
+
       // 验证健康状态指示器
       expect(find.byIcon(Icons.check_circle), findsOneWidget);
-      
+
       // 验证启用开关
       expect(find.byType(Switch), findsOneWidget);
     });
 
-    testWidgets('should show healthy status when provider is healthy', (WidgetTester tester) async {
+    testWidgets('should show healthy status when provider is healthy',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -84,7 +87,8 @@ void main() {
       expect(find.byIcon(Icons.check_circle), findsOneWidget);
     });
 
-    testWidgets('should show unhealthy status when provider is not healthy', (WidgetTester tester) async {
+    testWidgets('should show unhealthy status when provider is not healthy',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -105,9 +109,10 @@ void main() {
       expect(find.byIcon(Icons.error_outline), findsOneWidget);
     });
 
-    testWidgets('should call onToggle when switch is tapped', (WidgetTester tester) async {
+    testWidgets('should call onToggle when switch is tapped',
+        (WidgetTester tester) async {
       bool toggleCalled = false;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -134,7 +139,8 @@ void main() {
       expect(toggleCalled, isTrue);
     });
 
-    testWidgets('should show loading indicator when isLoading is true', (WidgetTester tester) async {
+    testWidgets('should show loading indicator when isLoading is true',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -178,11 +184,12 @@ void main() {
       expect(find.text('Test Model 2'), findsOneWidget);
     });
 
-    testWidgets('should call action callbacks when buttons are tapped', (WidgetTester tester) async {
+    testWidgets('should call action callbacks when buttons are tapped',
+        (WidgetTester tester) async {
       bool editCalled = false;
       bool deleteCalled = false;
       bool testCalled = false;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -233,9 +240,10 @@ void main() {
       }
     });
 
-    testWidgets('should hide action buttons when provider is disabled', (WidgetTester tester) async {
+    testWidgets('should hide action buttons when provider is disabled',
+        (WidgetTester tester) async {
       final disabledProvider = testProvider.copyWith(enabled: false);
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -261,7 +269,8 @@ void main() {
       expect(find.widgetWithText(OutlinedButton, '测试连接'), findsNothing);
     });
 
-    testWidgets('should mask sensitive information', (WidgetTester tester) async {
+    testWidgets('should mask sensitive information',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -280,14 +289,14 @@ void main() {
 
       // 验证API密钥被遮盖
       expect(find.textContaining('****'), findsWidgets);
-      
+
       // 验证完整API密钥不显示
       expect(find.text('test_api_key'), findsNothing);
     });
 
     testWidgets('should handle priority changes', (WidgetTester tester) async {
       int? newPriority;
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(
@@ -311,14 +320,17 @@ void main() {
       // 这里可能需要根据实际实现调整
     });
 
-    testWidgets('should display many models with truncation indicator', (WidgetTester tester) async {
+    testWidgets('should display many models with truncation indicator',
+        (WidgetTester tester) async {
       final providerWithManyModels = testProvider.copyWith(
-        supportedModels: List.generate(6, (index) => ModelConfig(
-          modelId: 'model-$index',
-          displayName: 'Model $index',
-        )),
+        supportedModels: List.generate(
+            6,
+            (index) => ModelConfig(
+                  modelId: 'model-$index',
+                  displayName: 'Model $index',
+                )),
       );
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ScreenUtilInit(

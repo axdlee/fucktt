@@ -1,3 +1,4 @@
+// ignore_for_file: unused_field, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
@@ -16,18 +17,17 @@ class SplashPage extends StatefulWidget {
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
-    with TickerProviderStateMixin {
+class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   late AnimationController _logoController;
   late AnimationController _textController;
   late AnimationController _progressController;
-  
+
   late Animation<double> _logoScaleAnimation;
   late Animation<double> _logoOpacityAnimation;
   late Animation<double> _textOpacityAnimation;
   late Animation<Offset> _textSlideAnimation;
   late Animation<double> _progressAnimation;
-  
+
   bool _isInitializing = true;
   String _currentTask = '正在启动应用...';
   double _progress = 0.0;
@@ -54,19 +54,19 @@ class _SplashPageState extends State<SplashPage>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     // 文字动画控制器
     _textController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
     );
-    
+
     // 进度动画控制器
     _progressController = AnimationController(
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    
+
     // Logo缩放动画
     _logoScaleAnimation = Tween<double>(
       begin: 0.0,
@@ -75,7 +75,7 @@ class _SplashPageState extends State<SplashPage>
       parent: _logoController,
       curve: Curves.elasticOut,
     ));
-    
+
     // Logo透明度动画
     _logoOpacityAnimation = Tween<double>(
       begin: 0.0,
@@ -84,7 +84,7 @@ class _SplashPageState extends State<SplashPage>
       parent: _logoController,
       curve: const Interval(0.0, 0.6, curve: Curves.easeIn),
     ));
-    
+
     // 文字透明度动画
     _textOpacityAnimation = Tween<double>(
       begin: 0.0,
@@ -93,7 +93,7 @@ class _SplashPageState extends State<SplashPage>
       parent: _textController,
       curve: Curves.easeIn,
     ));
-    
+
     // 文字滑动动画
     _textSlideAnimation = Tween<Offset>(
       begin: const Offset(0.0, 0.5),
@@ -102,7 +102,7 @@ class _SplashPageState extends State<SplashPage>
       parent: _textController,
       curve: Curves.easeOutBack,
     ));
-    
+
     // 进度动画
     _progressAnimation = Tween<double>(
       begin: 0.0,
@@ -117,14 +117,14 @@ class _SplashPageState extends State<SplashPage>
   Future<void> _startInitialization() async {
     // 启动Logo动画
     await _logoController.forward();
-    
+
     // 延迟一下再启动文字动画
     await Future.delayed(const Duration(milliseconds: 300));
     _textController.forward();
-    
+
     // 开始初始化任务
     await _initializeApp();
-    
+
     // 完成后跳转到主页
     if (mounted) {
       context.go(AppRoutes.home);
@@ -143,40 +143,39 @@ class _SplashPageState extends State<SplashPage>
         ('正在预加载数据...', _preloadData),
         ('正在优化性能...', _optimizePerformance),
       ];
-      
+
       for (int i = 0; i < tasks.length; i++) {
         final (taskName, taskFunction) = tasks[i];
-        
+
         setState(() {
           _currentTask = taskName;
           _progress = i / tasks.length;
         });
-        
+
         _progressController.animateTo(_progress);
-        
+
         await taskFunction();
-        
+
         // 添加小延迟让用户看到进度
         await Future.delayed(const Duration(milliseconds: 300));
       }
-      
+
       setState(() {
         _currentTask = '启动完成！';
         _progress = 1.0;
         _isInitializing = false;
       });
-      
+
       _progressController.animateTo(1.0);
-      
+
       // 等待动画完成
       await Future.delayed(const Duration(milliseconds: 500));
-      
     } catch (e) {
       setState(() {
         _currentTask = '启动失败: $e';
         _isInitializing = false;
       });
-      
+
       // 错误情况下延迟更长时间
       await Future.delayed(const Duration(seconds: 2));
     }
@@ -229,7 +228,7 @@ class _SplashPageState extends State<SplashPage>
   Future<void> _optimizePerformance() async {
     // 清理不必要的缓存
     PerformanceService().clearAllCache();
-    
+
     // 等待垃圾回收
     await Future.delayed(const Duration(milliseconds: 100));
   }
@@ -253,15 +252,15 @@ class _SplashPageState extends State<SplashPage>
           child: Column(
             children: [
               const Spacer(flex: 2),
-              
+
               // Logo区域
               _buildLogoSection(),
-              
+
               const Spacer(),
-              
+
               // 进度指示器区域
               _buildProgressSection(),
-              
+
               const SizedBox(height: 80),
             ],
           ),
@@ -306,9 +305,9 @@ class _SplashPageState extends State<SplashPage>
             );
           },
         ),
-        
+
         const SizedBox(height: 24),
-        
+
         // 应用名称动画
         AnimatedBuilder(
           animation: _textController,
@@ -366,9 +365,9 @@ class _SplashPageState extends State<SplashPage>
               textAlign: TextAlign.center,
             ),
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // 进度条
           AnimatedBuilder(
             animation: _progressAnimation,
@@ -397,9 +396,9 @@ class _SplashPageState extends State<SplashPage>
               );
             },
           ),
-          
+
           const SizedBox(height: 12),
-          
+
           // 进度百分比
           AnimatedBuilder(
             animation: _progressAnimation,

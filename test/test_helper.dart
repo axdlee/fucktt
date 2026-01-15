@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print, depend_on_referenced_packages
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';

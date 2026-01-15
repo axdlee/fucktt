@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import 'dart:async';
 
 /// 🇨🇳 国产OCR服务 vs Google ML Kit 对比演示

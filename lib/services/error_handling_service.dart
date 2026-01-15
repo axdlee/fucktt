@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations, unused_local_variable
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
@@ -79,13 +80,15 @@ class AppError {
 
 /// 错误处理和异常管理服务
 class ErrorHandlingService {
-  static final ErrorHandlingService _instance = ErrorHandlingService._internal();
+  static final ErrorHandlingService _instance =
+      ErrorHandlingService._internal();
   factory ErrorHandlingService() => _instance;
   ErrorHandlingService._internal();
 
   final List<AppError> _errorHistory = [];
-  final StreamController<AppError> _errorStreamController = StreamController.broadcast();
-  
+  final StreamController<AppError> _errorStreamController =
+      StreamController.broadcast();
+
   static const int maxErrorHistory = 500;
   static const String storageKey = 'error_logs';
 
@@ -96,7 +99,7 @@ class ErrorHandlingService {
   Future<void> initialize() async {
     // 设置全局错误处理
     FlutterError.onError = _handleFlutterError;
-    
+
     // 设置Zone错误处理
     runZonedGuarded(() {
       // 应用启动代码会在这里执行
@@ -171,7 +174,8 @@ class ErrorHandlingService {
   }
 
   /// 记录网络错误
-  void recordNetworkError(String message, {
+  void recordNetworkError(
+    String message, {
     String? details,
     int? statusCode,
     String? url,
@@ -192,7 +196,8 @@ class ErrorHandlingService {
   }
 
   /// 记录AI服务错误
-  void recordAIError(String message, {
+  void recordAIError(
+    String message, {
     String? providerId,
     String? model,
     String? details,
@@ -213,7 +218,8 @@ class ErrorHandlingService {
   }
 
   /// 记录存储错误
-  void recordStorageError(String message, {
+  void recordStorageError(
+    String message, {
     String? operation,
     String? key,
     String? details,
@@ -234,7 +240,8 @@ class ErrorHandlingService {
   }
 
   /// 记录验证错误
-  void recordValidationError(String message, {
+  void recordValidationError(
+    String message, {
     String? field,
     dynamic value,
     String? details,
@@ -311,12 +318,13 @@ class ErrorHandlingService {
     for (final error in recentErrors) {
       // 按类型统计
       typeCount[error.type] = (typeCount[error.type] ?? 0) + 1;
-      
+
       // 按严重程度统计
       severityCount[error.severity] = (severityCount[error.severity] ?? 0) + 1;
-      
+
       // 按日期统计
-      final dateKey = '${error.timestamp.year}-${error.timestamp.month.toString().padLeft(2, '0')}-${error.timestamp.day.toString().padLeft(2, '0')}';
+      final dateKey =
+          '${error.timestamp.year}-${error.timestamp.month.toString().padLeft(2, '0')}-${error.timestamp.day.toString().padLeft(2, '0')}';
       dailyCount[dateKey] = (dailyCount[dateKey] ?? 0) + 1;
     }
 
@@ -333,7 +341,8 @@ class ErrorHandlingService {
   Future<void> clearErrorHistory({int? keepDays}) async {
     if (keepDays != null) {
       final cutoffDate = DateTime.now().subtract(Duration(days: keepDays));
-      _errorHistory.removeWhere((error) => error.timestamp.isBefore(cutoffDate));
+      _errorHistory
+          .removeWhere((error) => error.timestamp.isBefore(cutoffDate));
     } else {
       _errorHistory.clear();
     }
@@ -386,7 +395,7 @@ class ErrorHandlingService {
   /// 获取网络错误严重程度
   ErrorSeverity _getNetworkErrorSeverity(int? statusCode) {
     if (statusCode == null) return ErrorSeverity.high;
-    
+
     if (statusCode >= 500) return ErrorSeverity.high;
     if (statusCode >= 400) return ErrorSeverity.medium;
     return ErrorSeverity.low;
@@ -416,16 +425,17 @@ class ErrorHandlingService {
         }
         return;
       }
-      
+
       final box = StorageService.settingsBox;
-      final existingLogs = box.get(storageKey, defaultValue: <String>[]) as List;
+      final existingLogs =
+          box.get(storageKey, defaultValue: <String>[]) as List;
       existingLogs.add(error.toJson().toString());
-      
+
       // 限制存储的错误数量
       if (existingLogs.length > 100) {
         existingLogs.removeAt(0);
       }
-      
+
       await box.put(storageKey, existingLogs);
     } catch (e) {
       if (kDebugMode) {
@@ -443,13 +453,12 @@ class ErrorHandlingService {
         }
         return;
       }
-      
+
       final box = StorageService.settingsBox;
       final logs = box.get(storageKey, defaultValue: <String>[]) as List;
-      
+
       // 这里简化处理，实际应该解析JSON
       // 由于复杂性，暂时跳过加载历史记录
-      
     } catch (e) {
       if (kDebugMode) {
         log('加载错误历史失败: $e');
@@ -466,8 +475,9 @@ class ErrorHandlingService {
         }
         return;
       }
-      
-      final logs = _errorHistory.map((error) => error.toJson().toString()).toList();
+
+      final logs =
+          _errorHistory.map((error) => error.toJson().toString()).toList();
       final box = StorageService.settingsBox;
       await box.put(storageKey, logs);
     } catch (e) {

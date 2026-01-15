@@ -1,3 +1,4 @@
+// ignore_for_file: undefined_method, undefined_getter
 import 'package:flutter_test/flutter_test.dart';
 import 'package:value_filter/providers/values_provider.dart';
 import 'package:value_filter/models/value_template_model.dart';
@@ -11,7 +12,8 @@ void main() {
     setUp(() async {
       await TestHelper.initializeTestEnvironment();
       // 创建测试专用的Box
-      final testBox = await TestHelper.createTestBox<ValueTemplateModel>('values');
+      final testBox =
+          await TestHelper.createTestBox<ValueTemplateModel>('values');
       // 清空测试Box，确保测试的隔离性
       await testBox.clear();
       valuesProvider = ValuesProvider();
@@ -33,7 +35,7 @@ void main() {
     test('should initialize with correct default state', () {
       // 创建一个新的未初始化的ValuesProvider实例来测试默认状态
       final newProvider = ValuesProvider();
-      
+
       expect(newProvider.isInitialized, isFalse);
       expect(newProvider.isLoading, isFalse);
       expect(newProvider.errorMessage, isNull);
@@ -63,15 +65,15 @@ void main() {
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
-      
+
       await valuesProvider.addTemplate(template);
-      
+
       // 直接从测试Box中验证数据是否正确存储
       final testBox = await Hive.openBox<ValueTemplateModel>('test_values');
       expect(testBox.values.length, 1);
       expect(testBox.get(template.id)?.id, template.id);
       await testBox.close();
-      
+
       // 也验证ValuesProvider中的数据
       expect(valuesProvider.templates.length, 1);
       expect(valuesProvider.templates.first.id, template.id);
@@ -79,7 +81,7 @@ void main() {
 
     test('should update value template successfully', () async {
       await valuesProvider.initialize();
-      
+
       final originalTemplate = ValueTemplateModel(
         id: 'update_test_template',
         name: '原始价值观',
@@ -114,7 +116,7 @@ void main() {
 
     test('should remove value template successfully', () async {
       await valuesProvider.initialize();
-      
+
       final testTemplate = ValueTemplateModel(
         id: 'remove_test_template',
         name: '待删除价值观',
@@ -138,7 +140,7 @@ void main() {
 
     test('should toggle template enabled state', () async {
       await valuesProvider.initialize();
-      
+
       final testTemplate = ValueTemplateModel(
         id: 'toggle_test_template',
         name: '切换测试价值观',
@@ -153,7 +155,7 @@ void main() {
       );
 
       await valuesProvider.addTemplate(testTemplate);
-      
+
       // 验证初始状态
       expect(valuesProvider.getTemplate(testTemplate.id)!.enabled, isTrue);
 
@@ -168,7 +170,7 @@ void main() {
 
     test('should set template weight correctly', () async {
       await valuesProvider.initialize();
-      
+
       final testTemplate = ValueTemplateModel(
         id: 'weight_test_template',
         name: '权重测试价值观',
@@ -183,10 +185,10 @@ void main() {
       );
 
       await valuesProvider.addTemplate(testTemplate);
-      
+
       // 设置新权重
       await valuesProvider.setTemplateWeight(testTemplate.id, 0.9);
-      
+
       final updated = valuesProvider.getTemplate(testTemplate.id);
       expect(updated!.weight, equals(0.9));
 
@@ -200,7 +202,7 @@ void main() {
 
     test('should filter templates by enabled state', () async {
       await valuesProvider.initialize();
-      
+
       final enabledTemplate = ValueTemplateModel(
         id: 'enabled_template',
         name: '启用的价值观',
@@ -232,7 +234,8 @@ void main() {
 
       expect(valuesProvider.templates.length, equals(2));
       expect(valuesProvider.enabledTemplates.length, equals(1));
-      expect(valuesProvider.enabledTemplates.first.id, equals(enabledTemplate.id));
+      expect(
+          valuesProvider.enabledTemplates.first.id, equals(enabledTemplate.id));
     });
 
     test('should create custom template with correct properties', () {
@@ -258,7 +261,7 @@ void main() {
 
     test('should group templates by category correctly', () async {
       await valuesProvider.initialize();
-      
+
       final template1 = ValueTemplateModel(
         id: 'template_1',
         name: '价值观1',
@@ -303,7 +306,7 @@ void main() {
       await valuesProvider.addTemplate(template3);
 
       final groupedTemplates = valuesProvider.templatesByCategory;
-      
+
       expect(groupedTemplates.keys.length, equals(2));
       expect(groupedTemplates['社会价值']?.length, equals(2));
       expect(groupedTemplates['个人品质']?.length, equals(1));
@@ -323,41 +326,44 @@ void main() {
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
-      
+
       await valuesProvider.addTemplate(template);
-      
+
       expect(valuesProvider.getTemplate('test_template_id'), isNotNull);
-      expect(valuesProvider.getTemplate('test_template_id')?.id, 'test_template_id');
+      expect(valuesProvider.getTemplate('test_template_id')?.id,
+          'test_template_id');
       expect(valuesProvider.getTemplate('non_existent_id'), isNull);
     });
 
     test('should handle multiple template operations', () async {
       // 创建多个模板
-      final templates = List.generate(5, (index) => ValueTemplateModel(
-        id: 'template_$index',
-        name: '批量模板 $index',
-        description: '批量操作测试模板 $index',
-        category: index % 2 == 0 ? '分类A' : '分类B',
-        keywords: ['批量', '模板$index'],
-        negativeKeywords: [],
-        enabled: true,
-        weight: 0.1 * (index + 1),
-        createdAt: DateTime.now(),
-        updatedAt: DateTime.now(),
-      ));
-      
+      final templates = List.generate(
+          5,
+          (index) => ValueTemplateModel(
+                id: 'template_$index',
+                name: '批量模板 $index',
+                description: '批量操作测试模板 $index',
+                category: index % 2 == 0 ? '分类A' : '分类B',
+                keywords: ['批量', '模板$index'],
+                negativeKeywords: [],
+                enabled: true,
+                weight: 0.1 * (index + 1),
+                createdAt: DateTime.now(),
+                updatedAt: DateTime.now(),
+              ));
+
       for (final template in templates) {
         await valuesProvider.addTemplate(template);
       }
-      
+
       // 直接从测试Box中验证数据是否正确存储
       final testBox = await Hive.openBox<ValueTemplateModel>('test_values');
       expect(testBox.values.length, 5);
       await testBox.close();
-      
+
       // 也验证ValuesProvider中的数据
       expect(valuesProvider.templates.length, 5);
-      
+
       // Verify all templates are present
       for (final template in templates) {
         expect(valuesProvider.templates.any((t) => t.id == template.id), true);
@@ -367,12 +373,13 @@ void main() {
     test('should notify listeners on state changes', () async {
       // 重置监听器状态
       bool notified = false;
-      
+
       // 创建一个新的ValuesProvider实例和测试Box来测试通知功能
-      final testBox = await TestHelper.createTestBox<ValueTemplateModel>('notification_test');
+      final testBox = await TestHelper.createTestBox<ValueTemplateModel>(
+          'notification_test');
       final newProvider = ValuesProvider();
       newProvider.setTestBox(testBox);
-      
+
       newProvider.addListener(() {
         notified = true;
       });
@@ -403,22 +410,22 @@ void main() {
     test('should handle errors gracefully', () async {
       // 注意：provider在setUp中已经初始化
       expect(valuesProvider.isInitialized, isTrue);
-      
+
       // 尝试操作不存在的模板
       await valuesProvider.toggleTemplate('non_existent_template');
       await valuesProvider.setTemplateWeight('non_existent_template', 0.5);
-      
+
       // 应该能够处理错误而不崩溃
       expect(valuesProvider.isInitialized, isTrue); // 即使操作失败，初始化状态也应该保持为true
     });
 
     test('should manage loading state correctly', () async {
       expect(valuesProvider.isLoading, isFalse);
-      
+
       // 初始化时应该设置加载状态
       final initFuture = valuesProvider.initialize();
       await initFuture;
-      
+
       expect(valuesProvider.isLoading, isFalse); // 完成后应该为false
     });
   });

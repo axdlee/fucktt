@@ -1,3 +1,4 @@
+// ignore_for_file: unused_import
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:provider/provider.dart';
@@ -10,7 +11,7 @@ import '../constants/app_constants.dart';
 /// 添加价值观对话框
 class AddValueDialog extends StatefulWidget {
   final ValueTemplateModel? editTemplate; // 编辑模式下的模板
-  
+
   const AddValueDialog({super.key, this.editTemplate});
 
   @override
@@ -23,7 +24,7 @@ class _AddValueDialogState extends State<AddValueDialog> {
   final _descriptionController = TextEditingController();
   final _keywordsController = TextEditingController();
   final _negativeKeywordsController = TextEditingController();
-  
+
   String _selectedCategory = AppConstants.valueCategories.first;
   double _weight = 0.5;
   bool get _isEditMode => widget.editTemplate != null;
@@ -35,7 +36,7 @@ class _AddValueDialogState extends State<AddValueDialog> {
       _initForEdit();
     }
   }
-  
+
   void _initForEdit() {
     final template = widget.editTemplate!;
     _nameController.text = template.name;
@@ -99,7 +100,7 @@ class _AddValueDialogState extends State<AddValueDialog> {
                 ],
               ),
             ),
-            
+
             // 表单内容
             Flexible(
               child: SingleChildScrollView(
@@ -121,14 +122,14 @@ class _AddValueDialogState extends State<AddValueDialog> {
                           return null;
                         },
                       ),
-                      
+
                       SizedBox(height: 16.h),
-                      
+
                       // 分类选择
                       _buildCategorySelector(),
-                      
+
                       SizedBox(height: 16.h),
-                      
+
                       // 描述输入
                       _buildTextField(
                         controller: _descriptionController,
@@ -142,9 +143,9 @@ class _AddValueDialogState extends State<AddValueDialog> {
                           return null;
                         },
                       ),
-                      
+
                       SizedBox(height: 16.h),
-                      
+
                       // 正面关键词
                       _buildTextField(
                         controller: _keywordsController,
@@ -152,9 +153,9 @@ class _AddValueDialogState extends State<AddValueDialog> {
                         hint: '用逗号分隔，例如：正能量,积极,向上',
                         maxLines: 2,
                       ),
-                      
+
                       SizedBox(height: 16.h),
-                      
+
                       // 负面关键词
                       _buildTextField(
                         controller: _negativeKeywordsController,
@@ -162,14 +163,14 @@ class _AddValueDialogState extends State<AddValueDialog> {
                         hint: '用逗号分隔，例如：负面,消极,抱怨',
                         maxLines: 2,
                       ),
-                      
+
                       SizedBox(height: 16.h),
-                      
+
                       // 权重调节
                       _buildWeightSlider(),
-                      
+
                       SizedBox(height: 24.h),
-                      
+
                       // 按钮组
                       _buildActionButtons(),
                     ],
@@ -202,9 +203,7 @@ class _AddValueDialogState extends State<AddValueDialog> {
             color: AppConstants.textPrimaryColor,
           ),
         ),
-        
         SizedBox(height: 8.h),
-        
         TextFormField(
           controller: controller,
           maxLines: maxLines,
@@ -219,7 +218,8 @@ class _AddValueDialogState extends State<AddValueDialog> {
               borderRadius: BorderRadius.circular(8.r),
               borderSide: BorderSide(color: AppConstants.primaryColor),
             ),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
           ),
         ),
       ],
@@ -239,9 +239,7 @@ class _AddValueDialogState extends State<AddValueDialog> {
             color: AppConstants.textPrimaryColor,
           ),
         ),
-        
         SizedBox(height: 8.h),
-        
         Container(
           width: double.infinity,
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
@@ -304,13 +302,12 @@ class _AddValueDialogState extends State<AddValueDialog> {
             ),
           ],
         ),
-        
         SizedBox(height: 8.h),
-        
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: AppConstants.primaryColor,
-            inactiveTrackColor: AppConstants.primaryColor.withValues(alpha: 0.2),
+            inactiveTrackColor:
+                AppConstants.primaryColor.withValues(alpha: 0.2),
             thumbColor: AppConstants.primaryColor,
             overlayColor: AppConstants.primaryColor.withValues(alpha: 0.1),
             trackHeight: 4.h,
@@ -328,7 +325,6 @@ class _AddValueDialogState extends State<AddValueDialog> {
             },
           ),
         ),
-        
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -372,9 +368,7 @@ class _AddValueDialogState extends State<AddValueDialog> {
             ),
           ),
         ),
-        
         SizedBox(width: 16.w),
-        
         Expanded(
           child: ElevatedButton(
             onPressed: _createValue,

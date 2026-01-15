@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages, prefer_const_declarations
 import 'package:flutter/material.dart';
 import 'package:animations/animations.dart';
 import 'package:vector_math/vector_math_64.dart' hide Colors;
@@ -8,12 +9,12 @@ class AnimationUtils {
   static const Duration defaultDuration = Duration(milliseconds: 300);
   static const Duration fastDuration = Duration(milliseconds: 200);
   static const Duration slowDuration = Duration(milliseconds: 500);
-  
+
   /// 默认曲线
   static const Curve defaultCurve = Curves.easeInOut;
   static const Curve bounceCurve = Curves.elasticOut;
   static const Curve smoothCurve = Curves.decelerate;
-  
+
   /// 创建页面转场动画
   static PageRouteBuilder<T> createPageRoute<T>({
     required Widget page,
@@ -36,7 +37,7 @@ class AnimationUtils {
       },
     );
   }
-  
+
   /// 构建页面转场效果
   static Widget _buildPageTransition({
     required Animation<double> animation,
@@ -49,20 +50,20 @@ class AnimationUtils {
       parent: animation,
       curve: curve,
     );
-    
+
     switch (transitionType) {
       case PageTransitionType.fade:
         return FadeTransition(
           opacity: curvedAnimation,
           child: child,
         );
-        
+
       case PageTransitionType.scale:
         return ScaleTransition(
           scale: curvedAnimation,
           child: child,
         );
-        
+
       case PageTransitionType.slideFromRight:
         return SlideTransition(
           position: Tween<Offset>(
@@ -71,7 +72,7 @@ class AnimationUtils {
           ).animate(curvedAnimation),
           child: child,
         );
-        
+
       case PageTransitionType.slideFromLeft:
         return SlideTransition(
           position: Tween<Offset>(
@@ -80,7 +81,7 @@ class AnimationUtils {
           ).animate(curvedAnimation),
           child: child,
         );
-        
+
       case PageTransitionType.slideFromBottom:
         return SlideTransition(
           position: Tween<Offset>(
@@ -89,7 +90,7 @@ class AnimationUtils {
           ).animate(curvedAnimation),
           child: child,
         );
-        
+
       case PageTransitionType.slideFromTop:
         return SlideTransition(
           position: Tween<Offset>(
@@ -98,19 +99,19 @@ class AnimationUtils {
           ).animate(curvedAnimation),
           child: child,
         );
-        
+
       case PageTransitionType.rotation:
         return RotationTransition(
           turns: curvedAnimation,
           child: child,
         );
-        
+
       case PageTransitionType.size:
         return SizeTransition(
           sizeFactor: curvedAnimation,
           child: child,
         );
-        
+
       case PageTransitionType.sharedAxis:
         return SharedAxisTransition(
           animation: curvedAnimation,
@@ -120,7 +121,7 @@ class AnimationUtils {
         );
     }
   }
-  
+
   /// 创建弹性入场动画
   static Widget createBounceInAnimation({
     required Widget child,
@@ -140,7 +141,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建淡入动画
   static Widget createFadeInAnimation({
     required Widget child,
@@ -155,7 +156,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建滑入动画
   static Widget createSlideInAnimation({
     required Widget child,
@@ -165,7 +166,7 @@ class AnimationUtils {
     Curve curve = defaultCurve,
   }) {
     Offset beginOffset;
-    
+
     switch (direction) {
       case SlideDirection.fromTop:
         beginOffset = const Offset(0.0, -1.0);
@@ -180,7 +181,7 @@ class AnimationUtils {
         beginOffset = const Offset(1.0, 0.0);
         break;
     }
-    
+
     return TweenAnimationBuilder<Offset>(
       tween: Tween(begin: beginOffset, end: Offset.zero),
       duration: duration,
@@ -197,7 +198,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建交错列表动画
   static Widget createStaggeredListAnimation({
     required Widget child,
@@ -206,7 +207,7 @@ class AnimationUtils {
     Duration duration = defaultDuration,
   }) {
     final scaleValue = 0.95 + (index * 0.01);
-    
+
     return AnimatedContainer(
       duration: duration,
       curve: Curves.easeOutBack,
@@ -216,7 +217,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建脉冲动画
   static Widget createPulseAnimation({
     required Widget child,
@@ -240,7 +241,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建摇摆动画
   static Widget createShakeAnimation({
     required Widget child,
@@ -260,7 +261,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建翻转动画
   static Widget createFlipAnimation({
     required Widget child,
@@ -293,7 +294,7 @@ class AnimationUtils {
       child: child,
     );
   }
-  
+
   /// 创建波纹效果
   static Widget createRippleEffect({
     required Widget child,
@@ -312,7 +313,7 @@ class AnimationUtils {
       ),
     );
   }
-  
+
   /// 创建加载动画
   static Widget createLoadingAnimation({
     Color? color,
@@ -331,7 +332,7 @@ class AnimationUtils {
             ),
           ),
         );
-        
+
       case LoadingType.linear:
         return SizedBox(
           width: size * 3,
@@ -342,13 +343,13 @@ class AnimationUtils {
             ),
           ),
         );
-        
+
       case LoadingType.dots:
         return _DotsLoadingAnimation(
           color: color ?? Colors.blue,
           size: size,
         );
-        
+
       case LoadingType.wave:
         return _WaveLoadingAnimation(
           color: color ?? Colors.blue,
@@ -356,7 +357,7 @@ class AnimationUtils {
         );
     }
   }
-  
+
   /// 创建Hero动画
   static Widget createHeroAnimation({
     required String tag,
@@ -404,12 +405,12 @@ enum LoadingType {
 class _DotsLoadingAnimation extends StatefulWidget {
   final Color color;
   final double size;
-  
+
   const _DotsLoadingAnimation({
     required this.color,
     required this.size,
   });
-  
+
   @override
   State<_DotsLoadingAnimation> createState() => _DotsLoadingAnimationState();
 }
@@ -417,7 +418,7 @@ class _DotsLoadingAnimation extends StatefulWidget {
 class _DotsLoadingAnimationState extends State<_DotsLoadingAnimation>
     with TickerProviderStateMixin {
   late AnimationController _controller;
-  
+
   @override
   void initState() {
     super.initState();
@@ -426,13 +427,13 @@ class _DotsLoadingAnimationState extends State<_DotsLoadingAnimation>
       vsync: this,
     )..repeat();
   }
-  
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -446,7 +447,7 @@ class _DotsLoadingAnimationState extends State<_DotsLoadingAnimation>
             builder: (context, child) {
               final value = (_controller.value - (index * 0.2)) % 1.0;
               final scale = 0.5 + (0.5 * (1.0 - (value - 0.5).abs() * 2));
-              
+
               return Transform.scale(
                 scale: scale,
                 child: Container(
@@ -470,12 +471,12 @@ class _DotsLoadingAnimationState extends State<_DotsLoadingAnimation>
 class _WaveLoadingAnimation extends StatefulWidget {
   final Color color;
   final double size;
-  
+
   const _WaveLoadingAnimation({
     required this.color,
     required this.size,
   });
-  
+
   @override
   State<_WaveLoadingAnimation> createState() => _WaveLoadingAnimationState();
 }
@@ -483,7 +484,7 @@ class _WaveLoadingAnimation extends StatefulWidget {
 class _WaveLoadingAnimationState extends State<_WaveLoadingAnimation>
     with TickerProviderStateMixin {
   late AnimationController _controller;
-  
+
   @override
   void initState() {
     super.initState();
@@ -492,13 +493,13 @@ class _WaveLoadingAnimationState extends State<_WaveLoadingAnimation>
       vsync: this,
     )..repeat();
   }
-  
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -511,9 +512,15 @@ class _WaveLoadingAnimationState extends State<_WaveLoadingAnimation>
             animation: _controller,
             builder: (context, child) {
               final value = (_controller.value - (index * 0.1)) % 1.0;
-              final height = widget.size * (0.3 + 0.7 * (0.5 + 0.5 * 
-                  (value < 0.5 ? value * 2 : (1.0 - value) * 2)));
-              
+              final height = widget.size *
+                  (0.3 +
+                      0.7 *
+                          (0.5 +
+                              0.5 *
+                                  (value < 0.5
+                                      ? value * 2
+                                      : (1.0 - value) * 2)));
+
               return Container(
                 width: widget.size * 0.1,
                 height: height,
@@ -538,7 +545,7 @@ class AnimationComposer {
     Duration totalDuration = AnimationUtils.defaultDuration,
   }) {
     Widget result = child;
-    
+
     for (final effect in effects) {
       switch (effect.type) {
         case AnimationEffectType.fadeIn:
@@ -548,7 +555,7 @@ class AnimationComposer {
             curve: effect.curve ?? AnimationUtils.defaultCurve,
           );
           break;
-          
+
         case AnimationEffectType.slideIn:
           result = AnimationUtils.createSlideInAnimation(
             child: result,
@@ -557,14 +564,14 @@ class AnimationComposer {
             curve: effect.curve ?? AnimationUtils.defaultCurve,
           );
           break;
-          
+
         case AnimationEffectType.bounceIn:
           result = AnimationUtils.createBounceInAnimation(
             child: result,
             duration: effect.duration ?? totalDuration,
           );
           break;
-          
+
         case AnimationEffectType.scale:
           result = TweenAnimationBuilder<double>(
             tween: Tween(begin: 0.0, end: 1.0),
@@ -581,7 +588,7 @@ class AnimationComposer {
           break;
       }
     }
-    
+
     return result;
   }
 }
@@ -592,7 +599,7 @@ class AnimationEffect {
   final Duration? duration;
   final Curve? curve;
   final SlideDirection? slideDirection;
-  
+
   const AnimationEffect({
     required this.type,
     this.duration,

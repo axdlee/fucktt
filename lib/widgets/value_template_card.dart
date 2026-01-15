@@ -47,9 +47,9 @@ class ValueTemplateCard extends StatelessWidget {
                 onChanged: (_) => onToggle?.call(),
                 activeThumbColor: AppConstants.primaryColor,
               ),
-              
+
               SizedBox(width: 12.w),
-              
+
               // 标题和描述
               Expanded(
                 child: Column(
@@ -60,45 +60,43 @@ class ValueTemplateCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
-                        color: template.enabled 
-                            ? AppConstants.textPrimaryColor 
+                        color: template.enabled
+                            ? AppConstants.textPrimaryColor
                             : AppConstants.textTertiaryColor,
                       ),
                     ),
-                    
                     SizedBox(height: 4.h),
-                    
                     Text(
                       template.description,
                       style: TextStyle(
                         fontSize: 13.sp,
-                        color: template.enabled 
-                            ? AppConstants.textSecondaryColor 
+                        color: template.enabled
+                            ? AppConstants.textSecondaryColor
                             : AppConstants.textTertiaryColor,
                       ),
                     ),
                   ],
                 ),
               ),
-              
+
               // 操作按钮
               _buildActionButtons(),
             ],
           ),
-          
+
           SizedBox(height: 12.h),
-          
+
           // 分类标签
           _buildCategoryChip(),
-          
+
           if (template.enabled) ...[
             SizedBox(height: 12.h),
-            
+
             // 关键词展示
             _buildKeywords(),
-            
+
             SizedBox(height: 12.h),
-            
+
             // 权重调节
             _buildWeightSlider(),
           ],
@@ -112,12 +110,12 @@ class ValueTemplateCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
-        color: template.enabled 
-            ? AppConstants.cardBackgroundColor 
+        color: template.enabled
+            ? AppConstants.cardBackgroundColor
             : AppConstants.backgroundColor,
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
-          color: template.enabled 
+          color: template.enabled
               ? AppConstants.primaryColor.withValues(alpha: 0.2)
               : AppConstants.dividerColor,
         ),
@@ -131,9 +129,9 @@ class ValueTemplateCard extends StatelessWidget {
             activeThumbColor: AppConstants.primaryColor,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          
+
           SizedBox(width: 12.w),
-          
+
           // 内容
           Expanded(
             child: Column(
@@ -144,20 +142,18 @@ class ValueTemplateCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
-                    color: template.enabled 
-                        ? AppConstants.textPrimaryColor 
+                    color: template.enabled
+                        ? AppConstants.textPrimaryColor
                         : AppConstants.textTertiaryColor,
                   ),
                 ),
-                
                 SizedBox(height: 2.h),
-                
                 Text(
                   template.description,
                   style: TextStyle(
                     fontSize: 12.sp,
-                    color: template.enabled 
-                        ? AppConstants.textSecondaryColor 
+                    color: template.enabled
+                        ? AppConstants.textSecondaryColor
                         : AppConstants.textTertiaryColor,
                   ),
                   maxLines: 1,
@@ -166,7 +162,7 @@ class ValueTemplateCard extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // 操作按钮
           if (template.enabled) _buildCompactActionButtons(),
         ],
@@ -189,7 +185,6 @@ class ValueTemplateCard extends StatelessWidget {
             onPressed: onEdit,
             constraints: BoxConstraints(minWidth: 32.w, minHeight: 32.h),
           ),
-        
         if (onDelete != null)
           IconButton(
             icon: Icon(
@@ -294,7 +289,7 @@ class ValueTemplateCard extends StatelessWidget {
         return Container(
           padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
           decoration: BoxDecoration(
-            color: isPositive 
+            color: isPositive
                 ? AppConstants.successColor.withValues(alpha: 0.1)
                 : AppConstants.errorColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8.r),
@@ -303,7 +298,7 @@ class ValueTemplateCard extends StatelessWidget {
             keyword['text'] as String,
             style: TextStyle(
               fontSize: 10.sp,
-              color: isPositive 
+              color: isPositive
                   ? AppConstants.successColor
                   : AppConstants.errorColor,
             ),
@@ -338,14 +333,13 @@ class ValueTemplateCard extends StatelessWidget {
             ),
           ],
         ),
-        
         SizedBox(height: 4.h),
-        
         Builder(
           builder: (context) => SliderTheme(
             data: SliderTheme.of(context).copyWith(
               activeTrackColor: AppConstants.primaryColor,
-              inactiveTrackColor: AppConstants.primaryColor.withValues(alpha: 0.2),
+              inactiveTrackColor:
+                  AppConstants.primaryColor.withValues(alpha: 0.2),
               thumbColor: AppConstants.primaryColor,
               overlayColor: AppConstants.primaryColor.withValues(alpha: 0.1),
               trackHeight: 4.h,

@@ -1,3 +1,4 @@
+// ignore_for_file: unused_element, avoid_dynamic_calls, prefer_const_declarations
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
@@ -29,16 +30,18 @@ class AIProvider extends ChangeNotifier {
   bool get isInitialized => _isInitialized;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
-  bool get hasAvailableServices => _healthStatus.values.any((healthy) => healthy);
-  
+  bool get hasAvailableServices =>
+      _healthStatus.values.any((healthy) => healthy);
+
   /// 获取启用的服务提供商
-  List<AIProviderModel> get enabledProviders => 
+  List<AIProviderModel> get enabledProviders =>
       _providers.where((provider) => provider.enabled).toList();
-  
+
   /// 获取健康的服务提供商
-  List<AIProviderModel> get healthyProviders => 
-      _providers.where((provider) => 
-          provider.enabled && (_healthStatus[provider.id] ?? false)).toList();
+  List<AIProviderModel> get healthyProviders => _providers
+      .where((provider) =>
+          provider.enabled && (_healthStatus[provider.id] ?? false))
+      .toList();
 
   /// 初始化AI Provider
   Future<void> initialize() async {
@@ -95,7 +98,7 @@ class AIProvider extends ChangeNotifier {
       updatedAt: DateTime.now(),
       priority: 99, // 最低优先级
     );
-    
+
     try {
       await _serviceManager.addProvider(simulationProvider);
       log('已自动添加模拟AI服务用于测试', name: 'AIProvider');
@@ -214,7 +217,7 @@ class AIProvider extends ChangeNotifier {
   /// 测试AI服务提供商
   Future<bool> testProvider(AIProviderModel provider) async {
     _setLoading(true);
-    
+
     try {
       final result = await _serviceManager.testProvider(provider);
       _clearError();
@@ -236,17 +239,17 @@ class AIProvider extends ChangeNotifier {
   }) async {
     final requestId = DateTime.now().microsecondsSinceEpoch.toString();
     _currentRequestId = requestId;
-    
+
     try {
       notifyListeners(); // 通知开始请求
-      
+
       final response = await _serviceManager.executeRequest(
         prompt: prompt,
         providerId: providerId,
         modelId: modelId,
         parameters: parameters,
       );
-      
+
       await _updateHealthStatus();
       _clearError();
       return response;
@@ -291,7 +294,7 @@ class AIProvider extends ChangeNotifier {
   /// 刷新服务状态
   Future<void> refreshServices() async {
     _setLoading(true);
-    
+
     try {
       await _serviceManager.reloadServices();
       await _loadProviders();
@@ -420,9 +423,10 @@ class AIProvider extends ChangeNotifier {
       displayName: displayName,
       baseUrl: baseUrl,
       apiKey: apiKey,
-      supportedModels: supportedModels ?? [
-        ModelConfig(modelId: 'default', displayName: '默认模型'),
-      ],
+      supportedModels: supportedModels ??
+          [
+            ModelConfig(modelId: 'default', displayName: '默认模型'),
+          ],
       enabled: true,
       description: description ?? '自定义AI服务',
       createdAt: DateTime.now(),

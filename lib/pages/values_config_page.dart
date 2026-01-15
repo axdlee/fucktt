@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,7 +19,7 @@ class ValuesConfigPage extends StatefulWidget {
   State<ValuesConfigPage> createState() => _ValuesConfigPageState();
 }
 
-class _ValuesConfigPageState extends State<ValuesConfigPage> 
+class _ValuesConfigPageState extends State<ValuesConfigPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final TextEditingController _searchController = TextEditingController();
@@ -102,7 +103,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
       children: [
         // 搜索和筛选栏
         _buildSearchAndFilter(),
-        
+
         // 价值观列表
         Expanded(
           child: _buildValuesList(valuesProvider.enabledTemplates),
@@ -114,11 +115,10 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
   /// 构建模板库标签页
   Widget _buildTemplatesTab(ValuesProvider valuesProvider) {
     final categories = valuesProvider.templatesByCategory;
-    
+
     return Column(
       children: [
         _buildSearchAndFilter(),
-        
         Expanded(
           child: ListView.builder(
             padding: EdgeInsets.all(16.w),
@@ -126,7 +126,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
             itemBuilder: (context, index) {
               final category = categories.keys.elementAt(index);
               final templates = categories[category]!;
-              
+
               return _buildCategorySection(category, templates);
             },
           ),
@@ -144,14 +144,14 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
         children: [
           // 价值观分析报告
           _buildAnalysisReport(valuesProvider),
-          
+
           SizedBox(height: 16.h),
-          
+
           // 黑白名单管理
           _buildBlackWhiteListSection(valuesProvider),
-          
+
           SizedBox(height: 16.h),
-          
+
           // 导入导出功能
           _buildImportExportSection(valuesProvider),
         ],
@@ -176,7 +176,8 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
                 borderRadius: BorderRadius.circular(8.r),
                 borderSide: BorderSide(color: AppConstants.dividerColor),
               ),
-              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             ),
             onChanged: (value) {
               setState(() {
@@ -184,9 +185,9 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
               });
             },
           ),
-          
+
           SizedBox(height: 12.h),
-          
+
           // 分类筛选
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -207,7 +208,8 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
                       });
                     },
                     backgroundColor: Colors.white,
-                    selectedColor: AppConstants.primaryColor.withValues(alpha: 0.1),
+                    selectedColor:
+                        AppConstants.primaryColor.withValues(alpha: 0.1),
                     checkmarkColor: AppConstants.primaryColor,
                   ),
                 );
@@ -222,22 +224,26 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
   /// 构建价值观列表
   Widget _buildValuesList(List<ValueTemplateModel> templates) {
     var filteredTemplates = templates;
-    
+
     // 应用搜索筛选
     if (_searchQuery.isNotEmpty) {
       filteredTemplates = templates.where((template) {
-        return template.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-               template.description.toLowerCase().contains(_searchQuery.toLowerCase());
+        return template.name
+                .toLowerCase()
+                .contains(_searchQuery.toLowerCase()) ||
+            template.description
+                .toLowerCase()
+                .contains(_searchQuery.toLowerCase());
       }).toList();
     }
-    
+
     // 应用分类筛选
     if (_selectedCategory != '全部') {
       filteredTemplates = filteredTemplates.where((template) {
         return template.category == _selectedCategory;
       }).toList();
     }
-    
+
     if (filteredTemplates.isEmpty) {
       return Center(
         child: Column(
@@ -265,7 +271,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
         ),
       );
     }
-    
+
     return ListView.builder(
       padding: EdgeInsets.all(16.w),
       itemCount: filteredTemplates.length,
@@ -277,7 +283,8 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
             template: template,
             onToggle: () => _toggleTemplate(template.id),
             onEdit: () => _editTemplate(template),
-            onDelete: template.isCustom ? () => _deleteTemplate(template.id) : null,
+            onDelete:
+                template.isCustom ? () => _deleteTemplate(template.id) : null,
             onWeightChanged: (weight) => _updateWeight(template.id, weight),
           ),
         );
@@ -286,7 +293,8 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
   }
 
   /// 构建分类区域
-  Widget _buildCategorySection(String category, List<ValueTemplateModel> templates) {
+  Widget _buildCategorySection(
+      String category, List<ValueTemplateModel> templates) {
     return AppCard(
       margin: EdgeInsets.only(bottom: 16.h),
       child: Column(
@@ -318,19 +326,19 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
               ),
             ],
           ),
-          
           SizedBox(height: 12.h),
-          
           ...templates.map((template) => Padding(
-            padding: EdgeInsets.only(bottom: 8.h),
-            child: ValueTemplateCard(
-              template: template,
-              compact: true,
-              onToggle: () => _toggleTemplate(template.id),
-              onEdit: () => _editTemplate(template),
-              onDelete: template.isCustom ? () => _deleteTemplate(template.id) : null,
-            ),
-          )),
+                padding: EdgeInsets.only(bottom: 8.h),
+                child: ValueTemplateCard(
+                  template: template,
+                  compact: true,
+                  onToggle: () => _toggleTemplate(template.id),
+                  onEdit: () => _editTemplate(template),
+                  onDelete: template.isCustom
+                      ? () => _deleteTemplate(template.id)
+                      : null,
+                ),
+              )),
         ],
       ),
     );
@@ -339,7 +347,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
   /// 构建分析报告
   Widget _buildAnalysisReport(ValuesProvider valuesProvider) {
     final report = valuesProvider.getValueAnalysisReport();
-    
+
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -352,14 +360,11 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
               color: AppConstants.textPrimaryColor,
             ),
           ),
-          
           SizedBox(height: 16.h),
-          
           _buildReportItem('总模板数', '${report['totalTemplates']}'),
           _buildReportItem('已启用', '${report['enabledTemplates']}'),
           _buildReportItem('自定义模板', '${report['customTemplates']}'),
           _buildReportItem('覆盖分类', '${report['categories']}'),
-          
           if (report['lastUpdated'] != null) ...[
             SizedBox(height: 8.h),
             Text(
@@ -416,9 +421,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
               color: AppConstants.textPrimaryColor,
             ),
           ),
-          
           SizedBox(height: 16.h),
-          
           Row(
             children: [
               Expanded(
@@ -426,20 +429,22 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
                   title: '黑名单',
                   keywords: valuesProvider.userProfile?.blacklist ?? [],
                   color: AppConstants.errorColor,
-                  onAdd: (keyword) => valuesProvider.addBlacklistKeyword(keyword),
-                  onRemove: (keyword) => valuesProvider.removeBlacklistKeyword(keyword),
+                  onAdd: (keyword) =>
+                      valuesProvider.addBlacklistKeyword(keyword),
+                  onRemove: (keyword) =>
+                      valuesProvider.removeBlacklistKeyword(keyword),
                 ),
               ),
-              
               SizedBox(width: 16.w),
-              
               Expanded(
                 child: _buildKeywordsList(
                   title: '白名单',
                   keywords: valuesProvider.userProfile?.whitelist ?? [],
                   color: AppConstants.successColor,
-                  onAdd: (keyword) => valuesProvider.addWhitelistKeyword(keyword),
-                  onRemove: (keyword) => valuesProvider.removeWhitelistKeyword(keyword),
+                  onAdd: (keyword) =>
+                      valuesProvider.addWhitelistKeyword(keyword),
+                  onRemove: (keyword) =>
+                      valuesProvider.removeWhitelistKeyword(keyword),
                 ),
               ),
             ],
@@ -479,9 +484,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
             ),
           ],
         ),
-        
         SizedBox(height: 8.h),
-        
         if (keywords.isEmpty)
           Text(
             '暂无关键词',
@@ -525,9 +528,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
               color: AppConstants.textPrimaryColor,
             ),
           ),
-          
           SizedBox(height: 16.h),
-          
           Row(
             children: [
               Expanded(
@@ -541,9 +542,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
                   ),
                 ),
               ),
-              
               SizedBox(width: 16.w),
-              
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () => _importValues(valuesProvider),
@@ -640,7 +639,7 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
   /// 显示添加关键词对话框
   void _showAddKeywordDialog(String type, Function(String) onAdd) {
     final controller = TextEditingController();
-    
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -712,14 +711,14 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
         'templates': valuesProvider.templates.map((t) => t.toJson()).toList(),
         'userProfile': valuesProvider.userProfile?.toJson(),
       };
-      
+
       // 使用数据备份服务导出
       final backupService = DataBackupService.instance;
       await backupService.exportBackup(
         data: exportData,
         filename: 'values_config_${DateTime.now().millisecondsSinceEpoch}.json',
       );
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -775,13 +774,13 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
       }
     }
   }
-  
+
   Future<void> _performImport(ValuesProvider valuesProvider) async {
     try {
       // 使用数据备份服务导入
       final backupService = DataBackupService.instance;
       final backupFiles = await backupService.getBackupFiles();
-      
+
       if (backupFiles.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -791,16 +790,17 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
         );
         return;
       }
-      
+
       // 选择最新的备份文件
       final latestBackup = backupFiles.first;
-      final backupData = await backupService.loadBackupData(latestBackup.filePath);
-      
+      final backupData =
+          await backupService.loadBackupData(latestBackup.filePath);
+
       // 导入数据
       if (backupData.valueTemplates.isNotEmpty) {
         await valuesProvider.importTemplates(backupData.valueTemplates);
       }
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -836,11 +836,11 @@ class _ValuesConfigPageState extends State<ValuesConfigPage>
           TextButton(
             onPressed: () async {
               Navigator.pop(context);
-              
+
               try {
                 final valuesProvider = context.read<ValuesProvider>();
                 await valuesProvider.resetToDefaults();
-                
+
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(

@@ -8,34 +8,34 @@ part 'behavior_model.g.dart';
 class BehaviorLogModel {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String userId;
-  
+
   @HiveField(2)
   final BehaviorType actionType;
-  
+
   @HiveField(3)
   final String? contentId; // 关联的内容ID
-  
+
   @HiveField(4)
   final String content; // 内容文本
-  
+
   @HiveField(5)
   final ContentType contentType;
-  
+
   @HiveField(6)
   final String? authorId; // 作者ID
-  
+
   @HiveField(7)
   final String? authorName; // 作者名称
-  
+
   @HiveField(8)
   final DateTime timestamp;
-  
+
   @HiveField(9)
   final Map<String, dynamic> metadata; // 额外元数据
-  
+
   @HiveField(10)
   final double? confidence; // 置信度
 
@@ -90,56 +90,56 @@ class BehaviorLogModel {
 @HiveType(typeId: 10)
 enum BehaviorType {
   @HiveField(0)
-  like,          // 点赞
-  
+  like, // 点赞
+
   @HiveField(1)
-  dislike,       // 点踩
-  
+  dislike, // 点踩
+
   @HiveField(2)
-  share,         // 分享
-  
+  share, // 分享
+
   @HiveField(3)
-  comment,       // 评论
-  
+  comment, // 评论
+
   @HiveField(4)
-  report,        // 举报
-  
+  report, // 举报
+
   @HiveField(5)
-  block,         // 屏蔽
-  
+  block, // 屏蔽
+
   @HiveField(6)
-  read,          // 阅读
-  
+  read, // 阅读
+
   @HiveField(7)
-  skip,          // 跳过
-  
+  skip, // 跳过
+
   @HiveField(8)
-  bookmark,      // 收藏
-  
+  bookmark, // 收藏
+
   @HiveField(9)
-  follow,        // 关注作者
-  
+  follow, // 关注作者
+
   @HiveField(10)
-  unfollow,      // 取消关注
+  unfollow, // 取消关注
 }
 
 @HiveType(typeId: 11)
 enum ContentType {
   @HiveField(0)
-  article,       // 文章
-  
+  article, // 文章
+
   @HiveField(1)
-  comment,       // 评论
-  
+  comment, // 评论
+
   @HiveField(2)
-  video,         // 视频
-  
+  video, // 视频
+
   @HiveField(3)
-  image,         // 图片
-  
+  image, // 图片
+
   @HiveField(4)
-  author,        // 作者信息
-  
+  author, // 作者信息
+
   @HiveField(5)
   advertisement, // 广告
 }
@@ -149,43 +149,43 @@ enum ContentType {
 class ContentAnalysisResult {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String contentId;
-  
+
   @HiveField(2)
   final String content;
-  
+
   @HiveField(3)
   final ContentType contentType;
-  
+
   @HiveField(4)
   final Map<String, double> valueScores; // 价值观分数
-  
+
   @HiveField(5)
   final double overallScore; // 总体匹配分数
-  
+
   @HiveField(6)
   final SentimentAnalysis sentiment; // 情感分析
-  
+
   @HiveField(7)
   final List<String> extractedTopics; // 提取的主题
-  
+
   @HiveField(8)
   final List<String> matchedKeywords; // 匹配的关键词
-  
+
   @HiveField(9)
   final FilterAction recommendedAction; // 推荐的过滤动作
-  
+
   @HiveField(10)
   final DateTime analyzedAt;
-  
+
   @HiveField(11)
   final String aiProviderId; // 使用的AI服务商
-  
+
   @HiveField(12)
   final String promptTemplateId; // 使用的Prompt模板
-  
+
   @HiveField(13)
   final Map<String, dynamic> rawResponse; // AI原始响应
 
@@ -217,13 +217,13 @@ class ContentAnalysisResult {
 class SentimentAnalysis {
   @HiveField(0)
   final double positive; // 正面情感 0.0-1.0
-  
+
   @HiveField(1)
   final double negative; // 负面情感 0.0-1.0
-  
+
   @HiveField(2)
-  final double neutral;  // 中性情感 0.0-1.0
-  
+  final double neutral; // 中性情感 0.0-1.0
+
   @HiveField(3)
   final String dominantSentiment; // 主导情感
 
@@ -243,19 +243,19 @@ class SentimentAnalysis {
 @HiveType(typeId: 14)
 enum FilterAction {
   @HiveField(0)
-  allow,         // 允许显示
-  
+  allow, // 允许显示
+
   @HiveField(1)
-  blur,          // 模糊显示
-  
+  blur, // 模糊显示
+
   @HiveField(2)
-  warning,       // 警告标记
-  
+  warning, // 警告标记
+
   @HiveField(3)
-  block,         // 完全屏蔽
-  
+  block, // 完全屏蔽
+
   @HiveField(4)
-  askUser,       // 询问用户
+  askUser, // 询问用户
 }
 
 @HiveType(typeId: 15)
@@ -263,28 +263,28 @@ enum FilterAction {
 class AIInsightModel {
   @HiveField(0)
   final String id;
-  
+
   @HiveField(1)
   final String userId;
-  
+
   @HiveField(2)
   final String analysisType; // 分析类型
-  
+
   @HiveField(3)
   final String prompt; // 使用的Prompt
-  
+
   @HiveField(4)
   final String aiResponse; // AI响应
-  
+
   @HiveField(5)
   final String aiProviderId;
-  
+
   @HiveField(6)
   final DateTime createdAt;
-  
+
   @HiveField(7)
   final Map<String, dynamic> inputData; // 输入数据
-  
+
   @HiveField(8)
   final Map<String, dynamic> extractedInsights; // 提取的洞察
 

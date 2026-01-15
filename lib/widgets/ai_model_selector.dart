@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use, unused_element, prefer_const_declarations
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:provider/provider.dart';
@@ -43,11 +44,11 @@ class _AIModelSelectorState extends State<AIModelSelector> {
     super.initState();
     _selectedProviderId = widget.selectedProviderId;
     _selectedModelId = widget.selectedModelId;
-    
+
     if (_selectedModelId != null) {
       _customModelController.text = _selectedModelId!;
     }
-    
+
     // 如果有选中的provider，立即加载模型
     if (_selectedProviderId != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -84,13 +85,13 @@ class _AIModelSelectorState extends State<AIModelSelector> {
     return Consumer<AIProvider>(
       builder: (context, aiProvider, child) {
         final healthyProviders = aiProvider.healthyProviders;
-        
+
         if (healthyProviders.isEmpty) {
           return _buildEmptyState();
         }
 
         // 如果没有选中的提供商，默认选择第一个
-        if (_selectedProviderId == null || 
+        if (_selectedProviderId == null ||
             !healthyProviders.any((p) => p.id == _selectedProviderId)) {
           _selectedProviderId = healthyProviders.first.id;
           // 立即加载模型
@@ -201,18 +202,20 @@ class _AIModelSelectorState extends State<AIModelSelector> {
               ),
             );
           }).toList(),
-          onChanged: widget.enabled ? (value) {
-            setState(() {
-              _selectedProviderId = value;
-              _selectedModelId = null; // 重置模型选择
-              _isCustomModel = false;
-              _availableModels.clear();
-            });
-            if (value != null) {
-              _loadModelsForProvider(value);
-            }
-            _notifyChange();
-          } : null,
+          onChanged: widget.enabled
+              ? (value) {
+                  setState(() {
+                    _selectedProviderId = value;
+                    _selectedModelId = null; // 重置模型选择
+                    _isCustomModel = false;
+                    _availableModels.clear();
+                  });
+                  if (value != null) {
+                    _loadModelsForProvider(value);
+                  }
+                  _notifyChange();
+                }
+              : null,
         ),
       ),
     );
@@ -237,8 +240,9 @@ class _AIModelSelectorState extends State<AIModelSelector> {
             ),
             if (widget.showModelRefresh) ...[
               IconButton(
-                onPressed: _isLoadingModels ? null : () => _refreshModels(provider),
-                icon: _isLoadingModels 
+                onPressed:
+                    _isLoadingModels ? null : () => _refreshModels(provider),
+                icon: _isLoadingModels
                     ? SizedBox(
                         width: 16.w,
                         height: 16.w,
@@ -261,9 +265,7 @@ class _AIModelSelectorState extends State<AIModelSelector> {
             ],
           ],
         ),
-        
         SizedBox(height: 8.h),
-        
         if (_isCustomModel) ...[
           _buildCustomModelInput(),
         ] else ...[
@@ -275,8 +277,8 @@ class _AIModelSelectorState extends State<AIModelSelector> {
 
   /// 构建模型下拉选择
   Widget _buildModelDropdown(AIProviderModel provider) {
-    final models = _availableModels.isNotEmpty 
-        ? _availableModels 
+    final models = _availableModels.isNotEmpty
+        ? _availableModels
         : _getDefaultModelsForProvider(provider);
 
     return Container(
@@ -305,13 +307,16 @@ class _AIModelSelectorState extends State<AIModelSelector> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    model.displayName.isNotEmpty ? model.displayName : model.modelId,
+                    model.displayName.isNotEmpty
+                        ? model.displayName
+                        : model.modelId,
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  if (model.description != null && model.description!.isNotEmpty)
+                  if (model.description != null &&
+                      model.description!.isNotEmpty)
                     Text(
                       model.description!,
                       style: TextStyle(
@@ -323,13 +328,15 @@ class _AIModelSelectorState extends State<AIModelSelector> {
               ),
             );
           }).toList(),
-          onChanged: widget.enabled && !_isLoadingModels ? (value) {
-            setState(() {
-              _selectedModelId = value;
-              _customModelController.text = value ?? '';
-            });
-            _notifyChange();
-          } : null,
+          onChanged: widget.enabled && !_isLoadingModels
+              ? (value) {
+                  setState(() {
+                    _selectedModelId = value;
+                    _customModelController.text = value ?? '';
+                  });
+                  _notifyChange();
+                }
+              : null,
         ),
       ),
     );
@@ -420,17 +427,16 @@ class _AIModelSelectorState extends State<AIModelSelector> {
   /// 加载服务商的模型列表
   Future<void> _loadModelsForProvider(String providerId) async {
     if (_isLoadingModels) return;
-    
+
     setState(() {
       _isLoadingModels = true;
     });
 
     try {
       final aiProvider = context.read<AIProvider>();
-      final provider = aiProvider.providers
-          .where((p) => p.id == providerId)
-          .firstOrNull;
-      
+      final provider =
+          aiProvider.providers.where((p) => p.id == providerId).firstOrNull;
+
       if (provider == null) return;
 
       // 尝试从API获取模型列表
@@ -454,7 +460,6 @@ class _AIModelSelectorState extends State<AIModelSelector> {
       setState(() {
         _availableModels = defaultModels;
       });
-      
     } finally {
       setState(() {
         _isLoadingModels = false;
@@ -479,9 +484,8 @@ class _AIModelSelectorState extends State<AIModelSelector> {
       } else {
         // 从自定义模式切换回来时，尝试匹配已有模型
         final currentText = _customModelController.text;
-        final matchedModel = _availableModels
-            .where((m) => m.modelId == currentText)
-            .firstOrNull;
+        final matchedModel =
+            _availableModels.where((m) => m.modelId == currentText).firstOrNull;
         if (matchedModel != null) {
           _selectedModelId = matchedModel.modelId;
         }
@@ -491,17 +495,17 @@ class _AIModelSelectorState extends State<AIModelSelector> {
 
   /// 获取有效的模型ID
   String? _getValidModelId(List<ModelConfig> models) {
-    if (_selectedModelId != null && 
+    if (_selectedModelId != null &&
         models.any((m) => m.modelId == _selectedModelId)) {
       return _selectedModelId;
     }
-    
+
     // 如果当前选择的模型无效，选择第一个可用模型
     if (models.isNotEmpty) {
       _selectedModelId = models.first.modelId;
       return _selectedModelId;
     }
-    
+
     return null;
   }
 
@@ -552,7 +556,8 @@ class _AIModelSelectorState extends State<AIModelSelector> {
           description: 'OpenAI强力模型，能力最佳',
         ),
       ];
-    } else if (providerName.contains('deepseek') || baseUrl.contains('deepseek')) {
+    } else if (providerName.contains('deepseek') ||
+        baseUrl.contains('deepseek')) {
       return [
         ModelConfig(
           modelId: 'deepseek-chat',
@@ -565,7 +570,8 @@ class _AIModelSelectorState extends State<AIModelSelector> {
           description: 'DeepSeek代码模型',
         ),
       ];
-    } else if (providerName.contains('anthropic') || baseUrl.contains('anthropic')) {
+    } else if (providerName.contains('anthropic') ||
+        baseUrl.contains('anthropic')) {
       return [
         ModelConfig(
           modelId: 'claude-3-5-sonnet-20241022',

@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_dynamic_calls, prefer_const_declarations, unused_field
 import 'package:google_ml_kit/google_ml_kit.dart';
 import 'dart:developer';
 import 'package:flutter/services.dart';
@@ -9,19 +10,19 @@ import 'ocr_service_manager.dart';
 class OCRService {
   static OCRService? _instance;
   static OCRService get instance => _instance ??= OCRService._();
-  
+
   OCRService._();
-  
+
   late final TextRecognizer _textRecognizer;
   bool _isInitialized = false;
-  
+
   // 新增：使用统一的OCR服务管理器
   final OCRServiceManager _manager = OCRServiceManager.instance;
-  
+
   /// 初始化OCR服务
   Future<void> initialize() async {
     if (_isInitialized) return;
-    
+
     try {
       // 优先尝试初始化Google ML Kit
       _textRecognizer = TextRecognizer(script: TextRecognitionScript.chinese);
@@ -34,13 +35,13 @@ class OCRService {
       throw Exception('Google ML Kit OCR服务初始化失败');
     }
   }
-  
+
   /// 从图片中提取文本
   Future<OCRResult> extractTextFromImage(Uint8List imageData) async {
     if (!_isInitialized) {
       await initialize();
     }
-    
+
     try {
       // 创建InputImage
       final inputImage = InputImage.fromBytes(
@@ -52,10 +53,10 @@ class OCRService {
           bytesPerRow: 1080,
         ),
       );
-      
+
       // 执行文本识别
       final recognizedText = await _textRecognizer.processImage(inputImage);
-      
+
       // 解析结果
       return _parseRecognitionResult(recognizedText);
     } catch (e) {
@@ -68,13 +69,13 @@ class OCRService {
       );
     }
   }
-  
+
   /// 从图片路径提取文本
   Future<OCRResult> extractTextFromPath(String imagePath) async {
     if (!_isInitialized) {
       await initialize();
     }
-    
+
     try {
       final inputImage = InputImage.fromFilePath(imagePath);
       final recognizedText = await _textRecognizer.processImage(inputImage);
@@ -89,11 +90,11 @@ class OCRService {
       );
     }
   }
-  
+
   /// 批量处理多张图片
   Future<List<OCRResult>> extractTextFromImages(List<Uint8List> images) async {
     final results = <OCRResult>[];
-    
+
     for (final imageData in images) {
       try {
         final result = await extractTextFromImage(imageData);
@@ -108,41 +109,46 @@ class OCRService {
         ));
       }
     }
-    
+
     return results;
   }
-  
+
   /// 解析识别结果
   OCRResult _parseRecognitionResult(RecognizedText recognizedText) {
     final textBlocks = <TextBlock>[];
     double totalConfidence = 0.0;
     int blockCount = 0;
-    
+
     for (final block in recognizedText.blocks) {
       final textBlock = TextBlock(
         text: block.text,
         confidence: 0.95, // Google ML Kit不再提供confidence，使用默认高置信度
         boundingBox: _convertRect(block.boundingBox),
         language: _detectLanguage(block.text),
-        lines: block.lines.map((line) => TextLine(
-          text: line.text,
-          confidence: 0.95, // 默认置信度
-          boundingBox: _convertRect(line.boundingBox),
-          elements: line.elements.map((element) => TextElement(
-            text: element.text,
-            confidence: 0.95, // 默认置信度
-            boundingBox: _convertRect(element.boundingBox),
-          )).toList(),
-        )).toList(),
+        lines: block.lines
+            .map((line) => TextLine(
+                  text: line.text,
+                  confidence: 0.95, // 默认置信度
+                  boundingBox: _convertRect(line.boundingBox),
+                  elements: line.elements
+                      .map((element) => TextElement(
+                            text: element.text,
+                            confidence: 0.95, // 默认置信度
+                            boundingBox: _convertRect(element.boundingBox),
+                          ))
+                      .toList(),
+                ))
+            .toList(),
       );
-      
+
       textBlocks.add(textBlock);
       totalConfidence += 0.95; // 使用默认置信度
       blockCount++;
     }
-    
-    final averageConfidence = blockCount > 0 ? totalConfidence / blockCount : 0.0;
-    
+
+    final averageConfidence =
+        blockCount > 0 ? totalConfidence / blockCount : 0.0;
+
     return OCRResult(
       fullText: recognizedText.text,
       textBlocks: textBlocks,
@@ -150,7 +156,7 @@ class OCRService {
       language: _detectLanguage(recognizedText.text),
     );
   }
-  
+
   /// 转换坐标矩形
   BoundingBox _convertRect(Rect rect) {
     return BoundingBox(
@@ -160,16 +166,16 @@ class OCRService {
       height: rect.height,
     );
   }
-  
+
   /// 检测文本语言
   String _detectLanguage(String text) {
     // 简单的语言检测逻辑
     final chineseRegex = RegExp(r'[\\u4e00-\\u9fff]');
     final englishRegex = RegExp(r'[a-zA-Z]');
-    
+
     final chineseCount = chineseRegex.allMatches(text).length;
     final englishCount = englishRegex.allMatches(text).length;
-    
+
     if (chineseCount > englishCount) {
       return 'zh';
     } else if (englishCount > 0) {
@@ -178,22 +184,23 @@ class OCRService {
       return 'unknown';
     }
   }
-  
+
   /// 过滤和清理文本
   String cleanText(String text) {
     // 移除多余的空白字符
     String cleaned = text.replaceAll(RegExp(r'\\s+'), ' ');
-    
+
     // 移除特殊字符
-    cleaned = cleaned.replaceAll(RegExp(r'[^\\u4e00-\\u9fff\\w\\s,.!?;:\"''""()\\[\\]{}]'), '');
-    
+    cleaned = cleaned.replaceAll(
+        RegExp(r'[^\\u4e00-\\u9fff\\w\\s,.!?;:\"' '""()\\[\\]{}]'), '');
+
     // 移除过短的行
     final lines = cleaned.split('\n');
     final filteredLines = lines.where((line) => line.trim().length >= 2);
-    
+
     return filteredLines.join('\n').trim();
   }
-  
+
   /// 提取特定区域的文本
   Future<OCRResult> extractTextFromRegion(
     Uint8List imageData,
@@ -203,14 +210,14 @@ class OCRService {
       // 这里应该先裁剪图片到指定区域，然后进行OCR
       // 简化实现，直接对整个图片进行OCR
       final result = await extractTextFromImage(imageData);
-      
+
       // 过滤出在指定区域内的文本块
       final filteredBlocks = result.textBlocks.where((block) {
         return _isInRegion(block.boundingBox, region);
       }).toList();
-      
+
       final filteredText = filteredBlocks.map((block) => block.text).join('\n');
-      
+
       return OCRResult(
         fullText: filteredText,
         textBlocks: filteredBlocks,
@@ -222,20 +229,20 @@ class OCRService {
       rethrow;
     }
   }
-  
+
   /// 检查边界框是否在指定区域内
   bool _isInRegion(BoundingBox box, BoundingBox region) {
     return box.left >= region.left &&
-           box.top >= region.top &&
-           box.left + box.width <= region.left + region.width &&
-           box.top + box.height <= region.top + region.height;
+        box.top >= region.top &&
+        box.left + box.width <= region.left + region.width &&
+        box.top + box.height <= region.top + region.height;
   }
-  
+
   /// 获取支持的语言列表
   List<String> getSupportedLanguages() {
     return ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'it', 'pt', 'ru'];
   }
-  
+
   /// 释放资源
   Future<void> dispose() async {
     if (_isInitialized) {
@@ -251,23 +258,23 @@ class OCRResult {
   final List<TextBlock> textBlocks;
   final double confidence;
   final String language;
-  
+
   OCRResult({
     required this.fullText,
     required this.textBlocks,
     required this.confidence,
     required this.language,
   });
-  
+
   /// 获取清理后的文本
   String get cleanedText => OCRService.instance.cleanText(fullText);
-  
+
   /// 是否为空结果
   bool get isEmpty => fullText.trim().isEmpty;
-  
+
   /// 文本块数量
   int get blockCount => textBlocks.length;
-  
+
   /// 转换为JSON
   Map<String, dynamic> toJson() {
     return {
@@ -286,7 +293,7 @@ class TextBlock {
   final BoundingBox boundingBox;
   final String language;
   final List<TextLine> lines;
-  
+
   TextBlock({
     required this.text,
     required this.confidence,
@@ -294,7 +301,7 @@ class TextBlock {
     required this.language,
     required this.lines,
   });
-  
+
   Map<String, dynamic> toJson() {
     return {
       'text': text,
@@ -312,14 +319,14 @@ class TextLine {
   final double confidence;
   final BoundingBox boundingBox;
   final List<TextElement> elements;
-  
+
   TextLine({
     required this.text,
     required this.confidence,
     required this.boundingBox,
     required this.elements,
   });
-  
+
   Map<String, dynamic> toJson() {
     return {
       'text': text,
@@ -335,13 +342,13 @@ class TextElement {
   final String text;
   final double confidence;
   final BoundingBox boundingBox;
-  
+
   TextElement({
     required this.text,
     required this.confidence,
     required this.boundingBox,
   });
-  
+
   Map<String, dynamic> toJson() {
     return {
       'text': text,
@@ -357,17 +364,17 @@ class BoundingBox {
   final double top;
   final double width;
   final double height;
-  
+
   BoundingBox({
     required this.left,
     required this.top,
     required this.width,
     required this.height,
   });
-  
+
   double get right => left + width;
   double get bottom => top + height;
-  
+
   Map<String, dynamic> toJson() {
     return {
       'left': left,

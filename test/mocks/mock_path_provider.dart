@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages, unused_import
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
 /// Mock实现用于测试

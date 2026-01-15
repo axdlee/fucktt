@@ -1,3 +1,4 @@
+// ignore_for_file: use_build_context_synchronously, deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -22,16 +23,17 @@ class FilterSimulationPage extends StatefulWidget {
 class _FilterSimulationPageState extends State<FilterSimulationPage> {
   final TextEditingController _contentController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  
+
   // AI模型选择状态
   String? _selectedProviderId;
   String? _selectedModelId;
-  
+
   // 模拟的今日头条内容样本
   final List<Map<String, String>> _sampleContents = [
     {
       'title': '正能量新闻',
-      'content': '某地志愿者团队连续三年为贫困山区儿童送书籍，累计帮助2000多名孩子接受教育。这个由年轻人组成的团队，用实际行动诠释了什么是奉献精神。',
+      'content':
+          '某地志愿者团队连续三年为贫困山区儿童送书籍，累计帮助2000多名孩子接受教育。这个由年轻人组成的团队，用实际行动诠释了什么是奉献精神。',
       'type': '社会新闻',
     },
     {
@@ -85,27 +87,27 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
             // 测试说明
             _buildTestDescription(),
             SizedBox(height: 24.h),
-            
+
             // 内容输入区域
             _buildContentInputSection(),
             SizedBox(height: 24.h),
-            
+
             // AI模型选择
             _buildAIModelSelection(),
             SizedBox(height: 24.h),
-            
+
             // 样本内容选择
             _buildSampleContentSection(),
             SizedBox(height: 24.h),
-            
+
             // 分析按钮
             _buildAnalysisButton(),
             SizedBox(height: 24.h),
-            
+
             // 分析结果显示
             _buildAnalysisResults(),
             SizedBox(height: 24.h),
-            
+
             // 系统状态显示
             _buildSystemStatus(),
           ],
@@ -248,14 +250,18 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
                                 vertical: 4.h,
                               ),
                               decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.primaryContainer,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .primaryContainer,
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
                               child: Text(
                                 sample['type']!,
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer,
                                 ),
                               ),
                             ),
@@ -276,7 +282,8 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
                           sample['content']!,
                           style: TextStyle(
                             fontSize: 13.sp,
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                             height: 1.4,
                           ),
                           maxLines: 2,
@@ -299,15 +306,17 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
     return Consumer3<ContentProvider, ValuesProvider, AIProvider>(
       builder: (context, contentProvider, valuesProvider, aiProvider, child) {
         final isAnalyzing = contentProvider.isAnalyzing;
-        
+
         return SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: isAnalyzing ? null : () => _performAnalysis(
-              contentProvider, 
-              valuesProvider, 
-              aiProvider,
-            ),
+            onPressed: isAnalyzing
+                ? null
+                : () => _performAnalysis(
+                      contentProvider,
+                      valuesProvider,
+                      aiProvider,
+                    ),
             style: ElevatedButton.styleFrom(
               padding: EdgeInsets.symmetric(vertical: 16.h),
               shape: RoundedRectangleBorder(
@@ -352,7 +361,7 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
     return Consumer<ContentProvider>(
       builder: (context, contentProvider, child) {
         final results = contentProvider.analysisHistory;
-        
+
         if (results.isEmpty) {
           return AppCard(
             child: Column(
@@ -385,7 +394,7 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
 
         // 显示最新的分析结果
         final latestResult = results.first;
-        
+
         return AppCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,19 +416,19 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
                 ],
               ),
               SizedBox(height: 16.h),
-              
+
               // 过滤决策
               _buildFilterActionCard(latestResult.recommendedAction),
               SizedBox(height: 12.h),
-              
+
               // 分数显示
               _buildScoreDisplay(latestResult),
               SizedBox(height: 12.h),
-              
+
               // 情感分析
               _buildSentimentAnalysis(latestResult.sentiment),
               SizedBox(height: 12.h),
-              
+
               // 分析详情
               _buildAnalysisDetails(latestResult),
             ],
@@ -634,8 +643,13 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildDetailRow('内容类型', _getContentTypeName(result.contentType)),
-              _buildDetailRow('分析时间', result.analyzedAt.toString().substring(0, 19)),
-              _buildDetailRow('AI模型', result.aiProviderId.isNotEmpty ? result.aiProviderId : '本地分析'),
+              _buildDetailRow(
+                  '分析时间', result.analyzedAt.toString().substring(0, 19)),
+              _buildDetailRow(
+                  'AI模型',
+                  result.aiProviderId.isNotEmpty
+                      ? result.aiProviderId
+                      : '本地分析'),
               if (result.extractedTopics.isNotEmpty)
                 _buildDetailRow('内容标签', result.extractedTopics.join(', ')),
             ],
@@ -691,10 +705,13 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
                 ),
               ),
               SizedBox(height: 12.h),
-              _buildStatusRow('价值观模板', valuesProvider.templates.length.toString()),
+              _buildStatusRow(
+                  '价值观模板', valuesProvider.templates.length.toString()),
               _buildStatusRow('AI服务', aiProvider.providers.length.toString()),
-              _buildStatusRow('分析记录', contentProvider.analysisHistory.length.toString()),
-              _buildStatusRow('行为日志', '${contentProvider.analysisHistory.length * 2}'),
+              _buildStatusRow(
+                  '分析记录', contentProvider.analysisHistory.length.toString()),
+              _buildStatusRow(
+                  '行为日志', '${contentProvider.analysisHistory.length * 2}'),
             ],
           ),
         );
@@ -732,7 +749,7 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
     AIProvider aiProvider,
   ) async {
     final content = _contentController.text.trim();
-    
+
     if (content.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -770,7 +787,7 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
       if (result != null) {
         // 分析成功
         HapticFeedback.lightImpact();
-        
+
         // 滚动到结果区域
         Future.delayed(const Duration(milliseconds: 300), () {
           _scrollController.animateTo(
@@ -782,7 +799,8 @@ class _FilterSimulationPageState extends State<FilterSimulationPage> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ 分析完成！结果：${_getActionText(result.recommendedAction)}'),
+            content:
+                Text('✅ 分析完成！结果：${_getActionText(result.recommendedAction)}'),
             behavior: SnackBarBehavior.floating,
             backgroundColor: _getActionColor(result.recommendedAction),
           ),

@@ -1,3 +1,4 @@
+// ignore_for_file: unused_element
 import 'dart:async';
 
 /// 服务基类 - 统一资源管理

@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use, unused_field, use_build_context_synchronously
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

@@ -1,3 +1,4 @@
+// ignore_for_file: unused_local_variable, avoid_print, prefer_const_constructors, prefer_const_declarations
 import 'dart:async';
 import 'dart:developer';
 import 'dart:typed_data';
@@ -65,12 +66,14 @@ class OCRManagerDemo {
 
     final status = manager.getStatus();
 
-    log('🌍 环境检测: ${status.isInChina ? "中国大陆" : "海外"}', name: 'ocr_manager_demo');
+    log('🌍 环境检测: ${status.isInChina ? "中国大陆" : "海外"}',
+        name: 'ocr_manager_demo');
     log('📈 整体状态: ${status.statusSummary}', name: 'ocr_manager_demo');
-    log('🎯 当前策略: ${status.currentStrategy.displayName}', name: 'ocr_manager_demo');
-    log(
-        '🤖 Google ML Kit: ${status.googleMLKitAvailable ? "✅ 可用" : "❌ 不可用"}');
-    log('🇨🇳 国产OCR服务: ${status.chineseOCRAvailable ? "✅ 可用" : "❌ 不可用"}', name: 'ocr_manager_demo');
+    log('🎯 当前策略: ${status.currentStrategy.displayName}',
+        name: 'ocr_manager_demo');
+    log('🤖 Google ML Kit: ${status.googleMLKitAvailable ? "✅ 可用" : "❌ 不可用"}');
+    log('🇨🇳 国产OCR服务: ${status.chineseOCRAvailable ? "✅ 可用" : "❌ 不可用"}',
+        name: 'ocr_manager_demo');
 
     if (status.isInChina && !status.googleMLKitAvailable) {
       log('', name: 'ocr_manager_demo');
@@ -92,7 +95,8 @@ class OCRManagerDemo {
 
     final recommendation = manager.getRecommendation();
 
-    log('🎯 推荐策略: ${recommendation.recommendedStrategy.displayName}', name: 'ocr_manager_demo');
+    log('🎯 推荐策略: ${recommendation.recommendedStrategy.displayName}',
+        name: 'ocr_manager_demo');
     log('📝 推荐理由: ${recommendation.reason}', name: 'ocr_manager_demo');
     log('', name: 'ocr_manager_demo');
     log('🔄 备选方案:', name: 'ocr_manager_demo');
@@ -120,7 +124,8 @@ class OCRManagerDemo {
       manager.setStrategy(strategy);
 
       final status = manager.getStatus();
-      log('   当前状态: ${status.currentStrategy.displayName}', name: 'ocr_manager_demo');
+      log('   当前状态: ${status.currentStrategy.displayName}',
+          name: 'ocr_manager_demo');
       log('', name: 'ocr_manager_demo');
     }
   }
@@ -162,7 +167,8 @@ class OCRManagerDemo {
         final result = await _simulateOCRResult(testCase['expected'] as String);
 
         log('   ✅ 识别结果: ${result.fullText}', name: 'ocr_manager_demo');
-        log('   📊 置信度: ${(result.confidence * 100).toStringAsFixed(1)}%', name: 'ocr_manager_demo');
+        log('   📊 置信度: ${(result.confidence * 100).toStringAsFixed(1)}%',
+            name: 'ocr_manager_demo');
         log('   🌐 语言: ${result.language}', name: 'ocr_manager_demo');
       } catch (e) {
         log('   ❌ 识别失败: $e', name: 'ocr_manager_demo');
@@ -197,7 +203,8 @@ class OCRManagerDemo {
 
         final duration = stopwatch.elapsedMilliseconds;
         log('   ⏱️ 识别耗时: ${duration}ms', name: 'ocr_manager_demo');
-        log('   📊 置信度: ${(result.confidence * 100).toStringAsFixed(1)}%', name: 'ocr_manager_demo');
+        log('   📊 置信度: ${(result.confidence * 100).toStringAsFixed(1)}%',
+            name: 'ocr_manager_demo');
         log('   ✅ 状态: 成功', name: 'ocr_manager_demo');
 
         // 性能评级
@@ -211,7 +218,8 @@ class OCRManagerDemo {
       } catch (e) {
         stopwatch.stop();
         log('   ❌ 识别失败: $e', name: 'ocr_manager_demo');
-        log('   ⏱️ 失败耗时: ${stopwatch.elapsedMilliseconds}ms', name: 'ocr_manager_demo');
+        log('   ⏱️ 失败耗时: ${stopwatch.elapsedMilliseconds}ms',
+            name: 'ocr_manager_demo');
       }
 
       log('', name: 'ocr_manager_demo');
